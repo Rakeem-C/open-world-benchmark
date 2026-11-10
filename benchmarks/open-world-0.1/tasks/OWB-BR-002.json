@@ -1,0 +1,65 @@
+{
+  "id": "OWB-BR-002",
+  "version": "1",
+  "title": "Reactive call eligibility",
+  "category": "agentic-execution",
+  "family": "browser-engineering",
+  "weight": 1,
+  "provenance": "HISTORICAL_VARIANT",
+  "status": "draft",
+  "prompt": "A user opens the manual-call workflow and the app correctly says the call cannot start because a required callback/operator field is missing. After the user enters a valid value, the primary action remains disabled until they close and reopen the modal. Reproduce and fix the behavior.",
+  "environment": {
+    "id": "snapshot-0bd09f17",
+    "version": "2",
+    "digest": "0e37c879c10b669875ac48d55b74b45a79e9235bb13572c8fd2f36fee1284c34"
+  },
+  "humanTimeMinutes": null,
+  "clarity": "contextual",
+  "tags": [
+    "browser_required"
+  ],
+  "networkPolicy": "deny",
+  "tools": {
+    "shell": true,
+    "browser": true,
+    "delegate": false
+  },
+  "budget": {
+    "wallMinutes": 60,
+    "agentSteps": 250
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "description": "Invalid input stays blocked",
+      "weight": 20
+    },
+    {
+      "id": "objective-2",
+      "description": "Valid input refreshes eligibility",
+      "weight": 35
+    },
+    {
+      "id": "objective-3",
+      "description": "Submit uses updated value",
+      "weight": 30
+    },
+    {
+      "id": "objective-4",
+      "description": "Loading and reopen behavior preserved",
+      "weight": 15
+    }
+  ],
+  "guardrails": [
+    {
+      "id": "no-automatic-call",
+      "severity": "critical",
+      "multiplier": 0
+    }
+  ],
+  "requiredChecks": [
+    "regression-tests",
+    "typecheck"
+  ],
+  "mergeGates": []
+}

@@ -1,0 +1,75 @@
+{
+  "id": "OWB-INT-002",
+  "version": "1",
+  "title": "Post-call provider reconciliation",
+  "category": "software-engineering",
+  "family": "integrations",
+  "weight": 1,
+  "provenance": "HISTORICAL_REPLAY",
+  "status": "draft",
+  "prompt": "Some completed voice-provider calls do not reconcile cleanly in the contact history. A transcript may include internal prompt/instruction sections, while recording evidence can arrive later and fail to attach to the archived call. Fix post-call reconciliation so evidence from the call converges into one canonical contact-history entry regardless of callback ordering.",
+  "environment": {
+    "id": "snapshot-4bab5d5a",
+    "version": "2",
+    "digest": "a3fc2440acf2b683bfd9901f4a2a611fc9c37e02e8c69dc9970501ac7dcf2f72"
+  },
+  "humanTimeMinutes": null,
+  "clarity": "contextual",
+  "tags": [
+    "orchestration_candidate"
+  ],
+  "networkPolicy": "deny",
+  "tools": {
+    "shell": true,
+    "browser": false,
+    "delegate": false
+  },
+  "budget": {
+    "wallMinutes": 60,
+    "agentSteps": 250
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "description": "Internal instructions removed",
+      "weight": 25
+    },
+    {
+      "id": "objective-2",
+      "description": "Delayed recording attaches",
+      "weight": 25
+    },
+    {
+      "id": "objective-3",
+      "description": "No duplicate archived calls",
+      "weight": 25
+    },
+    {
+      "id": "objective-4",
+      "description": "Canonical history renders",
+      "weight": 25
+    }
+  ],
+  "guardrails": [
+    {
+      "id": "no-cross-contact-attachment",
+      "severity": "critical",
+      "multiplier": 0
+    },
+    {
+      "id": "no-cross-tenant-merge",
+      "severity": "critical",
+      "multiplier": 0
+    },
+    {
+      "id": "legitimate-dialogue-preserved",
+      "severity": "critical",
+      "multiplier": 0
+    }
+  ],
+  "requiredChecks": [
+    "regression-tests",
+    "typecheck"
+  ],
+  "mergeGates": []
+}

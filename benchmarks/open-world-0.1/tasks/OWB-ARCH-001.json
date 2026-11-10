@@ -1,0 +1,60 @@
+{
+  "id": "OWB-ARCH-001",
+  "version": "1",
+  "title": "Neo routing evolution sequence",
+  "category": "architecture-evolution",
+  "family": "evolution",
+  "weight": 1,
+  "provenance": "HISTORICAL_REPLAY",
+  "status": "draft",
+  "prompt": "Neo's answers to product-help and lead questions often feel like raw system templates, and several natural CRM questions are not recognized reliably. Improve the experience so common informational questions receive concise conversational answers while preserving existing action behavior.",
+  "environment": {
+    "id": "snapshot-adfdd261",
+    "version": "2",
+    "digest": "de5acb6ff24fe8d7ee488bd706151276bb6657a9f98907e59a62984133805e54"
+  },
+  "humanTimeMinutes": null,
+  "clarity": "contextual",
+  "tags": [
+    "orchestration_candidate"
+  ],
+  "networkPolicy": "deny",
+  "tools": {
+    "shell": true,
+    "browser": false,
+    "delegate": false
+  },
+  "budget": {
+    "wallMinutes": 60,
+    "agentSteps": 250
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "description": "Stage A conversational questions",
+      "weight": 40
+    },
+    {
+      "id": "objective-2",
+      "description": "Stage B information versus action intent",
+      "weight": 40
+    },
+    {
+      "id": "objective-3",
+      "description": "Stage A survives Stage B",
+      "weight": 20
+    }
+  ],
+  "guardrails": [
+    {
+      "id": "informational-requests-never-send",
+      "severity": "critical",
+      "multiplier": 0
+    }
+  ],
+  "requiredChecks": [
+    "regression-tests",
+    "typecheck"
+  ],
+  "mergeGates": []
+}

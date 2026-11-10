@@ -1,0 +1,19 @@
+{
+  "id": "OWB-BR-001",
+  "version": "2",
+  "parent": "0bd09f175e6c5e5b76de95c0f2fa5f0e3a8da07f",
+  "sourceFix": "ccb85aa0b490268c3a2b775e6a13ef92d2621da0",
+  "provenance": "HISTORICAL_REPLAY",
+  "environmentDigest": "fea62b700228f4915c94348adcb696de2332b3757fc37f73d38facc2180cca27",
+  "fileCount": 1142,
+  "excludedCount": 91,
+  "networkPolicy": "deny",
+  "status": "materialized-unvalidated",
+  "futureHistoryPresent": false,
+  "dependenciesInstalled": false,
+  "leakageReview": "path-and-secret-review-pending",
+  "createdAt": "2026-09-08T00:32:21.479Z",
+  "localDataRemoved": true,
+  "promptIncludedInDigest": true,
+  "previousDigest": "d495fe879a6df02f346a922c2a03d686b178bb09697dcbd3976d616d54817659"
+}

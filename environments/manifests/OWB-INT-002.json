@@ -1,0 +1,19 @@
+{
+  "id": "OWB-INT-002",
+  "version": "2",
+  "parent": "4bab5d5a60e548b2a49c8a37e3815c3e2fdcddc2",
+  "sourceFix": "d5092d3da1f830250d1662128237209307a349e8",
+  "provenance": "HISTORICAL_REPLAY",
+  "environmentDigest": "a3fc2440acf2b683bfd9901f4a2a611fc9c37e02e8c69dc9970501ac7dcf2f72",
+  "fileCount": 1245,
+  "excludedCount": 105,
+  "networkPolicy": "deny",
+  "status": "materialized-unvalidated",
+  "futureHistoryPresent": false,
+  "dependenciesInstalled": false,
+  "leakageReview": "path-and-secret-review-pending",
+  "createdAt": "2026-09-08T00:31:51.724Z",
+  "localDataRemoved": true,
+  "promptIncludedInDigest": true,
+  "previousDigest": "49384c922fac8d7459610a9f034c721d4fe035f1c84176e53179da90640dcb52"
+}

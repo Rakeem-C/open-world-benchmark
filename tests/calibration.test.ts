@@ -1,0 +1,17 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {calibrate as calibrateBound,type CalibrationExecutor,type CalibrationObservation} from '../src/runner/calibration';
+import {fingerprint as h} from '../src/core/schema';
+const plan={taskId:'test',taskVersion:'1',environmentDigest:h('env'),graderDigest:h('grader'),baselineArtifactDigest:h('baseline'),goldArtifactDigest:h('gold'),alternateGoldArtifactDigests:[h('alternate')],mutations:[{id:'a',artifactDigest:h('a'),expectedFailedChecks:['behavior']},{id:'b',artifactDigest:h('b'),expectedFailedChecks:['behavior']}],requiredChecks:['behavior'],baselineExpectedFailedChecks:['behavior'],repetitions:5};
+const leakage={environmentDigest:plan.environmentDigest,graderDigest:plan.graderDigest,reviewer:'test-reviewer',reviewedAt:'2026-09-08T00:00:00Z',evidenceDigest:h('review'),noFutureHistory:true,noGoldOrHiddenTests:true,noCredentials:true,noAnswerBearingText:true,syntheticCustomerDataOnly:true};
+const calibrate=(raw:unknown,ex:CalibrationExecutor,review:typeof leakage,s:AbortSignal)=>calibrateBound(raw,ex,review,s,h(raw));
+const signal=()=>new AbortController().signal;
+function executor(change?:(r:CalibrationObservation)=>void):CalibrationExecutor {let count=0;return {async evaluate(input){const pass=[h('gold'),h('alternate')].includes(input.artifactDigest);const {signal:unused,...identity}=input;const r:CalibrationObservation={...identity,workspaceId:`fresh-${count++}`,executionCompleted:true,exitCode:pass?0:1,checks:{behavior:pass},evidenceDigest:h(identity),isolation:{networkDenied:true,credentialsAbsent:true,candidateCannotReadGrader:true}};change?.(r);return r;}};}
+test('calibration runs baseline, gold, alternate and mutations five times',async()=>{const result=await calibrate(plan,executor(),leakage,signal());assert.equal(result.observations.length,25);assert.equal(result.status,'validated');});
+test('leakage review fails closed before execution',async()=>{await assert.rejects(calibrate(plan,{evaluate:async()=>{throw new Error('must not run')}},{...leakage,noAnswerBearingText:false},signal()),/Leakage/);});
+test('infrastructure crash cannot count as expected failure',async()=>{await assert.rejects(calibrate(plan,executor(r=>{r.exitCode=137}),leakage,signal()),/Infrastructure/);});
+test('baseline that already passes is rejected',async()=>{await assert.rejects(calibrate(plan,executor(r=>{r.checks.behavior=true;r.exitCode=0}),leakage,signal()),/intended checks/);});
+test('missing evidence, stale workspace and isolation claims reject',async()=>{for(const change of [(r:CalibrationObservation)=>{r.checks={}},(r:CalibrationObservation)=>{r.workspaceId='reused'},(r:CalibrationObservation)=>{r.isolation.credentialsAbsent=false}])await assert.rejects(calibrate(plan,executor(change),leakage,signal()));});
+test('primary gold cannot masquerade as alternate gold',async()=>{await assert.rejects(calibrate({...plan,alternateGoldArtifactDigests:[plan.goldArtifactDigest]},executor(),leakage,signal()),/Duplicate/);});
+test('extra failures cannot pass a targeted mutation gate',async()=>{const two={...plan,requiredChecks:['behavior','control']};await assert.rejects(calibrate(two,executor(r=>{r.checks.control=false}),leakage,signal()),/exactly/);});
+test('untrusted plan or grader-swapped review rejects before execution',async()=>{await assert.rejects(calibrateBound(plan,executor(),leakage,signal(),h('different')),/Untrusted/);await assert.rejects(calibrate(plan,executor(),{...leakage,graderDigest:h('different')},signal()),/Leakage/);});

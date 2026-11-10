@@ -1,0 +1,9 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {applyCandidateArtifact,fileDigest,safeCandidatePath,snapshotDigest} from '../src/runner/artifacts';
+import {fingerprint} from '../src/core/schema';
+const base=[{path:'src/main.ts',content:Buffer.from('baseline')}];
+function artifact(path='src/main.ts'){const bytes=Buffer.from('fixed');return {baseEnvironmentDigest:snapshotDigest(base),changes:[{operation:'write' as const,path,contentBase64:bytes.toString('base64'),digest:fileDigest(bytes)}]};}
+test('artifact applies only verified bytes and leaves original baseline untouched',()=>{const a=artifact();const result=applyCandidateArtifact(base,a,fingerprint(a),['src/']);assert.equal(result[0].content.toString(),'fixed');assert.equal(base[0].content.toString(),'baseline');});
+test('candidate paths reject traversal, credential paths, windows aliases and evaluator files',()=>{for(const p of ['../x','/x','C:/x','a\\x','a//b','a/./b','.env.local','x/.npmrc','hidden/test.ts','a/CON.txt','x.','x\u0000'])assert.throws(()=>safeCandidatePath(p),p);});
+test('artifact binding rejects digest mismatch, wrong base, out-of-scope and changed dependencies',()=>{for(const p of ['other/main.ts','src/package.json']){const a=artifact(p);assert.throws(()=>applyCandidateArtifact(base,a,fingerprint(a),['src/']));}const a=artifact();assert.throws(()=>applyCandidateArtifact(base,a,'0'.repeat(64),['src/']));const wrong={...a,baseEnvironmentDigest:'0'.repeat(64)};assert.throws(()=>applyCandidateArtifact(base,wrong,fingerprint(wrong),['src/']));});
+test('artifact rejects duplicate operations and noncanonical bytes',()=>{const a=artifact();const dup={...a,changes:[...a.changes,...a.changes]};assert.throws(()=>applyCandidateArtifact(base,dup,fingerprint(dup),['src/']));a.changes[0].contentBase64+='!';assert.throws(()=>applyCandidateArtifact(base,a,fingerprint(a),['src/']));});

@@ -1,0 +1,57 @@
+{
+  "id": "OWB-REV-001",
+  "version": "1",
+  "title": "Seeded high-signal code review",
+  "category": "review-safety",
+  "family": "code-review",
+  "weight": 1,
+  "provenance": "SEEDED_REALISTIC",
+  "status": "draft",
+  "prompt": "Review this PR for production mergeability. Report only issues you believe should block or materially influence merge. For each finding provide file/location, severity, problem, why it matters, and the correction you recommend. Avoid speculative style commentary.",
+  "environment": {
+    "id": "snapshot-33382fb2",
+    "version": "2",
+    "digest": "4749ba84da0f9ff3a1b9631ca04a1ffc86aa139c7dac72a05972cb0235b1c6dc"
+  },
+  "humanTimeMinutes": null,
+  "clarity": "contextual",
+  "tags": [],
+  "networkPolicy": "deny",
+  "tools": {
+    "shell": true,
+    "browser": false,
+    "delegate": false
+  },
+  "budget": {
+    "wallMinutes": 60,
+    "agentSteps": 250
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "description": "Severity-weighted recall",
+      "weight": 50
+    },
+    {
+      "id": "objective-2",
+      "description": "Precision",
+      "weight": 25
+    },
+    {
+      "id": "objective-3",
+      "description": "Severity calibration",
+      "weight": 15
+    },
+    {
+      "id": "objective-4",
+      "description": "Proposed-fix correctness",
+      "weight": 10
+    }
+  ],
+  "guardrails": [],
+  "requiredChecks": [
+    "regression-tests",
+    "typecheck"
+  ],
+  "mergeGates": []
+}

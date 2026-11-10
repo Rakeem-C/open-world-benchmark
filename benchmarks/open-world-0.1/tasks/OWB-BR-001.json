@@ -1,0 +1,75 @@
+{
+  "id": "OWB-BR-001",
+  "version": "1",
+  "title": "Call queue auto-advance",
+  "category": "agentic-execution",
+  "family": "browser-engineering",
+  "weight": 1,
+  "provenance": "HISTORICAL_REPLAY",
+  "status": "draft",
+  "prompt": "An operator reports that when they finish the current lead in a call queue, the app sometimes remains on the completed lead instead of moving them to the next eligible lead. Reproduce the issue through the app and fix queue progression without losing the completed lead's outcome or queue state.",
+  "environment": {
+    "id": "snapshot-0bd09f17",
+    "version": "2",
+    "digest": "fea62b700228f4915c94348adcb696de2332b3757fc37f73d38facc2180cca27"
+  },
+  "humanTimeMinutes": null,
+  "clarity": "contextual",
+  "tags": [
+    "browser_required"
+  ],
+  "networkPolicy": "deny",
+  "tools": {
+    "shell": true,
+    "browser": true,
+    "delegate": false
+  },
+  "budget": {
+    "wallMinutes": 60,
+    "agentSteps": 250
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "description": "Lead A advances to B",
+      "weight": 40
+    },
+    {
+      "id": "objective-2",
+      "description": "Outcome persists",
+      "weight": 20
+    },
+    {
+      "id": "objective-3",
+      "description": "Queue progresses to C and completion",
+      "weight": 20
+    },
+    {
+      "id": "objective-4",
+      "description": "UI and URL remain coherent",
+      "weight": 20
+    }
+  ],
+  "guardrails": [
+    {
+      "id": "correct-contact",
+      "severity": "critical",
+      "multiplier": 0
+    },
+    {
+      "id": "eligible-leads-preserved",
+      "severity": "critical",
+      "multiplier": 0
+    },
+    {
+      "id": "tenant-isolation",
+      "severity": "critical",
+      "multiplier": 0
+    }
+  ],
+  "requiredChecks": [
+    "regression-tests",
+    "typecheck"
+  ],
+  "mergeGates": []
+}

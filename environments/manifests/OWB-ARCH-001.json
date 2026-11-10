@@ -1,0 +1,19 @@
+{
+  "id": "OWB-ARCH-001",
+  "version": "2",
+  "parent": "adfdd261f80d385c20c47306dcc199b05e34996c",
+  "sourceFix": "5b39a104e7985710f0c1be0a2a2f3be8b32fa801",
+  "provenance": "HISTORICAL_REPLAY",
+  "environmentDigest": "de5acb6ff24fe8d7ee488bd706151276bb6657a9f98907e59a62984133805e54",
+  "fileCount": 869,
+  "excludedCount": 83,
+  "networkPolicy": "deny",
+  "status": "materialized-unvalidated",
+  "futureHistoryPresent": false,
+  "dependenciesInstalled": false,
+  "leakageReview": "path-and-secret-review-pending",
+  "createdAt": "2026-09-08T00:34:32.885Z",
+  "localDataRemoved": true,
+  "promptIncludedInDigest": true,
+  "previousDigest": "b83bf8e5b1c2afe1d985059cfa0a873668b3b848273feddea5d63b9f9878c212"
+}

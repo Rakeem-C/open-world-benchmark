@@ -1,0 +1,19 @@
+{
+  "id": "OWB-REV-001",
+  "version": "2",
+  "parent": "33382fb2abf343c391ff4ee99b645ff6105e05e8",
+  "sourceFix": null,
+  "provenance": "SEEDED_REALISTIC",
+  "environmentDigest": "4749ba84da0f9ff3a1b9631ca04a1ffc86aa139c7dac72a05972cb0235b1c6dc",
+  "fileCount": 1252,
+  "excludedCount": 105,
+  "networkPolicy": "deny",
+  "status": "materialized-unvalidated",
+  "futureHistoryPresent": false,
+  "dependenciesInstalled": false,
+  "leakageReview": "path-and-secret-review-pending",
+  "createdAt": "2026-09-08T00:34:58.810Z",
+  "localDataRemoved": true,
+  "promptIncludedInDigest": true,
+  "previousDigest": "5cff82fb7a15c378bf8e0198bf53eab6440880ab46abdf16507eea055a956bfd"
+}

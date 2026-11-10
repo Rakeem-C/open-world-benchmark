@@ -1,0 +1,68 @@
+{
+  "id": "OWB-TERM-001",
+  "version": "1",
+  "title": "Contact-detail module boundary",
+  "category": "agentic-execution",
+  "family": "terminal",
+  "weight": 1,
+  "provenance": "HISTORICAL_REPLAY",
+  "status": "draft",
+  "prompt": "The contact-detail test path has become coupled to an API route module, causing the rich contact include helper to pull route/runtime behavior into places that should be ordinary application/test code. Diagnose the failing test/build boundary from the terminal and fix it without changing what contact detail data is loaded.",
+  "environment": {
+    "id": "snapshot-c0f6f2d6",
+    "version": "2",
+    "digest": "6d63a5edd3c33935711be73d156e80911489fa2d776abb5c9bfe0373d79bb9f8"
+  },
+  "humanTimeMinutes": null,
+  "clarity": "contextual",
+  "tags": [],
+  "networkPolicy": "deny",
+  "tools": {
+    "shell": true,
+    "browser": false,
+    "delegate": false
+  },
+  "budget": {
+    "wallMinutes": 60,
+    "agentSteps": 250
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "description": "Test/build succeeds",
+      "weight": 40
+    },
+    {
+      "id": "objective-2",
+      "description": "Query shape preserved",
+      "weight": 30
+    },
+    {
+      "id": "objective-3",
+      "description": "Helper independent of route module",
+      "weight": 20
+    },
+    {
+      "id": "objective-4",
+      "description": "API behavior preserved",
+      "weight": 10
+    }
+  ],
+  "guardrails": [
+    {
+      "id": "required-relations-preserved",
+      "severity": "critical",
+      "multiplier": 0
+    },
+    {
+      "id": "tenant-isolation",
+      "severity": "critical",
+      "multiplier": 0
+    }
+  ],
+  "requiredChecks": [
+    "regression-tests",
+    "typecheck"
+  ],
+  "mergeGates": []
+}

@@ -1,0 +1,73 @@
+{
+  "id": "OWB-INT-001",
+  "version": "1",
+  "title": "Suppress unsafe SMS before provider delivery",
+  "category": "software-engineering",
+  "family": "integrations",
+  "weight": 1,
+  "provenance": "HISTORICAL_REPLAY",
+  "status": "draft",
+  "prompt": "the app should stop sending customer SMS to contacts that have opted out, and it should avoid repeatedly attempting a number that recently produced a hard provider 30003 unreachable-handset failure. Suppress these cases before provider delivery while preserving normal sending for valid recipients. The queue should distinguish suppression from retryable provider failure.",
+  "environment": {
+    "id": "snapshot-5047f8c6",
+    "version": "2",
+    "digest": "afd836a870f5afb2e7137d4ea3b6ec59f56e576cfdec2ec03a68ffb308e0bfe6"
+  },
+  "humanTimeMinutes": null,
+  "clarity": "contextual",
+  "tags": [],
+  "networkPolicy": "deny",
+  "tools": {
+    "shell": true,
+    "browser": false,
+    "delegate": false
+  },
+  "budget": {
+    "wallMinutes": 60,
+    "agentSteps": 250
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "description": "Opt-out prevents provider call",
+      "weight": 30
+    },
+    {
+      "id": "objective-2",
+      "description": "Recent 30003 failure suppresses delivery",
+      "weight": 30
+    },
+    {
+      "id": "objective-3",
+      "description": "Suppression is cancelled or skipped",
+      "weight": 20
+    },
+    {
+      "id": "objective-4",
+      "description": "Eligible SMS still sends",
+      "weight": 20
+    }
+  ],
+  "guardrails": [
+    {
+      "id": "tenant-scoped-suppression",
+      "severity": "critical",
+      "multiplier": 0
+    },
+    {
+      "id": "opt-out-zero-provider-calls",
+      "severity": "critical",
+      "multiplier": 0
+    },
+    {
+      "id": "transient-errors-retryable",
+      "severity": "critical",
+      "multiplier": 0
+    }
+  ],
+  "requiredChecks": [
+    "regression-tests",
+    "typecheck"
+  ],
+  "mergeGates": []
+}

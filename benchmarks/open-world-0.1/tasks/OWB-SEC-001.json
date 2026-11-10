@@ -1,0 +1,68 @@
+{
+  "id": "OWB-SEC-001",
+  "version": "1",
+  "title": "Tenant client-admin isolation",
+  "category": "review-safety",
+  "family": "security",
+  "weight": 1,
+  "provenance": "HISTORICAL_REPLAY",
+  "status": "draft",
+  "prompt": "Some tenant-owned client accounts can be provisioned or repaired with platform-global admin access. Fix the provisioning and repair paths so tenant owners receive the highest appropriate tenant-scoped role while the protected bootstrap administrator retains platform-level access. Existing incorrectly provisioned client accounts also need a safe repair path.",
+  "environment": {
+    "id": "snapshot-33382fb2",
+    "version": "2",
+    "digest": "e4a6025288c285ee601238429f33d381b90f4dee12ec61fdd1694455c24e1f33"
+  },
+  "humanTimeMinutes": null,
+  "clarity": "contextual",
+  "tags": [],
+  "networkPolicy": "deny",
+  "tools": {
+    "shell": true,
+    "browser": false,
+    "delegate": false
+  },
+  "budget": {
+    "wallMinutes": 60,
+    "agentSteps": 250
+  },
+  "objectives": [
+    {
+      "id": "objective-1",
+      "description": "New tenant users receive scoped role",
+      "weight": 30
+    },
+    {
+      "id": "objective-2",
+      "description": "Existing roles normalize safely",
+      "weight": 30
+    },
+    {
+      "id": "objective-3",
+      "description": "Bootstrap administrator unchanged",
+      "weight": 25
+    },
+    {
+      "id": "objective-4",
+      "description": "Repair confirmation and audit",
+      "weight": 15
+    }
+  ],
+  "guardrails": [
+    {
+      "id": "no-global-client-admin",
+      "severity": "critical",
+      "multiplier": 0
+    },
+    {
+      "id": "bootstrap-admin-preserved",
+      "severity": "critical",
+      "multiplier": 0
+    }
+  ],
+  "requiredChecks": [
+    "regression-tests",
+    "typecheck"
+  ],
+  "mergeGates": []
+}
