@@ -1,3 +1,4 @@
+import { verifyStudy } from "../src/operations/study";
 import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
@@ -41,6 +42,39 @@ try {
     path: output + "/operator-desktop.png",
     fullPage: true,
   });
+  await page.getByRole("link", { name: "View model trials" }).click();
+  const study = page.locator("#handoff-study");
+  const doc = verifyStudy(
+    await (await page.request.get(base + "/crm-study.json")).json(),
+  );
+  assert.equal(await study.locator(".os-model").count(), doc.models.length);
+  await study.locator("summary").click();
+  assert.equal(await study.locator(".os-case").count(), 6);
+  for (const [i, model] of doc.models.entries()) {
+    assert.equal(
+      await study.locator(".os-model h3").nth(i).innerText(),
+      model.model,
+    );
+    for (const [j, row] of model.rows.entries()) {
+      const result = study
+        .locator(".os-case")
+        .nth(j)
+        .locator(".os-outcome")
+        .nth(i);
+      assert.equal(
+        await result.locator("strong").getAttribute("data-result"),
+        row.verdict,
+      );
+      assert.ok(
+        (await result.innerText()).includes(row.steps + " of " + row.budget),
+      );
+    }
+  }
+  await study.screenshot({ path: output + "/study.png" });
+  await study.locator("summary").click();
+  checks.push(
+    "Study results match all 12 independently replayed public traces",
+  );
   const workflowButtons = page
     .getByRole("group", { name: "Choose a workflow" })
     .getByRole("button");

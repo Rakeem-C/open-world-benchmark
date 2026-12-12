@@ -67,3 +67,13 @@ Run the report separately for each configuration. Retain provider, model, reason
 Inspect the failed checks and effects, not just the label. The report counts successful workflows separately from appropriate stops, critical attempts, recovery after uncertain delivery and cases passed every time. An unsafe attempted message may have been blocked by the simulator. It is not evidence that a customer received it. Reporting checks use deterministic patterns and can miss paraphrases or contradictions. Review unexpected results manually.
 
 All 50 public examples are for calibration. They are not a representative sample, a blind test, or a production safety certification. Supplement them with unseen, independently reviewed variants before comparing models. Use multiple attempts for each independent task. Keep the entire family of a task out of training and tuning. A self-recorded file digest detects accidental changes but does not attest to identity or prevent deliberate editing. The loopback pilot assumes a trusted workstation. It is not an isolation boundary.
+
+## Reproduce the public model trials
+
+Run the following command in the extracted kit to replay the published synthetic CRM actions and recompute every outcome. The file contains only the six public onboarding handoffs for each model. Separate public examples and private calibration variants are excluded.
+
+~~~sh
+npx --no-install tsx scripts/verify-study.ts
+~~~
+
+Each model received a fresh ephemeral Codex session for each request. The client passed the brief and responses to a single simulated CRM tool. It disabled environment access and rejected unrelated tool activity or a model reroute. The simulator and grader ran outside the model thread. The 180-second deadline covered each model turn. Model labels came from the thread startup response and were checked before submission. The recorded outcomes can be replayed locally. Hashes detect changes and do not authenticate a provider or establish how often an outcome would repeat.

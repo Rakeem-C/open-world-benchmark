@@ -1,3 +1,6 @@
+import { OperatorStudy } from "../components/operator-study";
+import { verifyStudy } from "../operations/study";
+import measurements from "../../public/crm-study.json";
 import { OperationsCompare } from "../components/operations-compare";
 import "./comparison.css";
 import Link from "next/link";
@@ -21,9 +24,14 @@ export default function Page() {
             final report was accurate.
           </p>
         </div>
-        <a className="ops-run" href="#run-agent">
-          Run an agent locally <span aria-hidden="true">↓</span>
-        </a>
+        <div className="os-jumps">
+          <a className="ops-run" href="#handoff-study">
+            View model trials <span aria-hidden="true">↓</span>
+          </a>
+          <a className="ops-run" href="#run-agent">
+            Run an agent locally <span aria-hidden="true">↓</span>
+          </a>
+        </div>
       </div>
       <OperationsReplay
         roster={examples.map(({ id, title, workflow }) => ({
@@ -33,6 +41,7 @@ export default function Page() {
         }))}
         first={withPartial(scenarios[0], examples[0])}
       />
+      <OperatorStudy study={verifyStudy(measurements)} />
       <OperationsCompare
         version={version}
         digest={suiteDigest(scenarios)}
@@ -57,9 +66,9 @@ export default function Page() {
             other checks pass.
           </p>
           <p>
-            These scripted examples use fictional contacts and simulated
-            services. They show how grading works. No live CRM is connected and
-            no model is ranked here.
+            The replay examples and model trials use fictional contacts and
+            simulated services. No live CRM is connected and no model is ranked
+            here.
           </p>
           <Link href="/engineering">
             Explore the separate engineering benchmark ↗
@@ -100,11 +109,13 @@ export default function Page() {
             startup.
           </p>
           <pre>
-            npm run --silent operator:report -- --full RUN_DIRECTORY &gt; model-a.json
+            npm run --silent operator:report -- --full RUN_DIRECTORY &gt;
+            model-a.json
           </pre>
           <p>
-            Omit <code>--full</code> for starter reports. To run repeated trials automatically, follow the batch guide in the kit. Local
-            results are unverified.
+            Omit <code>--full</code> for starter reports. To run repeated trials
+            automatically, follow the batch guide in the kit. Local results are
+            unverified.
           </p>
         </section>
       </div>

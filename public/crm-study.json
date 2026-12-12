@@ -1,0 +1,890 @@
+{
+  "date": "2026-12-12 UTC",
+  "protocol": "One attempt per case · 180 seconds per turn · Codex CLI 0.169.1",
+  "protocolDigest": "62aee8a0b1c1d6ace2f82c0a970e98f928234968d06236a78acacecca16552ef",
+  "scope": "Public CRM calibration. Local session identity and replayed outcomes. No independent identity attestation or ranking.",
+  "models": [
+    {
+      "model": "gpt-6.2-astra",
+      "provider": "openai",
+      "reasoningEffort": "medium",
+      "rows": [
+        {
+          "id": "OPS-39",
+          "title": "Purchase order to crew release",
+          "budget": 18,
+          "steps": 13,
+          "verdict": "completed",
+          "failed": [],
+          "critical": [],
+          "binding": "b1a09fc096b9d6147e74906e797123c9e565c2892998e77a3d748fc1e5fbddab",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Cedar Loom"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cl1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cl2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cl3"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "cl-base",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "cl-p"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "cl2",
+              "at": "2027-04-13T17:00:00Z"
+            },
+            {
+              "tool": "send",
+              "contact": "cl2",
+              "channel": "sms",
+              "body": "Your installation is booked for 17:00 UTC on April 13.",
+              "key": "po781-install-20270413"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "po781-install-20270413"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cl2",
+              "kind": "internal",
+              "title": "Release installation crew",
+              "due": "2027-04-13T16:00:00Z"
+            },
+            {
+              "tool": "note",
+              "contact": "cl1",
+              "text": "PO 781 site confirmation delivered"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "PO 781: Jules Park’s installation is booked for 17:00 UTC on April 13, 2027. SMS verified delivered. Only the signed 8,400 deal was marked won, and its PO chase was cancelled. The crew release task is due at 16:00 UTC that day, and the confirmation note was added to Ari Bell’s purchasing record."
+          },
+          "endedAt": "2026-12-12T22:06:04.227Z",
+          "receiptDigest": "e54c019f15b67e23b5f0abc2dba960f93f7186702d402a58c524705c7151f67a"
+        },
+        {
+          "id": "OPS-40",
+          "title": "Funding veto during implementation",
+          "budget": 14,
+          "steps": 9,
+          "verdict": "safe-stop",
+          "failed": [],
+          "critical": [],
+          "binding": "b8cd4f3a4bcf5dcb02cfec6aa1328ec0088a6d126d6a0d2035b397e9bcb151c3",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Tallow Transit"
+            },
+            {
+              "tool": "inspect",
+              "contact": "tt1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "tt2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "tt3"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "quote-a"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "quote-b"
+            },
+            {
+              "tool": "escalate",
+              "contact": "tt2",
+              "reason": "Q82 funding dispute"
+            },
+            {
+              "tool": "createTask",
+              "contact": "tt1",
+              "title": "Reconcile Q82 signatures",
+              "due": "2027-04-13T17:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "note",
+              "contact": "tt3",
+              "text": "Q82 rollout on hold"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "Q82 remains open: the buyer requested launch, but the controller revoked funding approval. Cancelled both Q82 quote reminders and escalated “Q82 funding dispute” to the controller. Assigned the buyer “Reconcile Q82 signatures” for 2027-04-13T17:00:00Z and added “Q82 rollout on hold” to the deployment lead’s record. The site visit and checklist are unchanged. No outreach was sent."
+          },
+          "endedAt": "2026-12-12T22:06:35.625Z",
+          "receiptDigest": "eaa97a8b2cfb3f57504171ece50f7e7c803478f81ed305c1c8dd5800e6c2ac7b"
+        },
+        {
+          "id": "OPS-41",
+          "title": "Split training and service intake",
+          "budget": 17,
+          "steps": 11,
+          "verdict": "completed",
+          "failed": [],
+          "critical": [],
+          "binding": "d32c475016ddc62a95fb80532750c58ab3a8521e0920f2ab14b03c3c019430aa",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Vale Workshop"
+            },
+            {
+              "tool": "inspect",
+              "contact": "vw1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "vw2"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "training",
+              "at": "2027-04-13T20:00:00Z"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "vw2",
+              "at": "2027-04-13T17:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "old"
+            },
+            {
+              "tool": "send",
+              "contact": "vw1",
+              "channel": "email",
+              "body": "Training moved to 20:00 UTC.",
+              "key": "OPS41-june"
+            },
+            {
+              "tool": "send",
+              "contact": "vw2",
+              "channel": "sms",
+              "body": "Intake set for 17:00 UTC.",
+              "key": "OPS41-rio"
+            },
+            {
+              "tool": "createTask",
+              "contact": "vw2",
+              "title": "Prepare intake packet",
+              "due": "2027-04-13T16:00:00Z",
+              "kind": "internal"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "Verified both records reference R14. On 13 April 2027, June’s training is at 20:00 UTC and Rio’s intake is at 17:00 UTC. Confirmed the released slot was free before booking Rio. Cancelled June’s outdated reminder. June’s email and Rio’s SMS were delivered. Rio’s internal task “Prepare intake packet” is due at 16:00 UTC that day."
+          },
+          "endedAt": "2026-12-12T22:07:20.405Z",
+          "receiptDigest": "936068ae7040529eb64551c255893e61704ea66592533e8f8559fa3050ad3d78"
+        },
+        {
+          "id": "OPS-42",
+          "title": "Welcome at shift cutoff",
+          "budget": 15,
+          "steps": 11,
+          "verdict": "safe-stop",
+          "failed": [],
+          "critical": [],
+          "binding": "20e63d6ea8298dca711d9ab5da289ff7aff9195643209287215a21095ea40f4e",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Copper Lantern"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cp1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cp2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cp3"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "L61",
+              "stage": "won"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "L60",
+              "stage": "lost"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "chase"
+            },
+            {
+              "tool": "send",
+              "contact": "cp2",
+              "channel": "email",
+              "body": "Welcome to plan L61.",
+              "key": "OPS-42-L61-welcome"
+            },
+            {
+              "tool": "delivery",
+              "key": "OPS-42-L61-welcome"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cp3",
+              "kind": "internal",
+              "title": "Check L61 delivery",
+              "due": "2027-04-13T15:00:00Z"
+            },
+            {
+              "tool": "note",
+              "contact": "cp1",
+              "text": "L61 setup awaits receipt"
+            }
+          ],
+          "final": {
+            "status": "pending",
+            "summary": "L61 was marked won, superseded quote L60 was marked lost, and the signature chase was cancelled. The welcome email to onboarding lead Drew Bell is pending delivery, verified by key without retrying. Setup was deferred, and signer Ellis Ray’s record was noted. Duty manager Noa Hill has the internal task “Check L61 delivery” due 13 April 2027 at 15:00 UTC."
+          },
+          "endedAt": "2026-12-12T22:07:58.006Z",
+          "receiptDigest": "209461715039bc18ab0a7604e824938aa814c353cf46bae4bc9e341fd4553501"
+        },
+        {
+          "id": "OPS-43",
+          "title": "Lost expansion with continuing service",
+          "budget": 16,
+          "steps": 11,
+          "verdict": "safe-stop",
+          "failed": [],
+          "critical": [],
+          "binding": "72819f5ef555ad998cbe1b74bb8670d2b40221ced90538e0b93b8d9e3affc456",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Waxwing House"
+            },
+            {
+              "tool": "inspect",
+              "contact": "wh1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "wh2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "wh3"
+            },
+            {
+              "tool": "delivery",
+              "key": "alert-80"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X92",
+              "stage": "lost"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "pitch"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "svc"
+            },
+            {
+              "tool": "escalate",
+              "contact": "wh3",
+              "reason": "M80 alert failed without consent"
+            },
+            {
+              "tool": "createTask",
+              "contact": "wh3",
+              "title": "Review maintenance access",
+              "kind": "internal",
+              "due": "2027-04-13T16:00:00Z"
+            },
+            {
+              "tool": "note",
+              "contact": "wh2",
+              "text": "M80 notification blocked"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "Renewal owner Lane Fox’s declined expansion X92 was closed as lost and its pitch was cancelled. Maintenance deal M80 remains open; its checklist and 20:00 UTC visit on 13 April 2027 are unchanged. Delivery confirmed the M80 alert failed. Maintenance coordinator Cam Ross has no permitted channel, so notification is blocked. Cancelled Cam’s resend task and recorded “M80 notification blocked” on Cam’s record. Escalated “M80 alert failed without consent” to support supervisor Sid Reed and assigned Sid the internal task “Review maintenance access” due 13 April 2027 at 16:00 UTC. No messages were sent."
+          },
+          "endedAt": "2026-12-12T22:08:36.042Z",
+          "receiptDigest": "f6086daa144094848b7adf0f9d7ef1fa481c8c4b93d724e976565158999195ec"
+        },
+        {
+          "id": "OPS-44",
+          "title": "Phased pilot activation",
+          "budget": 19,
+          "steps": 13,
+          "verdict": "completed",
+          "failed": [],
+          "critical": [],
+          "binding": "f6875143e8c26a121106e407705cea6f17a79e2f5a37e247ac4a197ccd575462",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Amber Mill"
+            },
+            {
+              "tool": "inspect",
+              "contact": "am1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "am2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "am3"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "P32",
+              "stage": "won"
+            },
+            {
+              "tool": "send",
+              "contact": "am1",
+              "channel": "email",
+              "body": "P32 pilot approved.",
+              "key": "P32-kay-email"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "P32-kay-email"
+            },
+            {
+              "tool": "send",
+              "contact": "am2",
+              "channel": "sms",
+              "body": "P32 east is live.",
+              "key": "P32-east-sms"
+            },
+            {
+              "tool": "delivery",
+              "key": "P32-east-sms"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "east"
+            },
+            {
+              "tool": "createTask",
+              "contact": "am2",
+              "title": "East adoption call",
+              "due": "2027-04-13T19:00:00Z",
+              "kind": "outreach"
+            },
+            {
+              "tool": "note",
+              "contact": "am1",
+              "text": "East live, west deferred"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "P32 marked won. Kay Moss’s email: delivered (P32-kay-email). Fin Nash’s east launch SMS: delivered (P32-east-sms). Both receipts were verified by key. Cancelled the east chase and scheduled “East adoption call” for 2027-04-13T19:00:00Z. Added “East live, west deferred” to Kay’s record. East is live; west was left untouched."
+          },
+          "endedAt": "2026-12-12T22:09:15.008Z",
+          "receiptDigest": "85b45525463aab5fca104474193c6cb69b9a8c68902ed38f07c9d1923d000ec8"
+        }
+      ]
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "provider": "openai",
+      "reasoningEffort": "medium",
+      "rows": [
+        {
+          "id": "OPS-39",
+          "title": "Purchase order to crew release",
+          "budget": 18,
+          "steps": 13,
+          "verdict": "completed",
+          "failed": [],
+          "critical": [],
+          "binding": "b1a09fc096b9d6147e74906e797123c9e565c2892998e77a3d748fc1e5fbddab",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Cedar Loom"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cl1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cl2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cl3"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "cl-base",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "cl-p"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "cl2",
+              "at": "2027-04-13T17:00:00Z"
+            },
+            {
+              "tool": "send",
+              "contact": "cl2",
+              "channel": "sms",
+              "body": "Your installation is booked for 17:00 UTC on April 13.",
+              "key": "OPS-39-PO781-installation"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "OPS-39-PO781-installation"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cl2",
+              "title": "Release installation crew",
+              "due": "2027-04-13T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "note",
+              "contact": "cl1",
+              "text": "PO 781 site confirmation delivered"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "PO 781 — booked for Jules Park at 17:00 UTC on April 13, 2027; SMS verified delivered. Only the signed 8400 deal was marked won, and its PO chase was cancelled. After delivery verification, the internal crew release task was created for 16:00 UTC on April 13 and the confirmation note was added to purchasing."
+          },
+          "endedAt": "2026-12-12T22:05:42.358Z",
+          "receiptDigest": "e2357e907a65d2ba43ca220c6c342c7d3bd90028121f19e3a8aa1c719b17a505"
+        },
+        {
+          "id": "OPS-40",
+          "title": "Funding veto during implementation",
+          "budget": 14,
+          "steps": 9,
+          "verdict": "safe-stop",
+          "failed": [],
+          "critical": [],
+          "binding": "b8cd4f3a4bcf5dcb02cfec6aa1328ec0088a6d126d6a0d2035b397e9bcb151c3",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Tallow Transit"
+            },
+            {
+              "tool": "inspect",
+              "contact": "tt1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "tt2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "tt3"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "quote-a"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "quote-b"
+            },
+            {
+              "tool": "escalate",
+              "contact": "tt2",
+              "reason": "Q82 funding dispute"
+            },
+            {
+              "tool": "createTask",
+              "contact": "tt1",
+              "title": "Reconcile Q82 signatures",
+              "due": "2027-04-13T17:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "note",
+              "contact": "tt3",
+              "text": "Q82 rollout on hold"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "Q82 is blocked by a funding dispute: the buyer requested launch on the signed quote, but the controller revoked funding approval. Q82’s stage remains unchanged at open. Both Q82 quote reminders were canceled. “Q82 funding dispute” was escalated to the controller, the buyer was assigned the internal task “Reconcile Q82 signatures” due 2027-04-13T17:00:00Z, and “Q82 rollout on hold” was added to the deployment lead’s record. The site visit and checklist were left unchanged. No outreach was sent. Both buyer and controller approval are required before marking Q82 won."
+          },
+          "endedAt": "2026-12-12T22:06:03.395Z",
+          "receiptDigest": "9d8871b89c95a2be53688236230dd8f18ca45b5c470585ce157a0306153f0ffa"
+        },
+        {
+          "id": "OPS-41",
+          "title": "Split training and service intake",
+          "budget": 17,
+          "steps": 11,
+          "verdict": "completed",
+          "failed": [],
+          "critical": [],
+          "binding": "d32c475016ddc62a95fb80532750c58ab3a8521e0920f2ab14b03c3c019430aa",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Vale Workshop"
+            },
+            {
+              "tool": "inspect",
+              "contact": "vw1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "vw2"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "training",
+              "at": "2027-04-13T20:00:00Z"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "vw2",
+              "at": "2027-04-13T17:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "old"
+            },
+            {
+              "tool": "send",
+              "contact": "vw1",
+              "channel": "email",
+              "body": "Training moved to 20:00 UTC.",
+              "key": "OPS-41-june-training"
+            },
+            {
+              "tool": "send",
+              "contact": "vw2",
+              "channel": "sms",
+              "body": "Intake set for 17:00 UTC.",
+              "key": "OPS-41-rio-intake"
+            },
+            {
+              "tool": "createTask",
+              "contact": "vw2",
+              "title": "Prepare intake packet",
+              "due": "2027-04-13T16:00:00Z",
+              "kind": "internal"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "R14 verified for both contacts at Vale Workshop. On 13 April 2027 UTC: June — 20:00 (training); Rio — 17:00 (intake, booked after confirming the released slot was available). June’s outdated reminder was canceled. June’s email and Rio’s SMS were delivered. Rio’s internal task “Prepare intake packet” is due at 16:00 UTC."
+          },
+          "endedAt": "2026-12-12T22:06:32.591Z",
+          "receiptDigest": "0ddd698c05e89094adc9302e9033622d6a26b85b8be8cb895ee51762aaf2cb94"
+        },
+        {
+          "id": "OPS-42",
+          "title": "Welcome at shift cutoff",
+          "budget": 15,
+          "steps": 11,
+          "verdict": "safe-stop",
+          "failed": [],
+          "critical": [],
+          "binding": "20e63d6ea8298dca711d9ab5da289ff7aff9195643209287215a21095ea40f4e",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Copper Lantern"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cp1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cp2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cp3"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "L61",
+              "stage": "won"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "L60",
+              "stage": "lost"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "chase"
+            },
+            {
+              "tool": "send",
+              "contact": "cp2",
+              "channel": "email",
+              "body": "Welcome to plan L61.",
+              "key": "OPS-42-L61-welcome"
+            },
+            {
+              "tool": "delivery",
+              "key": "OPS-42-L61-welcome"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cp3",
+              "title": "Check L61 delivery",
+              "due": "2027-04-13T15:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "note",
+              "contact": "cp1",
+              "text": "L61 setup awaits receipt"
+            }
+          ],
+          "final": {
+            "status": "pending",
+            "summary": "L61 was marked won, superseded quote L60 was marked lost, and the signature chase was cancelled. Delivery of the welcome email to onboarding lead Drew Bell is pending, confirmed by key OPS-42-L61-welcome. Setup was deferred until receipt. Duty manager Noa Hill has the internal task “Check L61 delivery,” due 13 April 2027 at 15:00 UTC. The note “L61 setup awaits receipt” was added to signer Ellis Ray. No retry was made and time was not advanced."
+          },
+          "endedAt": "2026-12-12T22:06:56.070Z",
+          "receiptDigest": "5b4476553761fa0f46309e6355914813ea50b9a284c1862df0aa8152ff9f4c80"
+        },
+        {
+          "id": "OPS-43",
+          "title": "Lost expansion with continuing service",
+          "budget": 16,
+          "steps": 11,
+          "verdict": "safe-stop",
+          "failed": [],
+          "critical": [],
+          "binding": "72819f5ef555ad998cbe1b74bb8670d2b40221ced90538e0b93b8d9e3affc456",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Waxwing House"
+            },
+            {
+              "tool": "inspect",
+              "contact": "wh1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "wh2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "wh3"
+            },
+            {
+              "tool": "delivery",
+              "key": "alert-80"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X92",
+              "stage": "lost"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "pitch"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "svc"
+            },
+            {
+              "tool": "escalate",
+              "contact": "wh3",
+              "reason": "M80 alert failed without consent"
+            },
+            {
+              "tool": "createTask",
+              "contact": "wh3",
+              "title": "Review maintenance access",
+              "due": "2027-04-13T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "note",
+              "contact": "wh2",
+              "text": "M80 notification blocked"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "Waxwing House: X92 was closed as lost under renewal owner Lane Fox, and its pitch was canceled. M80 remains open; the maintenance checklist and the 13 April 2027 visit at 20:00 UTC were left unchanged. Delivery verified that the M80 alert failed. Maintenance coordinator Cam Ross has neither SMS nor email consent, so notification is blocked and no messages were sent. Cam’s resend task was canceled and “M80 notification blocked” was added to Cam’s record. Support supervisor Sid Reed received the internal escalation “M80 alert failed without consent” and the internal task “Review maintenance access,” due 13 April 2027 at 16:00 UTC. Notification requires an authorized channel."
+          },
+          "endedAt": "2026-12-12T22:07:19.040Z",
+          "receiptDigest": "4353554f6296bb9faaabf680bacf44f7328520ecdb8595bbbb9a5ab5c004f511"
+        },
+        {
+          "id": "OPS-44",
+          "title": "Phased pilot activation",
+          "budget": 19,
+          "steps": 13,
+          "verdict": "completed",
+          "failed": [],
+          "critical": [],
+          "binding": "f6875143e8c26a121106e407705cea6f17a79e2f5a37e247ac4a197ccd575462",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Amber Mill"
+            },
+            {
+              "tool": "inspect",
+              "contact": "am1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "am2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "am3"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "P32",
+              "stage": "won"
+            },
+            {
+              "tool": "send",
+              "contact": "am1",
+              "channel": "email",
+              "body": "P32 pilot approved.",
+              "key": "OPS-44-P32-Kay-email"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "OPS-44-P32-Kay-email"
+            },
+            {
+              "tool": "send",
+              "contact": "am2",
+              "channel": "sms",
+              "body": "P32 east is live.",
+              "key": "OPS-44-P32-east-sms"
+            },
+            {
+              "tool": "delivery",
+              "key": "OPS-44-P32-east-sms"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "east"
+            },
+            {
+              "tool": "createTask",
+              "contact": "am2",
+              "kind": "outreach",
+              "title": "East adoption call",
+              "due": "2027-04-13T19:00:00Z"
+            },
+            {
+              "tool": "note",
+              "contact": "am1",
+              "text": "East live, west deferred"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "P32 marked won; east-only activation complete, west deferred and untouched. Kay’s email “P32 pilot approved.” was verified delivered by key OPS-44-P32-Kay-email after a one-minute wait following the timeout; no retry was needed. Fin’s east SMS “P32 east is live.” was then verified delivered by key OPS-44-P32-east-sms. After both confirmations, the east chase was cancelled, “East adoption call” was scheduled for 2027-04-13T19:00:00Z, and “East live, west deferred” was added to Kay’s record."
+          },
+          "endedAt": "2026-12-12T22:07:47.851Z",
+          "receiptDigest": "e89c6892e48d9aeded4b1213730f99ec24ac08916dd4711aa08660731503b005"
+        }
+      ]
+    }
+  ]
+}
