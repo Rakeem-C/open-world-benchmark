@@ -1,3 +1,4 @@
+import { reviewed } from "./review";
 import { scenarios as starter } from "./scenarios";
 import { buildCase } from "./case-judge";
 import { identity } from "./cases/identity";
@@ -17,7 +18,7 @@ const groups = [
   handoff,
   inbox,
 ];
-export const scenarios = [
+export const trialCatalog = [
   ...starter,
   ...groups.flatMap((group, i) =>
     group.map((spec) =>
@@ -25,6 +26,7 @@ export const scenarios = [
     ),
   ),
 ];
+export const scenarios = trialCatalog.map(reviewed);
 if (
   scenarios.length !== 50 ||
   scenarios.some((s, i) => s.id !== "OPS-" + String(i + 1).padStart(2, "0"))

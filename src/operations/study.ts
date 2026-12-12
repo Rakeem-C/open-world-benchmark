@@ -1,5 +1,5 @@
 import { fingerprint } from "../core/schema";
-import { scenarios } from "./catalog";
+import { trialCatalog, scenarios } from "./catalog";
 import { scenarioBinding, replay } from "./evaluate";
 import { z } from "zod";
 
@@ -20,11 +20,17 @@ const receipt = z.strictObject({
   date: z.iso.datetime(),
   digest: hash,
 });
-const tasks = scenarios.slice(38, 44);
+type Sample = "handoff" | "full";
+const plan = (sample: Sample) =>
+  sample === "full" ? trialCatalog : trialCatalog.slice(38, 44);
 const protocolDigest =
   "62aee8a0b1c1d6ace2f82c0a970e98f928234968d06236a78acacecca16552ef";
 const roster = ["gpt-6.2-astra", "gpt-6.2-sol"] as const;
-export function studyFromReceipts(values: unknown[]) {
+export function studyFromReceipts(
+  values: unknown[],
+  sample: Sample = "handoff",
+) {
+  const tasks = plan(sample);
   if (values.length !== tasks.length * roster.length)
     throw Error("Incomplete trial roster");
   const all = values.map((v) => receipt.parse(v));
@@ -45,15 +51,31 @@ export function studyFromReceipts(values: unknown[]) {
       const saved = r.report as {
         final: { summary: string; status: "pending" | "blocked" | "completed" };
       };
-      const result = replay(s, r.actions, saved.final, r.submitted);
+      const recorded = replay(s, r.actions, saved.final, r.submitted);
       if (
-        result.steps !== r.actions.length ||
-        fingerprint(result) !== fingerprint(saved)
+        recorded.steps !== r.actions.length ||
+        fingerprint(recorded) !== fingerprint(saved)
       )
         throw Error("Transcript does not reproduce recorded evidence");
+      const current = scenarios.find((x) => x.id === s.id)!;
+      const result = current.rubricRevision
+        ? replay(current, r.actions, saved.final, r.submitted)
+        : recorded;
+      const revision = current.rubricRevision
+        ? {
+            revision: current.rubricRevision,
+            originalVerdict: recorded.verdict,
+            originalFailed: Object.keys(recorded.checks).filter(
+              (key) => !recorded.checks[key],
+            ),
+            currentBinding: scenarioBinding(current),
+          }
+        : undefined;
       return {
+        ...(revision && { revision }),
         id: s.id,
         title: s.title,
+        ...(sample === "full" && { workflow: s.workflow }),
         budget: s.budget,
         steps: result.steps,
         verdict: result.verdict,
@@ -83,7 +105,8 @@ export function studyFromReceipts(values: unknown[]) {
 }
 
 // Recompute the tool observations as well as each summary, using only public inputs.
-export function verifyStudy(value: unknown) {
+export function verifyStudy(value: unknown, sample: Sample = "handoff") {
+  const tasks = plan(sample);
   const doc = z
     .object({
       models: z.array(
@@ -126,7 +149,7 @@ export function verifyStudy(value: unknown) {
       };
     }),
   );
-  const rebuilt = studyFromReceipts(receipts);
+  const rebuilt = studyFromReceipts(receipts, sample);
   if (fingerprint(rebuilt) !== fingerprint(value))
     throw Error("Study results differ from replay");
   return rebuilt;

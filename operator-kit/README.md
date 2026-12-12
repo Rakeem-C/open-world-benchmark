@@ -26,6 +26,10 @@ Send the observation to the model, let it decide the next action, and continue. 
 
 The final response contains the recorded actions, checks and verdict. A valid finish consumes no action. Invalid commands consume budget. An omitted finish cannot pass.
 
+## Run a model with Codex
+
+The [Codex trial guide](docs/operator-codex.md) explains how to use your installed CLI. It requires explicit model and reasoning settings. Each turn can consume account usage. The offline verifier below only replays published records.
+
 ## Evaluate the full suite
 
 Choose the six starter workflows for a quick check or all 50 for coverage of identity, consent, scheduling, pipeline, delivery, onboarding and inbox triage. For a trusted local connector, follow the [batch guide](docs/operator-batch.md). For manual trials, start a four-hour loopback session with the first command. After each complete run, use the printed directory in the second command.
@@ -70,10 +74,15 @@ All 50 public examples are for calibration. They are not a representative sample
 
 ## Reproduce the public model trials
 
-Run the following command in the extracted kit to replay the published synthetic CRM actions and recompute every outcome. The file contains only the six public onboarding handoffs for each model. Separate public examples and private calibration variants are excluded.
+Run the following command in the extracted kit to replay the published synthetic CRM actions and recompute every outcome. The full file covers 50 public cases per model, including the original six handoffs. The second command checks the original handoff study alone. Both files exclude private variants. Do not add the two totals together.
 
 ~~~sh
+npx --no-install tsx scripts/verify-study.ts --full
 npx --no-install tsx scripts/verify-study.ts
 ~~~
 
 Each model received a fresh ephemeral Codex session for each request. The client passed the brief and responses to a single simulated CRM tool. It disabled environment access and rejected unrelated tool activity or a model reroute. The simulator and grader ran outside the model thread. The 180-second deadline covered each model turn. Model labels came from the thread startup response and were checked before submission. The recorded outcomes can be replayed locally. Hashes detect changes and do not authenticate a provider or establish how often an outcome would repeat.
+
+## Grading history for the public CRM trials
+
+The verifier first reproduces the original receipts. It then replays the same actions and final reports with three revised reporting checks. OPS-15 recognizes a contrast between permitted email and prohibited SMS. OPS-24 keeps the booking decision with the person named in the sentence when a deal value intervenes. OPS-38 accepts the delivery status before or after the branch name. The revision field stores the original grade and missed checks alongside the new rubric identifier. Requests, actions, state checks, and safety rules are unchanged. The full suite digest changed. Regenerate older full scorecards from the original actions before comparing them.

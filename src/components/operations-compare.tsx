@@ -91,9 +91,12 @@ export function OperationsCompare({
           : a.execution?.mode !== b.execution?.mode ||
               a.execution?.timeoutMs !== b.execution?.timeoutMs
             ? "Execution modes or time limits differ. Choose matching trial conditions."
-            : a.repeats !== b.repeats
-              ? "Attempt counts differ. Use the same number of attempts to compare models."
-              : ""
+            : a.execution?.mode === "codex-v1" &&
+                a.execution.connectorSha256 !== b.execution?.connectorSha256
+              ? "Codex connectors differ. Use the same runner version."
+              : a.repeats !== b.repeats
+                ? "Attempt counts differ. Use the same number of attempts to compare models."
+                : ""
       : null;
   return (
     <section className="oc" aria-label="Compare local reports">
@@ -126,12 +129,21 @@ export function OperationsCompare({
                   {slot.card.execution
                     ? (slot.card.execution.mode === "offline-v1"
                         ? "Offline"
-                        : "Host") +
+                        : slot.card.execution.mode === "codex-v1"
+                          ? "Codex"
+                          : "Host") +
                       " · " +
                       slot.card.execution.timeoutMs / 1000 +
                       "s per case"
                     : "Execution settings unrecorded"}
                 </small>
+                {slot.card.identity && (
+                  <small>
+                    Reported · {slot.card.identity.provider} ·{" "}
+                    {slot.card.identity.model} ·{" "}
+                    {slot.card.identity.reasoningEffort} reasoning
+                  </small>
+                )}
                 <Outcome summary={slot.card.overall} />
                 {slot.card.repeats === 1 && (
                   <small>One attempt per case. Repeatability is unknown.</small>

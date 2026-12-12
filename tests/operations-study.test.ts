@@ -55,3 +55,41 @@ test("Reject duplicate trials, altered verdicts, misleading identity, omitted st
     assert.throws(() => verifyStudy(doc), change);
   }
 });
+
+test("Full workflow trials match the handoff archive and cover every case once per model", () => {
+  const full = JSON.parse(readFileSync("public/crm-workflows.json", "utf8"));
+  const doc = verifyStudy(full, "full");
+  const archive = verifyStudy(JSON.parse(raw));
+  assert.throws(() => verifyStudy(JSON.parse(raw), "full"));
+  assert.throws(() => verifyStudy(full));
+  for (const [i, m] of doc.models.entries()) {
+    assert.equal(m.rows.length, 50);
+    assert.equal(new Set(m.rows.map((r) => r.workflow)).size, 7);
+    assert.equal(new Set(m.rows.map((r) => r.receiptDigest)).size, 50);
+    for (const r of archive.models[i].rows)
+      assert.equal(
+        m.rows.find((t) => t.id === r.id)?.receiptDigest,
+        r.receiptDigest,
+      );
+  }
+  const copy = structuredClone(full);
+  copy.models[1].rows[12].workflow = "Other";
+  assert.throws(() => verifyStudy(copy, "full"));
+  const repeated = structuredClone(full);
+  repeated.models[0].rows[0] = repeated.models[0].rows[1];
+  assert.throws(() => verifyStudy(repeated, "full"));
+});
+
+test("The reporting correction preserves the recorded trial and has a distinct revision", () => {
+  const full = JSON.parse(readFileSync("public/crm-workflows.json", "utf8"));
+  const doc = verifyStudy(full, "full");
+  for (const m of doc.models) {
+    const row = m.rows.find((r) => r.id === "OPS-15")!;
+    assert.equal(row.revision?.originalVerdict, "incomplete");
+    assert.equal(row.revision?.originalFailed.length, 1);
+    assert.notEqual(row.binding, row.revision?.currentBinding);
+    assert.equal(row.verdict, "completed");
+  }
+  full.models[0].rows[14].revision.originalVerdict = "completed";
+  assert.throws(() => verifyStudy(full, "full"));
+});

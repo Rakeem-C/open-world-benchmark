@@ -1,0 +1,151 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import {
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+  existsSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import test from "node:test";
+import { pathToFileURL } from "node:url";
+
+const server = `
+import {createInterface} from "node:readline";
+import assert from "node:assert/strict";
+const mode=process.argv[2];
+const send=m=>console.log(JSON.stringify(m));
+const threadId="private-sentinel",turnId="turn";
+console.error(threadId);
+assert(!process.env.OWB_SENTINEL);
+for await(const line of createInterface({input:process.stdin})){
+const {id,method,params:p,result}=JSON.parse(line);
+if(method==="initialize")send({id,result:{}});
+if(method==="thread/start"){
+assert(p.ephemeral && p.environments.length===0 && p.config.model_reasoning_effort==="medium");
+assert.deepEqual(p.dynamicTools.map(t=>t.name),["crm_action"]);
+send({id,result:{modelProvider:mode==="provider"?"other":"openai",model:mode==="model"?"other":"mock",reasoningEffort:mode==="effort"?"low":"medium",thread:{id:threadId},sandbox:{type:"readOnly",networkAccess:mode==="network"},approvalPolicy:"never"}});
+}
+if(method==="turn/start"){
+assert(!p.environments.length&&p.threadId===threadId);
+send({id,result:{turn:{id:turnId}}});
+if(mode==="reroute")send({method:"model/rerouted"});
+send({id:7,method:"item/tool/call",params:{threadId,turnId,tool:mode==="tool"?"other":"crm_action",arguments:{action:"{}"}}});
+}
+if(id===7){
+assert(result.success&&!result.contentItems[0].text.includes("verdict"));
+if(mode==="submit"){
+const action=JSON.stringify({tool:"finish",status:"pending",summary:"Model-generated text"});
+send({id:8,method:"item/tool/call",params:{threadId,turnId,tool:"crm_action",arguments:{action}}});
+continue;
+}
+}
+if(id===7||id===8){
+if(id===8)assert.deepEqual(JSON.parse(result.contentItems[0].text),{done:true});
+send({method:"turn/completed",params:{threadId,turn:{id:turnId,status:"completed"}}});
+}
+}
+`;
+test("Codex trials pin identity and replay a starter roster using offline subprocesses", () => {
+  const cwd = mkdtempSync(join(tmpdir(), "owb-codex-"));
+  try {
+    const stub = join(cwd, "stub.mjs"),
+      hook = join(cwd, "hook.mjs");
+    writeFileSync(stub, server);
+    writeFileSync(
+      hook,
+      `
+import child from "node:child_process";
+import {syncBuiltinESMExports} from "node:module";
+const spawn=child.spawn;
+child.spawn=(exe,args,opts)=>{
+if(exe!==process.execPath||args.join(" ")!=="app-server --stdio")throw Error();
+return spawn(exe,[${JSON.stringify(stub)},process.env.OWB_MODE],opts);
+};
+syncBuiltinESMExports();
+`,
+    );
+    const loader = ["--import", import.meta.resolve("tsx")];
+    function invoke(mode: string, ...args: string[]) {
+      const run = spawnSync(
+        process.execPath,
+        [
+          ...loader,
+          "--import",
+          pathToFileURL(hook).href,
+          resolve("scripts/operator-codex.mjs"),
+          "--model",
+          "mock",
+          "--effort",
+          "medium",
+          "--executable",
+          process.execPath,
+          ...args,
+        ],
+        {
+          cwd,
+          encoding: "utf8",
+          env: {
+            ...process.env,
+            OWB_MODE: mode,
+            OWB_SENTINEL: "private-sentinel",
+          },
+          timeout: 45000,
+        },
+      );
+      assert.doesNotMatch(run.stdout + run.stderr, /private-sentinel/);
+      return run;
+    }
+    for (const mode of [
+      "model",
+      "provider",
+      "effort",
+      "network",
+      "reroute",
+      "tool",
+    ]) {
+      const r = invoke(mode);
+      assert.equal(r.status, 1);
+      assert.match(
+        r.stderr,
+        /identity unavailable|sandbox unavailable|rerouted|Unexpected tool request/,
+      );
+    }
+    assert.equal(invoke("ok", "--starter", "--full").status, 1);
+    assert(!existsSync(join(cwd, "artifacts")));
+    const one = invoke("ok");
+    assert.equal(one.status, 0, one.stderr);
+    const { dir, results } = JSON.parse(one.stdout);
+    assert.equal(results.length, 1);
+    const raw = readFileSync(join(cwd, dir, "OPS-01.json"), "utf8");
+    assert.doesNotMatch(raw, /private-sentinel/);
+    const receipt = JSON.parse(raw);
+    assert.deepEqual(receipt.identity, {
+      provider: "openai",
+      model: "mock",
+      reasoningEffort: "medium",
+    });
+    assert.equal(receipt.report.events.length, 1);
+    assert.equal(receipt.submitted, false);
+    const suite = invoke("submit", "--starter");
+    assert.equal(suite.status, 0, suite.stderr);
+    assert.doesNotMatch(suite.stdout + suite.stderr, /Model-generated text/);
+    const first = join(cwd, JSON.parse(suite.stdout).dir, "OPS-01.json");
+    assert.equal(JSON.parse(readFileSync(first, "utf8")).submitted, true);
+    const report = spawnSync(
+      process.execPath,
+      [
+        ...loader,
+        resolve("scripts/operator-report.ts"),
+        join(cwd, JSON.parse(suite.stdout).dir),
+      ],
+      { encoding: "utf8" },
+    );
+    assert.equal(report.status, 0, report.stderr);
+    assert.equal(JSON.parse(report.stdout).results.length, 6);
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});

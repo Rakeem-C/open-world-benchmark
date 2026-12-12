@@ -3,7 +3,8 @@ $root=Split-Path $PSScriptRoot -Parent
 $files=@('operator-kit/package.json','operator-kit/package-lock.json','operator-kit/README.md','LICENSE','src/core/schema.ts','src/operations/engine.ts','src/operations/types.ts','src/operations/scenarios.ts','src/operations/evaluate.ts','src/operations/scorecard.ts','scripts/operator.ts','scripts/operator-pilot.ts','scripts/operator-report.ts','tests/operations-engine.test.ts','tests/operations-evaluation.test.ts','tests/operations-scenarios.test.ts')
 $files+=@('docs/operator-batch.md','scripts/operator-batch.ts','tests/operations-catalog.test.ts','tests/operations-batch.test.ts','src/operations/import-report.ts','src/operations/catalog.ts','src/operations/case-judge.ts','src/operations/cases/contract.ts','src/operations/cases/identity.ts','src/operations/cases/outreach.ts','src/operations/cases/calendar.ts','src/operations/cases/pipeline.ts','src/operations/cases/delivery.ts','src/operations/cases/handoff.ts','src/operations/cases/inbox.ts')
 $files+=@('scripts/operator-offline.py','scripts/linux-probe-driver.py','scripts/prepare-node-runtime.sh')
-$files+=@('src/operations/study.ts','scripts/verify-study.ts','public/crm-study.json','tests/operations-study.test.ts')
+$files+=@('src/operations/review.ts','src/operations/study.ts','scripts/verify-study.ts','public/crm-study.json','public/crm-workflows.json','tests/operations-study.test.ts')
+$files+=@('scripts/operator-codex.mjs','tests/operations-codex.test.ts','docs/operator-codex.md','tests/operator-compare.test.ts')
 Add-Type -AssemblyName System.IO.Compression
 $public=New-Item -ItemType Directory -Path (Join-Path $root 'public') -Force
 $target=Join-Path $public.FullName 'open-world-operator.zip'

@@ -43,6 +43,53 @@ try {
     fullPage: true,
   });
   await page.getByRole("link", { name: "View model trials" }).click();
+  const full = verifyStudy(
+    await (await page.request.get(base + "/crm-workflows.json")).json(),
+    "full",
+  );
+  const section = page.locator("#workflow-study");
+  assert.equal(await section.locator("details.ws-group").count(), 7);
+  assert.equal(await section.locator(".ws-case").count(), 50);
+  const observed = await section
+    .locator("a.ws-trace")
+    .evaluateAll((links) =>
+      Object.fromEntries(
+        links.map((a) => [
+          a.getAttribute("href")!,
+          a.getAttribute("data-result"),
+        ]),
+      ),
+    );
+  assert.equal(Object.keys(observed).length, 100);
+  for (const [i, m] of full.models.entries())
+    for (const row of m.rows)
+      assert.equal(observed["#trace-" + row.id + "-" + i], row.verdict);
+  await section.screenshot({
+    style: "header { position:static !important }",
+    path: output + "/workflows.png",
+  });
+  await section
+    .locator('details[data-workflow="Consent and outreach"] > summary')
+    .click();
+  await section.locator('a[href="#trace-OPS-15-1"]').click();
+  await page.locator('[data-case="OPS-15"]').waitFor();
+  for (const i of [1, 0]) {
+    const button = page.getByRole("button", {
+      name: i ? "GPT-6.2 Sol" : "GPT-6.2 Astra",
+      exact: true,
+    });
+    if (!i) await button.click();
+    assert.equal(await button.getAttribute("aria-pressed"), "true");
+    assert.equal(
+      await page.locator(".ops-reported p").textContent(),
+      full.models[i].rows[14].final.summary,
+    );
+  }
+  checks.push(
+    "All 100 workflow scores reproduce and both recorded CRM reports open from the scorecard",
+  );
+  await page.goto(base);
+  await page.reload();
   const study = page.locator("#handoff-study");
   const doc = verifyStudy(
     await (await page.request.get(base + "/crm-study.json")).json(),
@@ -263,6 +310,24 @@ try {
     .waitFor();
   checks.push("Blinded preference acknowledged");
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(base + "/#trace-OPS-50-0");
+  await page.locator('[data-case="OPS-50"]').waitFor();
+  assert.equal(
+    await page.locator(".ops-reported p").textContent(),
+    full.models[0].rows[49].final.summary,
+  );
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  );
+  await section.screenshot({
+    style: "header { position:static !important }",
+    path: output + "/workflows-mobile.png",
+  });
+  checks.push(
+    "Mobile deep link opens the selected trial without horizontal overflow",
+  );
   await page.goto(base);
   await page
     .getByRole("heading", { name: "Can an agent run a CRM workflow?" })

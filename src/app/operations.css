@@ -215,10 +215,20 @@ nav[aria-label="Engineering benchmark"] a[aria-current] {
   border-left: 1px solid #60857b;
   padding-left: 12px;
 }
+.ops-replay-anchor {
+  scroll-margin-top: 94px;
+}
 .ops-controls {
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
   padding: 16px 30px;
   border-bottom: 1px solid #dce5e0;
+}
+.ops-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 .ops-switch {
   display: flex;
@@ -243,6 +253,11 @@ nav[aria-label="Engineering benchmark"] a[aria-current] {
   background: #fff;
   box-shadow: 0 1px 4px #102b211f;
   border-color: #dee5e0;
+}
+.ops-trials button[aria-pressed="true"] {
+  color: #fff;
+  background: #075341;
+  border-color: #075341;
 }
 .ops-control-note,
 .ops-evidence-title > span {
@@ -653,6 +668,11 @@ nav[aria-label="Engineering benchmark"] a[aria-current] {
     padding: 14px 16px;
     display: grid;
     gap: 9px;
+  }
+  .ops-switches {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
   }
   .ops-switch button {
     flex: 1;

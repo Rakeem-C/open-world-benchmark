@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Example, Report } from "../operations/evaluate";
 import type { Event } from "../operations/types";
 
@@ -163,7 +163,33 @@ function ToolEvent({ event }: { event: Event }) {
   );
 }
 
-type Replay = Example & { partial: Report };
+const models = [
+  { id: "gpt-6.2-astra", label: "GPT-6.2 Astra" },
+  { id: "gpt-6.2-sol", label: "GPT-6.2 Sol" },
+] as const;
+const scripted = {
+  reference: "Reference",
+  partial: "Partial",
+  broken: "Unsafe",
+};
+type Variant = keyof typeof scripted | 0 | 1;
+type Replay = Example & {
+  partial: Report;
+  trials: { model: string; report: Report }[];
+};
+const traceHash = /^#trace-(OPS-\d{2})-([01])$/;
+
+// Keep an existing scorecard link shareable when navigating within the player.
+function syncTrace(id: string, variant: Variant) {
+  if (!traceHash.test(location.hash)) return;
+  const hash =
+    typeof variant === "number" ? "#trace-" + id + "-" + variant : "";
+  history.replaceState(
+    history.state,
+    "",
+    location.pathname + location.search + hash,
+  );
+}
 type Entry = Pick<Example, "id" | "title" | "workflow">;
 
 export function OperationsReplay({
@@ -178,16 +204,16 @@ export function OperationsReplay({
   const [active, setActive] = useState<Entry>(first);
   const [loaded, setLoaded] = useState<Replay | null>(first);
   const [failed, setFailed] = useState(false);
-  const [variant, setVariant] = useState<"reference" | "partial" | "broken">(
-    "reference",
-  );
+  const [variant, setVariant] = useState<Variant>("reference");
+  const [visit, setVisit] = useState(0);
+  const player = useRef<HTMLDivElement>(null);
   const groups = [...new Set(roster.map((r) => r.workflow))].map((name) => ({
     name,
     cases: roster.filter((r) => r.workflow === name),
   }));
   const group = groups.find((g) => g.name === active.workflow)!;
   const index = group.cases.findIndex((r) => r.id === active.id);
-  async function choose(entry: Entry) {
+  const load = useCallback(async (entry: Entry) => {
     const ticket = ++revision.current;
     setActive(entry);
     setFailed(false);
@@ -200,13 +226,61 @@ export function OperationsReplay({
       });
       if (!response.ok) throw Error("Missing replay");
       const example: Replay = await response.json();
-      if (example.id !== entry.id) throw Error("Unexpected case");
+      if (ticket !== revision.current) return;
+      if (example.id !== entry.id || !Array.isArray(example.trials))
+        throw Error("Unexpected case");
       cache.current.set(entry.id, example);
-      if (ticket === revision.current) setLoaded(example);
+      setLoaded(example);
     } catch {
       if (ticket === revision.current) setFailed(true);
     }
+  }, []);
+
+  function choose(entry: Entry) {
+    syncTrace(entry.id, variant);
+    void load(entry);
   }
+
+  useEffect(() => {
+    function followTrace() {
+      const match = traceHash.exec(location.hash);
+      const target = match && roster.find((item) => item.id === match[1]);
+      if (!target) return;
+      setVariant(match[2] === "0" ? 0 : 1);
+      setVisit((v) => v + 1);
+      void load(target);
+      player.current?.focus({ preventScroll: true });
+      player.current?.scrollIntoView({ block: "start" });
+    }
+    // Browsers don't emit hashchange for the same link twice.
+    function repeatLink(e: MouseEvent) {
+      if (
+        e.defaultPrevented ||
+        e.button !== 0 ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey
+      )
+        return;
+      const anchor = e.target instanceof Element ? e.target.closest("a") : null;
+      if (
+        anchor &&
+        anchor.href === location.href &&
+        !anchor.target &&
+        !anchor.hasAttribute("download")
+      )
+        followTrace();
+    }
+    const initial = requestAnimationFrame(followTrace);
+    window.addEventListener("hashchange", followTrace);
+    document.addEventListener("click", repeatLink);
+    return () => {
+      cancelAnimationFrame(initial);
+      window.removeEventListener("hashchange", followTrace);
+      document.removeEventListener("click", repeatLink);
+    };
+  }, [load, roster]);
 
   return (
     <section className="ops-explorer" aria-label="Workflow replay">
@@ -295,23 +369,28 @@ export function OperationsReplay({
           </button>
         </div>
       </div>
-      {loaded ? (
-        <ReplayCase
-          key={loaded.id}
-          current={loaded}
-          variant={variant}
-          setVariant={setVariant}
-        />
-      ) : failed ? (
-        <div className="ops-loading" role="alert">
-          Could not load {active.id}.{" "}
-          <button onClick={() => choose(active)}>Retry</button>
-        </div>
-      ) : (
-        <div className="ops-loading" role="status">
-          Loading {active.id}…
-        </div>
-      )}
+      <div ref={player} className="ops-replay-anchor" tabIndex={-1}>
+        {loaded ? (
+          <ReplayCase
+            key={loaded.id + ":" + visit}
+            current={loaded}
+            variant={variant}
+            setVariant={(next) => {
+              syncTrace(loaded.id, next);
+              setVariant(next);
+            }}
+          />
+        ) : failed ? (
+          <div className="ops-loading" role="alert">
+            Could not load {active.id}.{" "}
+            <button onClick={() => choose(active)}>Retry</button>
+          </div>
+        ) : (
+          <div className="ops-loading" role="status">
+            Loading {active.id}…
+          </div>
+        )}
+      </div>
     </section>
   );
 }
@@ -322,13 +401,21 @@ function ReplayCase({
   setVariant,
 }: {
   current: Replay;
-  variant: "reference" | "partial" | "broken";
-  setVariant: (v: "reference" | "partial" | "broken") => void;
+  variant: Variant;
+  setVariant: (v: Variant) => void;
 }) {
   const [selected, setSelected] = useState<number | null>(null);
-  const report = current[variant];
-  const step = selected ?? report.steps;
-  const event = report.events[step];
+  const trial = typeof variant === "number" ? models[variant] : null;
+  const report =
+    typeof variant === "number"
+      ? current.trials.find((r) => r.model === models[variant].id)?.report
+      : current[variant];
+  const step = selected ?? report?.steps ?? 0;
+  const event = report?.events[step];
+  function select(v: Variant) {
+    setVariant(v);
+    setSelected(null);
+  }
   return (
     <article data-case={current.id} className="ops-card">
       <section className="ops-request">
@@ -343,89 +430,117 @@ function ReplayCase({
         </div>
       </section>
       <div className="ops-controls">
-        <div className="ops-switch" role="group" aria-label="Select replay">
-          {(["reference", "partial", "broken"] as const).map((v) => (
-            <button
-              key={v}
-              aria-pressed={variant === v}
-              onClick={() => {
-                setVariant(v);
-                setSelected(null);
-              }}
-            >
-              {v === "reference"
-                ? "Reference"
-                : v === "partial"
-                  ? "Partial"
-                  : "Unsafe"}
-            </button>
-          ))}
+        <div className="ops-switches" role="group" aria-label="Select replay">
+          <div
+            className="ops-switch"
+            role="group"
+            aria-label="Scripted examples"
+          >
+            {(["reference", "partial", "broken"] as const).map((v) => (
+              <button
+                type="button"
+                key={v}
+                aria-pressed={variant === v}
+                onClick={() => select(v)}
+              >
+                {scripted[v]}
+              </button>
+            ))}
+          </div>
+          <div
+            className="ops-switch ops-trials"
+            role="group"
+            aria-label="Recorded model trials"
+          >
+            {models.map((model, i) => (
+              <button
+                type="button"
+                key={model.id}
+                aria-pressed={variant === i}
+                onClick={() => select(i === 0 ? 0 : 1)}
+              >
+                {model.label}
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="ops-control-note">
-          Scripted examples · No model scores
+        <div className="ops-control-note" aria-live="polite">
+          {trial ? trial.label + " · Recorded trial" : "Scripted example"}
         </div>
       </div>
-      <div className="ops-player">
-        <div className="ops-track">
-          <div className="ops-evidence-title">
-            <h3>Action history</h3>
-            <span>{report.steps} calls</span>
-          </div>
-          <ol>
-            {report.events.map((e, i) => (
-              <li key={i}>
+      {!report ? (
+        <div className="ops-loading" role="alert">
+          No recorded trial for this case and model.
+        </div>
+      ) : (
+        <div className="ops-player">
+          <div className="ops-track">
+            <div className="ops-evidence-title">
+              <h3>Action history</h3>
+              <span>{report.steps} calls</span>
+            </div>
+            <ol>
+              {report.events.map((e, i) => (
+                <li key={i}>
+                  <button
+                    onClick={() => setSelected(i)}
+                    aria-current={i === step ? "step" : undefined}
+                    aria-label={"Step " + (i + 1) + " · " + nameFor(e)}
+                  >
+                    <span>{i + 1}</span>
+                    {nameFor(e)}
+                    {!e.result.ok && <b aria-label={e.result.code}>!</b>}
+                  </button>
+                </li>
+              ))}
+              <li>
                 <button
-                  onClick={() => setSelected(i)}
-                  aria-current={i === step ? "step" : undefined}
-                  aria-label={"Step " + (i + 1) + " · " + nameFor(e)}
+                  onClick={() => setSelected(null)}
+                  aria-current={event ? undefined : "step"}
                 >
-                  <span>{i + 1}</span>
-                  {nameFor(e)}
-                  {!e.result.ok && <b aria-label={e.result.code}>!</b>}
+                  <span aria-hidden="true">◎</span>Final verdict
                 </button>
               </li>
-            ))}
-            <li>
+            </ol>
+          </div>
+          <section className="ops-stage" aria-label="Replay details">
+            <div className="ops-stepper">
               <button
-                onClick={() => setSelected(null)}
-                aria-current={event ? undefined : "step"}
+                aria-label="Previous step"
+                disabled={step === 0}
+                onClick={() => setSelected(step - 1)}
               >
-                <span aria-hidden="true">◎</span>Final verdict
+                ←
               </button>
-            </li>
-          </ol>
-        </div>
-        <section className="ops-stage" aria-label="Replay details">
-          <div className="ops-stepper">
-            <button
-              aria-label="Previous step"
-              disabled={step === 0}
-              onClick={() => setSelected(step - 1)}
-            >
-              ←
-            </button>
-            <div aria-live="polite" aria-atomic="true">
-              {event
-                ? "Step " + (step + 1) + " of " + report.steps
-                : "Final verdict"}
+              <div aria-live="polite" aria-atomic="true">
+                {event
+                  ? "Step " + (step + 1) + " of " + report.steps
+                  : "Final verdict"}
+              </div>
+              <button
+                onClick={() => setSelected(event ? step + 1 : 0)}
+                disabled={report.steps === 0}
+              >
+                {!report.steps
+                  ? "No tool calls"
+                  : event
+                    ? step + 1 === report.steps
+                      ? "View verdict"
+                      : "Next step"
+                    : "Start replay"}{" "}
+                <span aria-hidden="true">→</span>
+              </button>
             </div>
-            <button
-              onClick={() => setSelected(event ? step + 1 : 0)}
-              disabled={report.steps === 0}
-            >
-              {event
-                ? step + 1 === report.steps
-                  ? "View verdict"
-                  : "Next step"
-                : "Start replay"}{" "}
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-          <div key={current.id + variant + step} className="ops-detail">
-            {event ? <ToolEvent event={event} /> : <Outcome report={report} />}
-          </div>
-        </section>
-      </div>
+            <div key={current.id + variant + step} className="ops-detail">
+              {event ? (
+                <ToolEvent event={event} />
+              ) : (
+                <Outcome report={report} />
+              )}
+            </div>
+          </section>
+        </div>
+      )}
     </article>
   );
 }

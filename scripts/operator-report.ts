@@ -1,3 +1,7 @@
+import {
+  runtimeIdentity,
+  executionSchema,
+} from "../src/operations/import-report";
 // Recompute outcomes from the recorded actions. No submitted score or state is trusted.
 import { readFileSync, readdirSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
@@ -14,6 +18,7 @@ if (!dirs.length || new Set(dirs).size !== dirs.length)
   throw Error("Supply one distinct complete pilot directory per repeat");
 const attempts: Attempt[] = [];
 let execution: unknown;
+let identity: unknown;
 const prior = new Map<string, string>();
 for (const [index, dir] of dirs.entries()) {
   const names = readdirSync(dir)
@@ -44,7 +49,20 @@ for (const [index, dir] of dirs.entries()) {
           receipt.id +
           ". Do not publish an incomplete run.",
       );
-    const settings = receipt.execution ?? null;
+    const parsed = executionSchema.safeParse(receipt.execution ?? null);
+    if (!parsed.success) throw Error("Invalid execution settings");
+    const settings = parsed.data;
+    const runtime = runtimeIdentity
+      .nullish()
+      .safeParse(receipt.identity ?? null);
+    if (
+      !runtime.success ||
+      Boolean(runtime.data) !== (settings?.mode === "codex-v1")
+    )
+      throw Error("Invalid session identity");
+    if (identity === undefined) identity = runtime.data;
+    if (fingerprint(identity) !== fingerprint(runtime.data))
+      throw Error("Mixed provider, model or reasoning effort across attempts");
     if (execution === undefined) execution = settings;
     if (fingerprint(settings) !== fingerprint(execution))
       throw Error("Mixed connector, execution mode or timeout across attempts");
@@ -87,6 +105,7 @@ console.log(
       kind: "unverified diagnostic",
       suiteDigest: suiteDigest(scenarios),
       execution,
+      identity,
       ...summary,
       results: observations.map(({ id, attempt, report: r }) => ({
         id,

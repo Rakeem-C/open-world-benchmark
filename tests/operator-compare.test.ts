@@ -70,3 +70,29 @@ test("partial and stale comparisons fail closed", () => {
       }),
     );
 });
+
+test("Codex identity labels require a matching execution mode and only three fields", () => {
+  const execution = {
+    mode: "codex-v1",
+    timeoutMs: 180000,
+    connectorSha256: "a".repeat(64),
+  };
+  const identity = {
+    provider: "trial",
+    model: "test",
+    reasoningEffort: "medium",
+  };
+  assert.deepEqual(read({ ...report, execution, identity }).identity, identity);
+  assert.throws(() => read({ ...report, execution }));
+  assert.throws(() => read({ ...report, identity }));
+  assert.throws(() =>
+    read({
+      ...report,
+      execution,
+      identity: { ...identity, unexpected: "other" },
+    }),
+  );
+  assert.throws(() =>
+    read({ ...report, execution, identity: { ...identity, model: "" } }),
+  );
+});

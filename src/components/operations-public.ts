@@ -1,3 +1,4 @@
+import { measuredTrials } from "./published-workflows";
 import { replay, type Example } from "../operations/evaluate";
 import type { Scenario } from "../operations/types";
 
@@ -6,6 +7,7 @@ export function withPartial(scenario: Scenario, example: Example) {
   if (scenario.id !== example.id) throw Error("Replay identity mismatch");
   return {
     ...example,
+    trials: measuredTrials(scenario),
     partial: replay(scenario, scenario.reference.slice(0, 2), {
       status: "pending",
       summary:

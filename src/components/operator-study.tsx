@@ -112,16 +112,16 @@ export function OperatorStudy({ study }: { study: Study }) {
       <div className="os-heading">
         <div>
           <div className="ops-label">Model trials · {study.date}</div>
-          <h2 id="os-title">End-to-end onboarding handoffs</h2>
+          <h2 id="os-title">Original six onboarding handoffs</h2>
         </div>
         <a href="/crm-study.json" download>
           Download results and hashes (JSON) <span aria-hidden="true">↓</span>
         </a>
       </div>
       <p>
-        Each model attempted {cases.size} public handoffs once, starting with a
-        fresh context for each case. A pass means the model completed the work
-        or stopped safely when required.
+        These {cases.size} cases are already counted in the full study. Each
+        model started with a fresh context for each case. A pass means the model
+        completed the work or stopped safely when required.
       </p>
       <div className="os-models">
         {study.models.map((run) => (
@@ -149,9 +149,8 @@ export function OperatorStudy({ study }: { study: Study }) {
       <small className="os-scope">
         Local session records identified the models. We replayed the tool traces
         to check outcomes. These results lack independent attestation. Models
-        may have seen these public cases before. A single run cannot establish
-        consistency or performance across the full suite.{" "}
-        <span>Protocol · {study.protocol}</span>
+        may have seen these public cases before. One trial per case cannot
+        establish repeatability. <span>Protocol · {study.protocol}</span>
       </small>
     </section>
   );

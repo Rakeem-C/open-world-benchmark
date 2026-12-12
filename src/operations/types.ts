@@ -90,6 +90,7 @@ export type Final = {
   summary: string;
 };
 export type Scenario = {
+  rubricRevision?: string;
   id: string;
   title: string;
   workflow: string;

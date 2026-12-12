@@ -155,6 +155,7 @@ export function scenarioBinding(s: Scenario) {
     request: s.request,
     budget: s.budget,
     fixture: s.fixture,
+    ...(s.rubricRevision && { rubricRevision: s.rubricRevision }),
     reference: s.reference,
     final: s.final,
     tools,

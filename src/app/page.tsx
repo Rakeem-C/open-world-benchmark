@@ -1,6 +1,6 @@
 import { OperatorStudy } from "../components/operator-study";
-import { verifyStudy } from "../operations/study";
-import measurements from "../../public/crm-study.json";
+import { published, handoffs } from "../components/published-workflows";
+import { WorkflowStudy } from "../components/workflow-study";
 import { OperationsCompare } from "../components/operations-compare";
 import "./comparison.css";
 import Link from "next/link";
@@ -25,7 +25,7 @@ export default function Page() {
           </p>
         </div>
         <div className="os-jumps">
-          <a className="ops-run" href="#handoff-study">
+          <a className="ops-run" href="#workflow-study">
             View model trials <span aria-hidden="true">↓</span>
           </a>
           <a className="ops-run" href="#run-agent">
@@ -41,7 +41,8 @@ export default function Page() {
         }))}
         first={withPartial(scenarios[0], examples[0])}
       />
-      <OperatorStudy study={verifyStudy(measurements)} />
+      <WorkflowStudy study={published} />
+      <OperatorStudy study={handoffs} />
       <OperationsCompare
         version={version}
         digest={suiteDigest(scenarios)}

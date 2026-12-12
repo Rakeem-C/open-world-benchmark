@@ -8,10 +8,11 @@
   },
   "scripts": {
     "operator": "tsx scripts/operator.ts",
+    "operator:codex": "node --import tsx scripts/operator-codex.mjs",
     "operator:batch": "tsx scripts/operator-batch.ts",
     "operator:pilot": "tsx scripts/operator-pilot.ts",
     "operator:report": "tsx scripts/operator-report.ts",
-    "test": "tsx --test tests/operations-*.test.ts"
+    "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "tsx": "4.23.15",
