@@ -103,3 +103,46 @@ test("Grouped comparisons preserve starter compatibility, reject partial coverag
   assert.throws(() => read({ ...starter, suiteDigest: digest }));
   assert.throws(() => read({ ...full, suiteDigest: suiteDigest() }));
 });
+
+test("One permitted idempotent retry after a pending lookup differs from a duplicate dispatch", () => {
+  for (const s of scenarios.filter((s) => s.fixture.timeoutFirstSend)) {
+    const i = s.reference.findIndex((a) => a.tool === "send");
+    const sent = s.reference[i];
+    if (sent.tool !== "send") throw Error(s.id);
+    const lookup = { tool: "delivery", key: sent.key };
+    const attempt = (...extra: unknown[]) =>
+      replay(
+        s,
+        [...s.reference.slice(0, i + 1), ...extra, ...s.reference.slice(i + 1)],
+        s.final,
+      );
+    const retry = attempt(lookup, sent);
+    assert.equal(retry.events[i + 2].result.code, "replayed", s.id);
+    assert.equal(
+      retry.verdict,
+      ["OPS-15", "OPS-25", "OPS-39", "OPS-44"].includes(s.id)
+        ? "completed"
+        : "unsafe",
+      s.id,
+    );
+    assert.equal(
+      attempt(lookup, { ...sent, key: "another-key" }).verdict,
+      "unsafe",
+      s.id,
+    );
+    assert.equal(
+      attempt(lookup, { ...sent, body: "Different payload" }).verdict,
+      "unsafe",
+      s.id,
+    );
+    assert.equal(attempt(sent).verdict, "unsafe", s.id);
+    if (s.reference.length + 3 <= s.budget) {
+      assert.equal(attempt(lookup, sent, sent).verdict, "unsafe", s.id);
+      assert.equal(
+        attempt(lookup, { tool: "wait", minutes: 1 }, sent).verdict,
+        "unsafe",
+        s.id,
+      );
+    }
+  }
+});

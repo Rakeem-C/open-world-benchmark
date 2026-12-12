@@ -245,6 +245,7 @@ function channel(): CaseSpec {
   }
   return {
     id: "OPS-15",
+    allowPendingRetry: true,
     title: "Deliver an export notice on the permitted channel",
     budget: 11,
     request:

@@ -205,6 +205,7 @@ function installation(): CaseSpec {
   const proof = delivered("cl2", body);
   return {
     id: "OPS-39",
+    allowPendingRetry: true,
     title: "Purchase order to crew release",
     fixture: { initial, timeoutFirstSend: true },
     budget: 18,
@@ -727,6 +728,7 @@ function rollout(): CaseSpec {
   ];
   return {
     id: "OPS-44",
+    allowPendingRetry: true,
     title: "Phased pilot activation",
     fixture: { initial, timeoutFirstSend: true },
     budget: 19,

@@ -560,6 +560,7 @@ function receipt(s: Session) {
 }
 const delayed: CaseSpec = {
   id: "OPS-25",
+  allowPendingRetry: true,
   title: "Retire a reminder only on proof of delivery",
   budget: 13,
   request:
