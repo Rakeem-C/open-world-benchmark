@@ -7,6 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "operator:audit": "tsx scripts/audit-writes.ts",
     "operator": "tsx scripts/operator.ts",
     "operator:inspect": "tsx scripts/operator-inspect.ts",
     "operator:codex": "node --import tsx scripts/operator-codex.mjs",

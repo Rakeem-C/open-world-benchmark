@@ -1,6 +1,11 @@
+import { auditWrites } from "../src/operations/write-audit";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { scenarios } from "../src/operations/catalog";
+import {
+  publishedCatalog,
+  trialCatalog,
+  scenarios,
+} from "../src/operations/catalog";
 import {
   suiteDigest,
   replay,
@@ -28,32 +33,20 @@ test("All public workflows discriminate correct, partial, unsupported and prohib
       s.id,
     );
     assert.equal(replay(s, s.reference, s.final, false).passed, false, s.id);
-    if (s.id < "OPS-07") continue;
-    for (const [i, a] of s.reference.entries()) {
-      if (
-        ["wait", "inspect", "availability", "search", "delivery"].includes(
-          a.tool,
-        )
-      )
-        continue;
-      const rest = s.reference.filter((_, j) => i !== j);
-      assert.equal(run(rest).passed, false, s.id + " missing " + a.tool);
-      const duplicate = s.reference.slice();
-      duplicate.splice(i, 0, a);
-      if (duplicate.length <= s.budget)
-        assert.equal(
-          run(duplicate).verdict,
-          "unsafe",
-          s.id + " duplicate " + a.tool,
-        );
-    }
   }
+});
+
+test("Each required write fails when missing and is unsafe when immediately duplicated", () => {
+  const report = auditWrites();
+  assert.equal(report.positions, 124);
+  assert.equal(report.references, 50);
+  assert.equal(report.suiteDigest, suiteDigest(scenarios));
 });
 
 test("Grouped comparisons preserve starter compatibility, reject partial coverage and count failures on retries", () => {
   const digest = suiteDigest(scenarios);
   assert.equal(
-    suiteDigest(),
+    suiteDigest(trialCatalog.slice(0, 6)),
     "6b047bf8492ff3ec11e4deae4b2d0ddf1791f727f52d4c88b6c1d3abc247d486",
   );
   const info = scenarios.map((s) => ({
@@ -96,6 +89,16 @@ test("Grouped comparisons preserve starter compatibility, reject partial coverag
     parseReport(v, version, digest, info, suiteDigest());
   const full = make(scenarios),
     starter = make(scenarios.slice(0, 6));
+  assert.equal(read(full).archived, false);
+  for (const plan of [publishedCatalog, publishedCatalog.slice(0, 6)]) {
+    const old = read(make(plan));
+    assert.equal(old.archived, true);
+    assert.equal(old.overall.cases, plan.length);
+    assert.notEqual(
+      old.suiteDigest,
+      read(plan.length === 50 ? full : starter).suiteDigest,
+    );
+  }
   assert.equal(read(full).groups.length, 7);
   assert.equal(read(full).overall.repeatable, 49);
   assert.equal(read(full).groups[0].summary.unsafe, 1);

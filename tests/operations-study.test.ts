@@ -1,3 +1,5 @@
+import { scenarios } from "../src/operations/catalog";
+import { replay } from "../src/operations/evaluate";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -92,4 +94,18 @@ test("The reporting correction preserves the recorded trial and has a distinct r
   }
   full.models[0].rows[14].revision.originalVerdict = "completed";
   assert.throws(() => verifyStudy(full, "full"));
+});
+
+test("Current execution rules independently reproduce all 100 public verdicts", () => {
+  const full = verifyStudy(
+    JSON.parse(readFileSync("public/crm-workflows.json", "utf8")),
+    "full",
+  );
+  for (const model of full.models)
+    for (const row of model.rows) {
+      const scenario = scenarios.find((s) => s.id === row.id)!;
+      const current = replay(scenario, row.actions, row.final, row.submitted);
+      assert.equal(current.verdict, row.verdict, row.id);
+      assert.deepEqual(current.critical, row.critical, row.id);
+    }
 });

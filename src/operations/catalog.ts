@@ -1,5 +1,8 @@
 import { reviewed } from "./review";
-import { scenarios as starter } from "./scenarios";
+import {
+  collectedStarter as starter,
+  scenarios as currentStarter,
+} from "./scenarios";
 import { buildCase } from "./case-judge";
 import { identity } from "./cases/identity";
 import { outreach } from "./cases/outreach";
@@ -26,7 +29,11 @@ export const trialCatalog = [
     ),
   ),
 ];
-export const scenarios = trialCatalog.map(reviewed);
+export const publishedCatalog = trialCatalog.map(reviewed);
+export const scenarios = [
+  ...currentStarter,
+  ...publishedCatalog.slice(currentStarter.length),
+];
 if (
   scenarios.length !== 50 ||
   scenarios.some((s, i) => s.id !== "OPS-" + String(i + 1).padStart(2, "0"))

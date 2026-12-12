@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "operator:audit": "tsx scripts/audit-writes.ts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

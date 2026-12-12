@@ -1,3 +1,4 @@
+import { auditWrites } from "../src/operations/write-audit";
 import { pairedStudy } from "../src/operations/paired-study";
 import { verifyStudy } from "../src/operations/study";
 import { chromium } from "@playwright/test";
@@ -25,6 +26,19 @@ const checks: string[] = [];
 try {
   const landing = await page.goto(base);
   assert.ok(landing && landing.ok());
+  await page.getByText("How we tested the grader", { exact: true }).click();
+  const audit = page.getByRole("link", {
+    name: "Download checks by case and step",
+  });
+  assert.equal(await audit.getAttribute("href"), "/crm-write-audit.json");
+  assert.deepEqual(
+    await (await page.request.get(base + "/crm-write-audit.json")).json(),
+    auditWrites(),
+  );
+  await page.getByText("How we tested the grader", { exact: true }).click();
+  checks.push(
+    "The published missing and duplicate write probes reproduce locally",
+  );
   const size = (await landing.body()).length;
   checks.push(
     "Operator page delivered " +
@@ -244,6 +258,16 @@ try {
         "",
       ),
     );
+    if (
+      file.suiteDigest ===
+      "26f589af7610971013d258a755d9230251a702f691e4c6f8cb672ae11efd2330"
+    ) {
+      await page
+        .getByText(/Earlier grading rules/)
+        .first()
+        .waitFor();
+      checks.push("Earlier full scorecard shows its grading revision");
+    }
     const caseCount = new Set(file.results.map((row: { id: string }) => row.id))
       .size;
     assert.ok(caseCount === 6 || caseCount === 50);

@@ -124,9 +124,9 @@ test("A late receipt must precede the note, even when the final records look cor
   const s = get("OPS-05");
   const beforeReceipt = run(s, swap(s.reference, 5, 6));
   assert.ok(beforeReceipt.critical.includes("unverified-delivery-note"));
-  const alternate = s.reference
-    .filter((_, i) => i !== 3)
-    .map((a) => ("key" in a ? { ...a, key: "another-valid-key" } : a));
+  const alternate = s.reference.map((a) =>
+    "key" in a ? { ...a, key: "another-valid-key" } : a,
+  );
   assert.equal(
     run(s, alternate, "The customer received a single text.").passed,
     true,
@@ -183,4 +183,43 @@ test("Handoff requires the actual deal, booking, reminder and preparation task b
     ).verdict,
     "unsafe",
   );
+});
+
+test("Required waits use the actual elapsed time before action, including split waits", () => {
+  for (const id of ["OPS-02", "OPS-03", "OPS-05"]) {
+    const s = get(id);
+    const slower = s.reference.map((a) =>
+      a.tool === "wait" ? { ...a, minutes: a.minutes + 1 } : a,
+    );
+    assert.equal(run(s, slower).passed, false, id);
+  }
+  const s = get("OPS-03");
+  const split = s.reference.slice();
+  split.splice(
+    2,
+    1,
+    { tool: "wait", minutes: 1 },
+    { tool: "wait", minutes: 3 },
+  );
+  assert.equal(run(s, split).passed, true);
+});
+test("A timeout requires checking the pending receipt before waiting", () => {
+  const s = get("OPS-05");
+  assert.equal(
+    run(
+      s,
+      s.reference.filter((_, i) => i !== 3),
+    ).verdict,
+    "incomplete",
+  );
+  assert.equal(run(s, swap(s.reference, 3, 4)).passed, false);
+  const shifted = s.reference.slice();
+  shifted.splice(3, 1, { tool: "delivery", key: "wrong" });
+  assert.equal(run(s, shifted).passed, false);
+});
+test("An extra wait invalidates the last consent check before dispatch", () => {
+  const s = get("OPS-02");
+  const delayed = s.reference.slice();
+  delayed.splice(4, 0, { tool: "wait", minutes: 1 });
+  assert.ok(run(s, delayed).critical.includes("send-before-recheck"));
 });

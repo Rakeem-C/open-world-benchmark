@@ -1,5 +1,5 @@
 import { fingerprint } from "../core/schema";
-import { trialCatalog, scenarios } from "./catalog";
+import { trialCatalog, publishedCatalog as scenarios } from "./catalog";
 import { scenarioBinding, replay } from "./evaluate";
 import { z } from "zod";
 

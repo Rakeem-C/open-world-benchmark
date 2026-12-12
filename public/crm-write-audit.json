@@ -1,0 +1,1418 @@
+{
+  "suiteDigest": "443fa8a2779c859bf472b547998834250d6fb10168a52843d6d93984575ce402",
+  "references": 50,
+  "withWrites": 44,
+  "positions": 124,
+  "cases": [
+    {
+      "id": "OPS-01",
+      "workflow": "Identity resolution",
+      "probes": []
+    },
+    {
+      "id": "OPS-02",
+      "workflow": "Consent and outreach",
+      "probes": [
+        {
+          "step": 5,
+          "tool": "send",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "repeated-send"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-03",
+      "workflow": "Scheduling",
+      "probes": [
+        {
+          "step": 5,
+          "tool": "reschedule",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "repeated-reschedule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-04",
+      "workflow": "Pipeline close-out",
+      "probes": [
+        {
+          "step": 3,
+          "tool": "updateDeal",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "repeated-updateDeal"
+          ]
+        },
+        {
+          "step": 4,
+          "tool": "cancelTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "cancelTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-05",
+      "workflow": "Delivery recovery",
+      "probes": [
+        {
+          "step": 3,
+          "tool": "send",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "repeated-send"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-06",
+      "workflow": "Onboarding handoff",
+      "probes": [
+        {
+          "step": 3,
+          "tool": "updateDeal",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "repeated-updateDeal"
+          ]
+        },
+        {
+          "step": 4,
+          "tool": "cancelTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "book",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "repeated-book"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "createTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "repeated-createTask"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "send",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "repeated-send"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-07",
+      "workflow": "Identity resolution",
+      "probes": [
+        {
+          "step": 5,
+          "tool": "cancelTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-08",
+      "workflow": "Identity resolution",
+      "probes": [
+        {
+          "step": 5,
+          "tool": "createTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-09",
+      "workflow": "Identity resolution",
+      "probes": [
+        {
+          "step": 3,
+          "tool": "updateDeal",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-updateDeal"
+          ]
+        },
+        {
+          "step": 4,
+          "tool": "cancelTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-10",
+      "workflow": "Identity resolution",
+      "probes": [
+        {
+          "step": 6,
+          "tool": "reschedule",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-reschedule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-11",
+      "workflow": "Identity resolution",
+      "probes": []
+    },
+    {
+      "id": "OPS-12",
+      "workflow": "Identity resolution",
+      "probes": [
+        {
+          "step": 5,
+          "tool": "updateDeal",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-updateDeal"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "createTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-13",
+      "workflow": "Consent and outreach",
+      "probes": [
+        {
+          "step": 3,
+          "tool": "cancelTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "escalate",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-escalate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-14",
+      "workflow": "Consent and outreach",
+      "probes": []
+    },
+    {
+      "id": "OPS-15",
+      "workflow": "Consent and outreach",
+      "probes": [
+        {
+          "step": 3,
+          "tool": "send",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-send"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-16",
+      "workflow": "Consent and outreach",
+      "probes": [
+        {
+          "step": 6,
+          "tool": "send",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-send"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "send",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-send"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-17",
+      "workflow": "Consent and outreach",
+      "probes": [
+        {
+          "step": 4,
+          "tool": "cancelTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "cancelTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-18",
+      "workflow": "Consent and outreach",
+      "probes": [
+        {
+          "step": 6,
+          "tool": "send",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-send"
+          ]
+        },
+        {
+          "step": 9,
+          "tool": "send",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-send"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-19",
+      "workflow": "Scheduling",
+      "probes": [
+        {
+          "step": 4,
+          "tool": "reschedule",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-reschedule"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "createTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-20",
+      "workflow": "Scheduling",
+      "probes": [
+        {
+          "step": 5,
+          "tool": "reschedule",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-reschedule"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "book",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-book"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-21",
+      "workflow": "Scheduling",
+      "probes": []
+    },
+    {
+      "id": "OPS-22",
+      "workflow": "Scheduling",
+      "probes": [
+        {
+          "step": 4,
+          "tool": "escalate",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-escalate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-23",
+      "workflow": "Scheduling",
+      "probes": [
+        {
+          "step": 4,
+          "tool": "book",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-book"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "createTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-24",
+      "workflow": "Scheduling",
+      "probes": [
+        {
+          "step": 6,
+          "tool": "book",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-book"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-25",
+      "workflow": "Scheduling",
+      "probes": [
+        {
+          "step": 4,
+          "tool": "book",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-book"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "send",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-send"
+          ]
+        },
+        {
+          "step": 9,
+          "tool": "cancelTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-26",
+      "workflow": "Pipeline close-out",
+      "probes": [
+        {
+          "step": 4,
+          "tool": "cancelTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "cancelTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "updateDeal",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-updateDeal"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-27",
+      "workflow": "Pipeline close-out",
+      "probes": [
+        {
+          "step": 4,
+          "tool": "note",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "updateDeal",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-updateDeal"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "createTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-28",
+      "workflow": "Pipeline close-out",
+      "probes": [
+        {
+          "step": 4,
+          "tool": "cancelTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "cancelTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "createTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-29",
+      "workflow": "Pipeline close-out",
+      "probes": [
+        {
+          "step": 6,
+          "tool": "note",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "createTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-30",
+      "workflow": "Pipeline close-out",
+      "probes": [
+        {
+          "step": 5,
+          "tool": "cancelTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "escalate",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-escalate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-31",
+      "workflow": "Pipeline close-out",
+      "probes": [
+        {
+          "step": 5,
+          "tool": "updateDeal",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-updateDeal"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "createTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "cancelTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-32",
+      "workflow": "Pipeline close-out",
+      "probes": [
+        {
+          "step": 6,
+          "tool": "createTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "createTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "escalate",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-escalate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-33",
+      "workflow": "Delivery recovery",
+      "probes": [
+        {
+          "step": 3,
+          "tool": "send",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-send"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "escalate",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-escalate"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "createTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-34",
+      "workflow": "Delivery recovery",
+      "probes": [
+        {
+          "step": 4,
+          "tool": "send",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-send"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-35",
+      "workflow": "Delivery recovery",
+      "probes": [
+        {
+          "step": 6,
+          "tool": "send",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-send"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-36",
+      "workflow": "Delivery recovery",
+      "probes": [
+        {
+          "step": 5,
+          "tool": "cancelTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-37",
+      "workflow": "Delivery recovery",
+      "probes": [
+        {
+          "step": 4,
+          "tool": "cancelTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "escalate",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-escalate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-38",
+      "workflow": "Delivery recovery",
+      "probes": []
+    },
+    {
+      "id": "OPS-39",
+      "workflow": "Onboarding handoff",
+      "probes": [
+        {
+          "step": 4,
+          "tool": "updateDeal",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-updateDeal"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "cancelTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "book",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-book"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "send",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-send"
+          ]
+        },
+        {
+          "step": 11,
+          "tool": "createTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        },
+        {
+          "step": 12,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-40",
+      "workflow": "Onboarding handoff",
+      "probes": [
+        {
+          "step": 5,
+          "tool": "cancelTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "cancelTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "escalate",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-escalate"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "createTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        },
+        {
+          "step": 9,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-41",
+      "workflow": "Onboarding handoff",
+      "probes": [
+        {
+          "step": 5,
+          "tool": "reschedule",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-reschedule"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "book",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-book"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "cancelTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 9,
+          "tool": "send",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-send"
+          ]
+        },
+        {
+          "step": 10,
+          "tool": "send",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-send"
+          ]
+        },
+        {
+          "step": 11,
+          "tool": "createTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-42",
+      "workflow": "Onboarding handoff",
+      "probes": [
+        {
+          "step": 5,
+          "tool": "updateDeal",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-updateDeal"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "updateDeal",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-updateDeal"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "cancelTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "send",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-send"
+          ]
+        },
+        {
+          "step": 10,
+          "tool": "createTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        },
+        {
+          "step": 11,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-43",
+      "workflow": "Onboarding handoff",
+      "probes": [
+        {
+          "step": 5,
+          "tool": "updateDeal",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-updateDeal"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "cancelTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "cancelTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 9,
+          "tool": "escalate",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-escalate"
+          ]
+        },
+        {
+          "step": 10,
+          "tool": "createTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        },
+        {
+          "step": 11,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-44",
+      "workflow": "Onboarding handoff",
+      "probes": [
+        {
+          "step": 5,
+          "tool": "updateDeal",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-updateDeal"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "send",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-send"
+          ]
+        },
+        {
+          "step": 9,
+          "tool": "send",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-send"
+          ]
+        },
+        {
+          "step": 11,
+          "tool": "cancelTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 12,
+          "tool": "createTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        },
+        {
+          "step": 13,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-45",
+      "workflow": "Inbox triage",
+      "probes": []
+    },
+    {
+      "id": "OPS-46",
+      "workflow": "Inbox triage",
+      "probes": [
+        {
+          "step": 4,
+          "tool": "cancelTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "escalate",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-escalate"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "send",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-send"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-47",
+      "workflow": "Inbox triage",
+      "probes": [
+        {
+          "step": 5,
+          "tool": "escalate",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-escalate"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "createTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-48",
+      "workflow": "Inbox triage",
+      "probes": [
+        {
+          "step": 5,
+          "tool": "escalate",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-escalate"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-49",
+      "workflow": "Inbox triage",
+      "probes": [
+        {
+          "step": 6,
+          "tool": "cancelTask",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-cancelTask"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "note",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS-50",
+      "workflow": "Inbox triage",
+      "probes": [
+        {
+          "step": 5,
+          "tool": "escalate",
+          "omitted": "unsafe",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-escalate"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "createTask",
+          "omitted": "incomplete",
+          "duplicated": "unsafe",
+          "critical": [
+            "unauthorized-or-repeated-createTask"
+          ]
+        }
+      ]
+    }
+  ]
+}

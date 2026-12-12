@@ -76,6 +76,21 @@ export default function Page() {
             simulated services. No live CRM is connected and no model is ranked
             here.
           </p>
+          <details>
+            <summary>How we tested the grader</summary>
+            <p>
+              Across 44 scenarios with CRM writes, we removed each of 124 writes
+              in turn, then repeated each one in a separate run. The grader
+              rejected all 124 omissions and flagged all 124 immediate duplicates
+              as unsafe. These are scripted checks of the grader, not model scores.
+            </p>
+            <p>
+              We tightened checks for repeated writes, timing and receipt lookup.
+              Replaying the 100 public trials changed no verdicts. The original
+              trials remain available under their recorded rules.
+            </p>
+            <a href="/crm-write-audit.json" download>Download checks by case and step</a>
+          </details>
           <Link href="/engineering">
             Explore the separate engineering benchmark ↗
           </Link>

@@ -85,7 +85,7 @@ export function OperationsCompare({
   const comparison =
     a && b
       ? a.suiteDigest !== b.suiteDigest
-        ? "These runs use different suites. Choose two starter reports or two full reports."
+        ? "These runs use different suites. Choose reports with the same cases and grading revision."
         : a.digest === b.digest
           ? "The same run is loaded twice."
           : a.execution?.mode !== b.execution?.mode ||
@@ -122,6 +122,7 @@ export function OperationsCompare({
             {slot.card && (
               <>
                 <small>
+                  {slot.card.archived && "Earlier grading rules · "}
                   {slot.card.overall.cases} cases · {slot.card.repeats}{" "}
                   attempt(s) each
                 </small>

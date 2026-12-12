@@ -55,6 +55,24 @@ export function parseReport(
   const data = parsed.data;
   if ((data.execution?.mode === "codex-v1") !== Boolean(data.identity))
     throw Error("Unexpected identity or missing Codex session identity.");
+  // Allow viewing scorecards from the previous release without mixing
+  // their counts with a run graded under different execution rules.
+  const previousStarter =
+    "6b047bf8492ff3ec11e4deae4b2d0ddf1791f727f52d4c88b6c1d3abc247d486";
+  const previousFull =
+    "26f589af7610971013d258a755d9230251a702f691e4c6f8cb672ae11efd2330";
+  const archived = Boolean(
+    starterDigest &&
+    cases.length === 50 &&
+    version === "crm-operator-0.1" &&
+    [previousStarter, previousFull].includes(data.suiteDigest) &&
+    data.suiteDigest !== starterDigest &&
+    data.suiteDigest !== digest,
+  );
+  if (archived) {
+    if (data.suiteDigest === previousStarter) starterDigest = previousStarter;
+    else digest = previousFull;
+  }
   if (
     starterDigest &&
     data.suiteDigest === starterDigest &&
@@ -115,6 +133,7 @@ export function parseReport(
     };
   }
   return {
+    archived,
     suiteDigest: data.suiteDigest,
     execution: data.execution,
     identity: data.identity,
