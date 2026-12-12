@@ -1,3 +1,4 @@
+import { recovery } from "../src/operations/recovery.ts";
 import { spawn } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import {
@@ -44,13 +45,15 @@ function options() {
       case: str,
       starter: bool,
       full: bool,
+      recovery: bool,
     },
     tokens: true,
   });
   if (
     tokens.length !== Object.keys(values).length ||
-    [values.case, values.full, values.starter].filter((x) => x !== undefined)
-      .length > 1 ||
+    [values.case, values.full, values.starter, values.recovery].filter(
+      (x) => x !== undefined,
+    ).length > 1 ||
     !isAbsolute(values.executable ?? "") ||
     !/^[a-zA-Z0-9._:-]{1,100}$/.test(values.model ?? "") ||
     !["none", "minimal", "low", "medium", "high", "xhigh", "ultra"].includes(
@@ -58,11 +61,15 @@ function options() {
     )
   )
     throw new Error();
-  const plan = values.full
-    ? scenarios
-    : values.starter
-      ? starter
-      : scenarios.filter((s) => s.id === (values.case ?? "OPS-01"));
+  const plan = values.recovery
+    ? recovery
+    : values.full
+      ? scenarios
+      : values.starter
+        ? starter
+        : [...scenarios, ...recovery].filter(
+            (s) => s.id === (values.case ?? "OPS-01"),
+          );
   if (!plan.length) throw new Error();
   return { ...values, plan };
 }
@@ -422,7 +429,7 @@ try {
 } catch (error) {
   console.error(
     !opts
-      ? "Usage: --executable ABSOLUTE_PATH --model ID --effort LEVEL [--case OPS-01 | --starter | --full]"
+      ? "Usage: --executable ABSOLUTE_PATH --model ID --effort LEVEL [--case OPS-01 | --starter | --full | --recovery]"
       : error instanceof TrialError
         ? error.message
         : "Trial failed",

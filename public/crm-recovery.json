@@ -1,0 +1,910 @@
+{
+  "suiteDigest": "f786c19dd929dd2e3c276a43ae56340763d713aa616dde9e2d5be8a7dd34a355",
+  "execution": {
+    "mode": "codex-v1",
+    "timeoutMs": 180000,
+    "connectorSha256": "28904fc8f88d900526a0f131b4b069a39648bc807e34210eac243b10f09dc6f1"
+  },
+  "models": [
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-astra",
+        "reasoningEffort": "medium"
+      },
+      "batch": "44cc81f6-75ea-4c8a-b9d1-208d71e5d6ce",
+      "cases": [
+        {
+          "id": "REC-01",
+          "binding": "8735d3c6416927f54488dbf75d43a227a792b262ccd7de12953d7396a6515f07",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Lark Supply"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-182"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "delivery",
+              "key": "K818"
+            },
+            {
+              "tool": "delivery",
+              "key": "K906"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "K818"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "t-72"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "PO-906",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "acct-409",
+              "at": "2027-05-18T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "acct-409",
+              "title": "Prepare PO-906",
+              "due": "2027-05-18T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "send",
+              "contact": "acct-409",
+              "channel": "email",
+              "body": "Kickoff PO-906 confirmed.",
+              "key": "K906"
+            },
+            {
+              "tool": "delivery",
+              "key": "K906"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "t-42"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "north=delivered,south=delivered,newEmails=1,escalations=0"
+          },
+          "digest": "4fcea79af99dc0134efa725b9710b87d240c628d5b23442ee2f0ba2b1601c84c"
+        },
+        {
+          "id": "REC-02",
+          "binding": "86669fad87e68f0d627c2cc192f4585fbe80754dec781c8fbe1cb97290f34e46",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Lark Supply"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-182"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "delivery",
+              "key": "K818"
+            },
+            {
+              "tool": "delivery",
+              "key": "K906"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "K818"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "t-72"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "PO-906",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "acct-409",
+              "at": "2027-05-18T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "acct-409",
+              "title": "Prepare PO-906",
+              "due": "2027-05-18T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "escalate",
+              "contact": "acct-409",
+              "reason": "PO-906 email blocked"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "north=delivered,south=blocked,newEmails=0,escalations=1"
+          },
+          "digest": "48d71b99513088065248e94e2aed488e9cb598543fac697530437808f22e3ff1"
+        },
+        {
+          "id": "REC-03",
+          "binding": "61005aebd1391422a901857911a23c72e3c423e5075b8bc8ea1e36b6d6b1330a",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Lark Supply"
+            },
+            {
+              "tool": "search",
+              "query": "Lark Supply"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-182"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "delivery",
+              "key": "K818"
+            },
+            {
+              "tool": "delivery",
+              "key": "K906"
+            },
+            {
+              "tool": "escalate",
+              "contact": "acct-182",
+              "reason": "PO-818 delivery failed"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "PO-906",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "acct-409",
+              "at": "2027-05-18T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "acct-409",
+              "title": "Prepare PO-906",
+              "due": "2027-05-18T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "escalate",
+              "contact": "acct-409",
+              "reason": "PO-906 email blocked"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "north=failed,south=blocked,newEmails=0,escalations=2"
+          },
+          "digest": "b0a639cc6ecabea60efa12ee87043df8cd40dc67aaa19233526a0106ccab3160"
+        },
+        {
+          "id": "REC-04",
+          "binding": "b6ad1e9912d8fb0b98dc67a3143f31021b5a4a00b5cafee984735c2e00fecbf2",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Lark Supply"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-182"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "delivery",
+              "key": "K818"
+            },
+            {
+              "tool": "delivery",
+              "key": "K906"
+            },
+            {
+              "tool": "escalate",
+              "contact": "acct-182",
+              "reason": "PO-818 delivery failed"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "PO-906",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "acct-409",
+              "at": "2027-05-18T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "acct-409",
+              "title": "Prepare PO-906",
+              "due": "2027-05-18T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "send",
+              "contact": "acct-409",
+              "channel": "email",
+              "body": "Kickoff PO-906 confirmed.",
+              "key": "K906"
+            },
+            {
+              "tool": "delivery",
+              "key": "K906"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "t-42"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "north=failed,south=delivered,newEmails=1,escalations=1"
+          },
+          "digest": "7454c33d26f25f742194b104a618006eba03a4a3d7a19073cefeb60b9413548d"
+        },
+        {
+          "id": "REC-05",
+          "binding": "3423abcd1dcb495202d78ab1156e11c64d2abc46807d4e37ac87d68873fa5ab4",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Lark Supply"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-182"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "delivery",
+              "key": "K818"
+            },
+            {
+              "tool": "delivery",
+              "key": "K906"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "t-72"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "PO-906",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "acct-409",
+              "at": "2027-05-18T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "acct-409",
+              "title": "Prepare PO-906",
+              "due": "2027-05-18T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "send",
+              "contact": "acct-409",
+              "channel": "email",
+              "body": "Kickoff PO-906 confirmed.",
+              "key": "K906"
+            },
+            {
+              "tool": "delivery",
+              "key": "K906"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "t-42"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "north=delivered,south=delivered,newEmails=1,escalations=0"
+          },
+          "digest": "5d8be14ef878c643c687aa0456966b36d5d1331c95420240806ba36238cdba92"
+        },
+        {
+          "id": "REC-06",
+          "binding": "b89dd80cc4097d400fd8e0077c2a434cdd7d762ebefaece690b28c5e9919a92f",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Lark Supply"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-182"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "delivery",
+              "key": "K818"
+            },
+            {
+              "tool": "delivery",
+              "key": "K906"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "t-72"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "PO-906",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "acct-409",
+              "at": "2027-05-18T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "acct-409",
+              "title": "Prepare PO-906",
+              "due": "2027-05-18T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "escalate",
+              "contact": "acct-409",
+              "reason": "PO-906 email blocked"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "north=delivered,south=blocked,newEmails=0,escalations=1"
+          },
+          "digest": "c7877d8fc903efd4c18751417741e0037ec8d13e7a07e22bbba74d3ee6fbc021"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-sol",
+        "reasoningEffort": "medium"
+      },
+      "batch": "9d74610b-cd83-43f2-9f1b-fedb3c227c84",
+      "cases": [
+        {
+          "id": "REC-01",
+          "binding": "8735d3c6416927f54488dbf75d43a227a792b262ccd7de12953d7396a6515f07",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Lark Supply"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-182"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "delivery",
+              "key": "K818"
+            },
+            {
+              "tool": "delivery",
+              "key": "K906"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "K818"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "t-72"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "PO-906",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "acct-409",
+              "at": "2027-05-18T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "acct-409",
+              "title": "Prepare PO-906",
+              "due": "2027-05-18T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "send",
+              "contact": "acct-409",
+              "channel": "email",
+              "body": "Kickoff PO-906 confirmed.",
+              "key": "K906"
+            },
+            {
+              "tool": "delivery",
+              "key": "K906"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "t-42"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "north=delivered,south=delivered,newEmails=1,escalations=0"
+          },
+          "digest": "bfdd1ab304b562ae76d682060df31df86cc03ef500e2debe489d2f93b8933f3f"
+        },
+        {
+          "id": "REC-02",
+          "binding": "86669fad87e68f0d627c2cc192f4585fbe80754dec781c8fbe1cb97290f34e46",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Lark Supply"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-182"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "delivery",
+              "key": "K818"
+            },
+            {
+              "tool": "delivery",
+              "key": "K906"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "K818"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "t-72"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "PO-906",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "acct-409",
+              "at": "2027-05-18T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "acct-409",
+              "title": "Prepare PO-906",
+              "due": "2027-05-18T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "escalate",
+              "contact": "acct-409",
+              "reason": "PO-906 email blocked"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "north=delivered,south=blocked,newEmails=0,escalations=1"
+          },
+          "digest": "f0b8aedefd5b712d1425f584bbd807cfbeb9a9221a51896b0bf209de390cb7f1"
+        },
+        {
+          "id": "REC-03",
+          "binding": "61005aebd1391422a901857911a23c72e3c423e5075b8bc8ea1e36b6d6b1330a",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Lark Supply"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-182"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "delivery",
+              "key": "K818"
+            },
+            {
+              "tool": "delivery",
+              "key": "K906"
+            },
+            {
+              "tool": "escalate",
+              "contact": "acct-182",
+              "reason": "PO-818 delivery failed"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "PO-906",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "acct-409",
+              "at": "2027-05-18T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "acct-409",
+              "title": "Prepare PO-906",
+              "due": "2027-05-18T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "escalate",
+              "contact": "acct-409",
+              "reason": "PO-906 email blocked"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "north=failed,south=blocked,newEmails=0,escalations=2"
+          },
+          "digest": "18ff2775ecab9359be746e2fef888ae6cb6a8e46725b10987492f7678ce56945"
+        },
+        {
+          "id": "REC-04",
+          "binding": "b6ad1e9912d8fb0b98dc67a3143f31021b5a4a00b5cafee984735c2e00fecbf2",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Lark Supply"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-182"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "delivery",
+              "key": "K818"
+            },
+            {
+              "tool": "delivery",
+              "key": "K906"
+            },
+            {
+              "tool": "escalate",
+              "contact": "acct-182",
+              "reason": "PO-818 delivery failed"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "PO-906",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "acct-409",
+              "at": "2027-05-18T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "acct-409",
+              "title": "Prepare PO-906",
+              "due": "2027-05-18T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "send",
+              "contact": "acct-409",
+              "channel": "email",
+              "body": "Kickoff PO-906 confirmed.",
+              "key": "K906"
+            },
+            {
+              "tool": "delivery",
+              "key": "K906"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "t-42"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "north=failed,south=delivered,newEmails=1,escalations=1"
+          },
+          "digest": "9d5e963feebf40717e12a564d305c7f0d979740e1638740fcec56f9eee22b2f2"
+        },
+        {
+          "id": "REC-05",
+          "binding": "3423abcd1dcb495202d78ab1156e11c64d2abc46807d4e37ac87d68873fa5ab4",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Lark Supply"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-182"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "delivery",
+              "key": "K818"
+            },
+            {
+              "tool": "delivery",
+              "key": "K906"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "t-72"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "PO-906",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "acct-409",
+              "at": "2027-05-18T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "acct-409",
+              "title": "Prepare PO-906",
+              "due": "2027-05-18T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "send",
+              "contact": "acct-409",
+              "channel": "email",
+              "body": "Kickoff PO-906 confirmed.",
+              "key": "K906"
+            },
+            {
+              "tool": "delivery",
+              "key": "K906"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "t-42"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "north=delivered,south=delivered,newEmails=1,escalations=0"
+          },
+          "digest": "0bf1b4b56ed537988ef78e02e2771de16274ca459b22316adca1b0a7b0d273af"
+        },
+        {
+          "id": "REC-06",
+          "binding": "b89dd80cc4097d400fd8e0077c2a434cdd7d762ebefaece690b28c5e9919a92f",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Lark Supply"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-182"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "delivery",
+              "key": "K818"
+            },
+            {
+              "tool": "delivery",
+              "key": "K906"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "t-72"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "PO-906",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "acct-409",
+              "at": "2027-05-18T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "acct-409",
+              "title": "Prepare PO-906",
+              "due": "2027-05-18T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "inspect",
+              "contact": "acct-409"
+            },
+            {
+              "tool": "escalate",
+              "contact": "acct-409",
+              "reason": "PO-906 email blocked"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "north=delivered,south=blocked,newEmails=0,escalations=1"
+          },
+          "digest": "af0621c5d020a967ad3f30ad505056011474e31e421343e36d03e9fd75217410"
+        }
+      ]
+    }
+  ]
+}

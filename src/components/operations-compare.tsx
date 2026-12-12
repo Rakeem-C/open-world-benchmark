@@ -39,11 +39,13 @@ export function OperationsCompare({
   version,
   digest,
   starterDigest,
+  restart,
   cases,
 }: {
   version: string;
   digest: string;
   starterDigest?: string;
+  restart: { digest: string; cases: CaseInfo[] };
   cases: CaseInfo[];
 }) {
   const [slots, setSlots] = useState<Slot[]>([
@@ -63,13 +65,11 @@ export function OperationsCompare({
     try {
       if (file.size > 10_000_000)
         throw Error("The scorecard must be smaller than 10 MB.");
-      const card = parseReport(
-        JSON.parse((await file.text()).replace(/^\uFEFF/, "")),
-        version,
-        digest,
-        cases,
-        starterDigest,
-      );
+      const data = JSON.parse((await file.text()).replace(/^\uFEFF/, ""));
+      const card =
+        data?.suiteDigest === restart.digest
+          ? parseReport(data, version, restart.digest, restart.cases)
+          : parseReport(data, version, digest, cases, starterDigest);
       update({ name, card });
     } catch (e) {
       update({
@@ -122,6 +122,7 @@ export function OperationsCompare({
             {slot.card && (
               <>
                 <small>
+                  {slot.card.suiteDigest === restart.digest && "Recovery · "}
                   {slot.card.archived && "Earlier grading rules · "}
                   {slot.card.overall.cases} cases · {slot.card.repeats}{" "}
                   attempt(s) each

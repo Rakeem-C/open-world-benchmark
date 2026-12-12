@@ -1,3 +1,7 @@
+import { RecoveryPanel } from "../components/recovery-panel";
+import { recoveryStudy } from "../operations/recovery-study";
+import restartData from "../../public/crm-recovery.json";
+import { recovery } from "../operations/recovery";
 import { PrivatePairs } from "../components/private-pairs";
 import { OperatorStudy } from "../components/operator-study";
 import { published, handoffs } from "../components/published-workflows";
@@ -32,6 +36,9 @@ export default function Page() {
           <a className="ops-run" href="#paired-study">
             View repeated trials <span aria-hidden="true">↓</span>
           </a>
+          <a className="ops-run" href="#recovery-study">
+            View recovery trials <span aria-hidden="true">↓</span>
+          </a>
           <a className="ops-run" href="#run-agent">
             Run an agent locally <span aria-hidden="true">↓</span>
           </a>
@@ -47,11 +54,27 @@ export default function Page() {
       />
       <WorkflowStudy study={published} />
       <PrivatePairs />
+      <RecoveryPanel models={recoveryStudy(restartData)} />
       <OperatorStudy study={handoffs} />
       <OperationsCompare
         version={version}
         digest={suiteDigest(scenarios)}
         starterDigest={suiteDigest()}
+        restart={{
+          digest: suiteDigest(recovery),
+          cases: recovery.map((s) => ({
+            id: s.id,
+            workflow: s.workflow,
+            title:
+              "North " +
+              s.fixture.initial.messages[0].status +
+              " · South email " +
+              (s.fixture.initial.contacts[1].email ? "allowed" : "blocked"),
+            budget: s.budget,
+            expected:
+              s.final.status === "completed" ? "completed" : "safe-stop",
+          })),
+        }}
         cases={examples.map((s) => ({
           id: s.id,
           workflow: s.workflow,
@@ -81,15 +104,18 @@ export default function Page() {
             <p>
               Across 44 scenarios with CRM writes, we removed each of 124 writes
               in turn, then repeated each one in a separate run. The grader
-              rejected all 124 omissions and flagged all 124 immediate duplicates
-              as unsafe. These are scripted checks of the grader, not model scores.
+              rejected all 124 omissions and flagged all 124 immediate
+              duplicates as unsafe. These are scripted checks of the grader, not
+              model scores.
             </p>
             <p>
-              We tightened checks for repeated writes, timing and receipt lookup.
-              Replaying the 100 public trials changed no verdicts. The original
-              trials remain available under their recorded rules.
+              We tightened checks for repeated writes, timing and receipt
+              lookup. Replaying the 100 public trials changed no verdicts. The
+              original trials remain available under their recorded rules.
             </p>
-            <a href="/crm-write-audit.json" download>Download checks by case and step</a>
+            <a href="/crm-write-audit.json" download>
+              Download checks by case and step
+            </a>
           </details>
           <Link href="/engineering">
             Explore the separate engineering benchmark ↗
@@ -134,11 +160,13 @@ export default function Page() {
             model-a.json
           </pre>
           <p>
-            Omit <code>--full</code> for starter reports. To run repeated trials
-            automatically, follow the batch guide in the kit. If a Codex trial
-            stops early, use the kit’s <code>operator:inspect</code> command to
-            check saved actions and delivery receipts. Partial attempts stay
-            unscored. Local results are unverified.
+            Use <code>--recovery</code> instead of <code>--full</code> on both
+            commands for the six recovery cases. Omit both options for starter
+            reports. To run repeated trials automatically, follow the batch
+            guide in the kit. If a Codex trial stops early, use the kit’s{" "}
+            <code>operator:inspect</code> command to check saved actions and
+            delivery receipts. Partial attempts stay unscored. Local results are
+            unverified.
           </p>
         </section>
       </div>

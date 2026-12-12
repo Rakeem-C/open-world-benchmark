@@ -1,3 +1,4 @@
+import { recovery } from "../src/operations/recovery";
 import {
   runtimeIdentity,
   executionSchema,
@@ -12,8 +13,16 @@ import { assessSuite, type Attempt } from "../src/operations/scorecard";
 
 import { scenarios as complete } from "../src/operations/catalog";
 const args = process.argv.slice(2);
-const dirs = args.filter((d) => d !== "--full").map((d) => resolve(d));
-const scenarios = args.includes("--full") ? complete : starter;
+const dirs = args
+  .filter((d) => d !== "--full" && d !== "--recovery")
+  .map((d) => resolve(d));
+if (args.includes("--recovery") && args.includes("--full"))
+  throw Error("Choose one suite");
+const scenarios = args.includes("--recovery")
+  ? recovery
+  : args.includes("--full")
+    ? complete
+    : starter;
 if (!dirs.length || new Set(dirs).size !== dirs.length)
   throw Error("Supply one distinct complete pilot directory per repeat");
 const attempts: Attempt[] = [];

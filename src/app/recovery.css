@@ -1,0 +1,82 @@
+.rc-study {
+  margin-top: 20px;
+}
+.rc-switches {
+  display: flex;
+  gap: 16px 36px;
+  flex-wrap: wrap;
+}
+.rc-switches fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.rc-switches legend,
+.rc-facts b {
+  font-size: 13px;
+  color: #214337;
+  font-weight: 700;
+  padding: 0 0 7px;
+}
+.rc-switches button {
+  padding: 9px 12px;
+  background: white;
+  color: #37584d;
+  border: 1px solid #c6d5ce;
+  border-radius: 7px;
+  cursor: pointer;
+  text-transform: capitalize;
+  font-weight: 600;
+  font-size: 13px;
+  font-family: inherit;
+}
+.rc-switches button[aria-pressed="true"] {
+  background: #075341;
+  color: white;
+  border-color: #075341;
+}
+.rc-switches button:focus-visible {
+  outline: 2px solid #087554;
+  outline-offset: 2px;
+}
+.rc-facts {
+  margin: 18px 0;
+  border-left: 3px solid #9ac9b6;
+  padding-left: 14px;
+}
+.rc-facts p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+.rc-study code {
+  display: block;
+  font-size: 13px;
+  line-height: 1.6;
+  background: white;
+  padding: 10px;
+  margin: 12px 0;
+  border-radius: 6px;
+  white-space: pre-wrap;
+}
+.rc-study details {
+  font-size: 13px;
+}
+.rc-study summary {
+  cursor: pointer;
+  color: #075341;
+  font-weight: 700;
+}
+.rc-study ol {
+  line-height: 1.85;
+  padding-left: 26px;
+}
+@media (max-width: 500px) {
+  .rc-switches button {
+    padding: 9px 7px;
+    font-size: 12px;
+  }
+}

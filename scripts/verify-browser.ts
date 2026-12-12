@@ -1,3 +1,4 @@
+import { recoveryStudy } from "../src/operations/recovery-study";
 import { auditWrites } from "../src/operations/write-audit";
 import { pairedStudy } from "../src/operations/paired-study";
 import { verifyStudy } from "../src/operations/study";
@@ -58,6 +59,42 @@ try {
     fullPage: true,
   });
   await page.getByRole("link", { name: "View model trials" }).click();
+  const recoveryPanel = page.locator("#recovery-study");
+  const runs = recoveryStudy(
+    await (await page.request.get(base + "/crm-recovery.json")).json(),
+  );
+  await page.getByRole("link", { name: "View recovery trials" }).click();
+  for (const [i, row] of runs[0].rows.entries()) {
+    await recoveryPanel
+      .getByRole("button", { name: new RegExp("^" + row.stage + "$", "i") })
+      .click();
+    await recoveryPanel
+      .getByRole("button", {
+        name: row.email ? /^allowed$/i : /^blocked$/i,
+      })
+      .click();
+    await recoveryPanel
+      .locator(".rc-facts b")
+      .filter({ hasText: row.id })
+      .waitFor();
+    for (const [j, m] of runs.entries()) {
+      const card = recoveryPanel.locator(".ws-model").nth(j);
+      assert.equal(await card.locator("code").textContent(), m.rows[i].summary);
+      await card.locator("summary").click();
+      assert.deepEqual(
+        await card.locator("li").allTextContents(),
+        m.rows[i].tools,
+      );
+      await card.locator("summary").click();
+    }
+  }
+  checks.push(
+    "All six recovery states match the 12 replayed reports and every action",
+  );
+  await recoveryPanel.screenshot({
+    path: output + "/recovery.png",
+    style: "header{position:static!important}",
+  });
   const pairs = page.locator("#paired-study");
   await page.getByRole("link", { name: "View repeated trials" }).click();
   const evidence = await (
@@ -313,6 +350,17 @@ try {
       "Local reports render the expected groups and flag duplicate runs",
     );
   }
+  if (process.env.VERIFY_RECOVERY) {
+    await input.setInputFiles(process.env.VERIFY_RECOVERY);
+    await page.getByText(/These runs use different suites/).waitFor();
+    await page.locator(".oc-slots input").last().setInputFiles([]);
+    await page.locator(".oc-row").first().waitFor();
+    await page.getByText("Inspect 6 cases", { exact: true }).first().click();
+    assert.equal(await page.locator(".oc-case").count(), 6);
+    checks.push(
+      "Recovery reports load and cannot be compared against a different suite",
+    );
+  }
   checks.push("Operator kit downloads and malformed reports are rejected");
   await page.getByRole("link", { name: "Engineering", exact: true }).click();
   await page
@@ -384,6 +432,18 @@ try {
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   );
+  await recoveryPanel.locator("summary").first().click();
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  );
+  await recoveryPanel.screenshot({
+    path: output + "/recovery-mobile.png",
+    style: "header{position:static!important}",
+  });
+  checks.push("Expanded recovery actions fit 390px");
+  await recoveryPanel.locator("summary").first().click();
   await pairs.locator(".pp-group summary").last().click();
   assert.equal(
     await pairs.locator(".pp-group[open] [data-receipt]").count(),

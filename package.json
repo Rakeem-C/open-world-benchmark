@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "operator:verify-recovery": "tsx scripts/verify-recovery.ts",
     "operator:audit": "tsx scripts/audit-writes.ts",
     "dev": "next dev",
     "build": "next build",

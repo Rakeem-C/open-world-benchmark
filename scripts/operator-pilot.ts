@@ -1,3 +1,4 @@
+import { recovery } from "../src/operations/recovery";
 // Local synthetic pilot. Bind to loopback only, one attempt per case per process.
 // No CRM connection, credentials, untrusted code, external services or account changes.
 import { createServer } from "node:http";
@@ -14,7 +15,13 @@ import { fingerprint } from "../src/core/schema";
 
 import { scenarios as complete } from "../src/operations/catalog";
 const args = process.argv.slice(2);
-const scenarios = args.includes("--full") ? complete : starter;
+if (args.includes("--recovery") && args.includes("--full"))
+  throw Error("Choose one suite");
+const scenarios = args.includes("--recovery")
+  ? recovery
+  : args.includes("--full")
+    ? complete
+    : starter;
 const dir = join("artifacts", "operator", randomUUID());
 mkdirSync(dir, { recursive: true, mode: 0o700 });
 const cases = new Map(
@@ -23,7 +30,9 @@ const cases = new Map(
     { scenario: s, open: openSession(s), finished: false, steps: 0 },
   ]),
 );
-const port = Number(args.find((a) => a !== "--full") || 0);
+const port = Number(
+  args.find((a) => a !== "--full" && a !== "--recovery") || 0,
+);
 const server = createServer(async (req, res) => {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
