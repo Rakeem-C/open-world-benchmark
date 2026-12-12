@@ -8,6 +8,10 @@ This repository contains the public surface of the benchmark: task manifests, en
 
 Alpha. The dashboard runs on explicitly labeled synthetic results — **no current score measures a model**. All ten calibration tasks are drafts until baseline/gold/mutation/reproducibility/leakage validation passes. See `docs/architecture.md` for the release gates.
 
+## CRM workflows
+
+See the [CRM coverage review and pilot plan](docs/crm-coverage.md) for the ten-task mapping, synthetic checks and proposed expansion. Use npm run readiness for offline inventory.
+
 ## Develop
 
 ```sh

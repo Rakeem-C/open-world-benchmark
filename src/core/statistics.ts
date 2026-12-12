@@ -6,6 +6,7 @@ import {
 } from "./scoring";
 
 export function random(seed: number) {
+  if (!Number.isSafeInteger(seed)) throw new Error("Invalid random seed");
   let s = seed >>> 0;
   return () => {
     s = (Math.imul(1664525, s) + 1013904223) >>> 0;
@@ -15,6 +16,7 @@ export function random(seed: number) {
 export function quantile(values: number[], q: number) {
   if (
     !values.length ||
+    !Number.isFinite(q) ||
     q < 0 ||
     q > 1 ||
     values.some((v) => !Number.isFinite(v))
@@ -32,6 +34,16 @@ function strata(samples: TaskSamples[]) {
     groups.set(key, [...(groups.get(key) ?? []), t]);
   }
   return [...groups.values()];
+}
+/** These strata vary across attempts only. Task-selection uncertainty is unknown. */
+export function singletonStrata(samples: TaskSamples[]) {
+  return strata(samples)
+    .filter((group) => group.length === 1)
+    .map(([task]) => ({
+      taskId: task.taskId,
+      category: task.category,
+      family: task.family,
+    }));
 }
 const pick = <T>(xs: T[], rng: () => number) =>
   xs[Math.floor(rng() * xs.length)];
@@ -68,6 +80,7 @@ export function bootstrapCI(
     iterations,
     seed,
     method: "hierarchical-percentile" as const,
+    singletonStrata: singletonStrata(samples),
   };
 }
 export function pairedBootstrap(
@@ -89,12 +102,13 @@ export function pairedBootstrap(
         !other ||
         other.category !== t.category ||
         other.family !== t.family ||
-        other.weight !== t.weight
+        other.weight !== t.weight ||
+        other.runs.length !== t.runs.length
       );
     })
   )
     throw new Error(
-      "Paired comparisons require identical task sets and weights",
+      "Paired comparisons require identical task sets, weights and attempt counts",
     );
   const rng = random(seed),
     draws = Array.from({ length: iterations }, () => {
@@ -125,6 +139,9 @@ export function pairedBootstrap(
     difference: engineeringIndex(a).score - engineeringIndex(b).score,
     lower,
     upper,
+    seed,
+    iterations,
+    singletonStrata: singletonStrata(a),
     interpretation:
       lower > 0 ? "A leads" : upper < 0 ? "B leads" : "Within benchmark noise",
   };

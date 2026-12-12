@@ -48,13 +48,18 @@ export function Dashboard({ rows }: { rows: DemoRow[] }) {
   const maxX = Math.max(1, ...filtered.map((r) => r[resource] ?? 0));
   return (
     <>
+      <p className="caption">
+        <Link href="/">Coverage limits ↗</Link> ·{" "}
+        {rows[0].ci.singletonStrata.length} groups have only one task. Intervals
+        cannot capture task variation within them.
+      </p>
       <div className="eyebrow">AN ENGINEERING INDEX / 0.1.0</div>
       <div className="title-row">
         <div>
-          <h1>Intelligence, put to work.</h1>
+          <h1>Engineering leaderboard</h1>
           <p className="lead">
-            Compare the configurations that turn real engineering work into
-            reliable results.
+            Explore how synthetic configurations compare on CRM engineering
+            tasks.
           </p>
         </div>
         <Link className="button" href="/compare">
@@ -81,7 +86,7 @@ export function Dashboard({ rows }: { rows: DemoRow[] }) {
       </div>
       <div className="section-heading">
         <h2>Configuration leaderboard</h2>
-        <span className="badge">Demo · 95% confidence intervals</span>
+        <span className="badge">Synthetic · 95% intervals</span>
       </div>
       <div className="filters">
         <label>

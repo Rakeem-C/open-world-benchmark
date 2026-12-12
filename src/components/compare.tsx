@@ -34,7 +34,8 @@ export function Compare({ rows }: { rows: DemoRow[] }) {
         <h2>{(left.score - right.score).toFixed(1)} points · A minus B</h2>
         <p className="caption">
           Synthetic examples. A ranking difference is not proof of a
-          statistically meaningful advantage.
+          statistically meaningful advantage. A single routing task controls 20%
+          of the index.
         </p>
         <table>
           <thead>

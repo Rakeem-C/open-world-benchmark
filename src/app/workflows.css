@@ -1,0 +1,179 @@
+.crm {
+  max-width: 1120px;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+.crm h1 {
+  line-height: 1.13;
+  max-width: 800px;
+  font-size: clamp(32px, 3.5vw, 52px);
+  letter-spacing: -0.045em;
+}
+.crm h2 {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+.crm p {
+  color: #52685f;
+  max-width: 780px;
+  margin: 8px 0 21px;
+}
+.crm a {
+  color: #05674d;
+  font-weight: 700;
+}
+.crm a:hover {
+  text-decoration: underline;
+}
+.crm-summary {
+  background: #133d33;
+  color: #d1eae1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 6%;
+  align-items: center;
+  margin: 26px 0 34px;
+  padding: 22px 28px;
+  border-radius: 14px;
+  font-size: 13px;
+}
+.crm-summary strong {
+  display: block;
+  font:
+    700 32px/1.2 Manrope,
+    Arial,
+    sans-serif;
+  color: white;
+}
+.crm-summary a {
+  margin-left: auto;
+  color: #c0f4cf;
+}
+.workflow {
+  background: #fff;
+  border: 1px solid #d7e2db;
+  border-radius: 12px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+.workflow summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  padding: 18px 22px;
+}
+.workflow summary b {
+  font-size: 17px;
+}
+.workflow summary span:nth-child(2) {
+  margin-left: auto;
+  white-space: nowrap;
+  color: #316451;
+  font-size: 13px;
+}
+.workflow summary::after {
+  content: "+";
+  color: var(--green);
+  font-size: 22px;
+}
+.workflow[open] summary::after {
+  content: "−";
+}
+.crm small {
+  display: block;
+  color: #556e63;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.workflow article {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 20px;
+  padding: 18px 22px;
+  border-top: 1px solid var(--line);
+}
+.gap-section,
+.crm-results {
+  margin-top: 36px;
+}
+.gap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.gap-grid article {
+  background: #e6f1ea;
+  border-radius: 12px;
+  padding: 20px;
+}
+.gap-grid h3 {
+  font-size: 16px;
+  margin: 8px 0;
+}
+.crm-results label {
+  font-weight: 600;
+}
+.crm-results select {
+  border: 1px solid #b1c9bf;
+  border-radius: 7px;
+  padding: 10px;
+  max-width: 100%;
+  background: white;
+  color: var(--ink);
+}
+.report-table {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: auto;
+  margin: 18px 0;
+}
+.crm .flag {
+  color: #a12b15;
+  font-weight: 800;
+}
+.crm .coverage-note {
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .gap-grid,
+  .workflow article {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .crm-summary a {
+    margin: 0;
+  }
+  .crm-summary {
+    padding: 18px;
+  }
+  .workflow summary,
+  .workflow article {
+    padding: 15px;
+  }
+  .workflow summary {
+    gap: 10px;
+  }
+  .crm-results select {
+    display: block;
+    margin-top: 6px;
+  }
+}
+
+.gap-grid summary {
+  cursor: pointer;
+  color: #066448;
+  font-weight: 700;
+  margin-top: 14px;
+}
+.gap-grid ul {
+  padding-left: 17px;
+}
+.gap-grid li {
+  margin: 8px 0;
+}
+.gap-grid {
+  align-items: start;
+}

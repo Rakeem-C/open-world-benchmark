@@ -1,3 +1,13 @@
+import manifest0 from "../../benchmarks/open-world-0.1/tasks/OWB-ARCH-001.json";
+import manifest1 from "../../benchmarks/open-world-0.1/tasks/OWB-BR-001.json";
+import manifest2 from "../../benchmarks/open-world-0.1/tasks/OWB-BR-002.json";
+import manifest3 from "../../benchmarks/open-world-0.1/tasks/OWB-INT-001.json";
+import manifest4 from "../../benchmarks/open-world-0.1/tasks/OWB-INT-002.json";
+import manifest5 from "../../benchmarks/open-world-0.1/tasks/OWB-REV-001.json";
+import manifest6 from "../../benchmarks/open-world-0.1/tasks/OWB-SE-001.json";
+import manifest7 from "../../benchmarks/open-world-0.1/tasks/OWB-SEC-001.json";
+import manifest8 from "../../benchmarks/open-world-0.1/tasks/OWB-SEC-002.json";
+import manifest9 from "../../benchmarks/open-world-0.1/tasks/OWB-TERM-001.json";
 import {
   configurationSchema,
   fingerprint,
@@ -6,6 +16,7 @@ import {
 } from "../core/schema";
 import { taskSeeds } from "./task-seeds";
 import {
+  assertSuiteCoverage,
   engineeringIndex,
   efficiency,
   type TaskSamples,
@@ -16,42 +27,22 @@ const ref = (id: string) => ({
   version: "0.1.0",
   digest: fingerprint({ id, version: "0.1.0" }),
 });
-export const tasks: Task[] = taskSeeds.map((t) =>
-  taskSchema.parse({
-    id: t.id,
-    version: "1",
-    title: t.title,
-    category: t.category,
-    family: t.family,
-    weight: 1,
-    provenance: t.provenance,
-    status: "draft",
-    prompt: t.prompt,
-    environment: ref(`snapshot-${t.parent.slice(0, 8)}`),
-    humanTimeMinutes: null,
-    clarity: "contextual",
-    tags: [
-      ...(t.browser ? ["browser_required"] : []),
-      ...(["OWB-SE-001", "OWB-INT-002", "OWB-ARCH-001"].includes(t.id)
-        ? ["orchestration_candidate"]
-        : []),
-    ],
-    networkPolicy: "deny",
-    tools: { shell: true, browser: t.browser, delegate: false },
-    budget: { wallMinutes: 60, agentSteps: 250 },
-    objectives: t.objectives.map((description, i) => ({
-      id: `objective-${i + 1}`,
-      description,
-      weight: t.weights[i],
-    })),
-    guardrails: t.guardrails.map((id) => ({
-      id,
-      severity: "critical",
-      multiplier: 0,
-    })),
-    requiredChecks: ["regression-tests", "typecheck"],
-    mergeGates: t.id === "OWB-SE-001" ? ["cross-runtime-replay"] : [],
-  }),
+const manifests = new Map(
+  [
+    manifest0,
+    manifest1,
+    manifest2,
+    manifest3,
+    manifest4,
+    manifest5,
+    manifest6,
+    manifest7,
+    manifest8,
+    manifest9,
+  ].map((t) => [t.id, t]),
+);
+export const tasks: Task[] = taskSeeds.map(({ id }) =>
+  taskSchema.parse(manifests.get(id)),
 );
 const configs = [
   [
@@ -164,6 +155,7 @@ export const demoRows = demoConfigurations.map((config, ci) => {
         ? 0
         : Math.min(100, Math.max(0, base + (rng() - 0.6) * 30));
       return {
+        attempt: ri + 1,
         score,
         mergeable: score >= 80 && !criticalFailure,
         criticalFailure,
@@ -173,6 +165,7 @@ export const demoRows = demoConfigurations.map((config, ci) => {
       };
     }),
   }));
+  assertSuiteCoverage(tasks, samples, 3);
   const index = engineeringIndex(samples),
     metrics = efficiency(samples),
     ci95 = bootstrapCI(samples, 1000);
@@ -199,8 +192,9 @@ export const demoRuns = demoRows.flatMap((row) =>
       id: `${row.id}--${t.taskId}--${i + 1}`,
       configurationId: row.id,
       taskId: t.taskId,
-      attempt: i + 1,
+
       ...run,
+      attempt: run.attempt!,
       dataKind: "demo" as const,
     })),
   ),

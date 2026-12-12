@@ -17,7 +17,11 @@ const schema = z
   .strict()
   .refine((x) => x.leftId !== x.rightId);
 export async function POST(request: NextRequest) {
-  if (request.headers.get("origin") !== request.nextUrl.origin)
+  // Next can normalize the loopback URL to localhost even when the browser
+  // reached 127.0.0.1. Compare against the original HTTP authority.
+  const host = request.headers.get("host");
+  const origin = request.headers.get("origin");
+  if (!host || !origin || origin !== request.nextUrl.protocol + "//" + host)
     return NextResponse.json({ error: "Invalid origin" }, { status: 403 });
   let parsed;
   try {

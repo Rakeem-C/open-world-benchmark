@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "Open World Bench — Engineering evaluation",
+  title: "Open World Bench — CRM engineering evaluation",
   description:
     "An open engineering evaluation platform: real tasks, observable outcomes, deterministic scoring.",
 };
 const links = [
-  ["/", "Overview"],
+  ["/", "CRM workflows"],
   ["/leaderboard", "Leaderboard"],
   ["/compare", "Compare"],
   ["/benchmarks/open-world-0-1", "Benchmark"],
@@ -43,7 +43,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               ))}
             </nav>
             <div className="sidebar-note">
-              Engineering outcomes.
+              CRM outcomes.
               <br />
               Measured with evidence.
             </div>

@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "readiness": "tsx scripts/check-readiness.ts",
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {

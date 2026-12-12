@@ -37,7 +37,7 @@ export function CopyEvaluation() {
     });
     if (response.ok) {
       setChoice(value);
-      setStatus("Demo preference saved. Excluded from real calibration.");
+      setStatus("Demo preference received. Excluded from real calibration.");
     } else setStatus("Could not save this preference. Please retry.");
   }
   return (

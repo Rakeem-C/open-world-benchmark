@@ -8,10 +8,13 @@ import {
 } from "../src/core/schema";
 import {
   scoreTask,
+  assertSuiteCoverage,
+  defaultWeights,
   engineeringIndex,
   efficiency,
   type TaskSamples,
 } from "../src/core/scoring";
+import { categories } from "../src/core/schema";
 const task: Task = {
   id: "test",
   version: "1",
@@ -119,4 +122,115 @@ test("missing categories never inflate the headline and failed cost counts", () 
   assert.throws(() => engineeringIndex(s));
   assert.equal(efficiency(s).costPerMerge, 5);
   assert.equal(efficiency(s).tokensPerMerge, 300);
+});
+
+const plan = [...categories, categories[0]].map((category, i) => ({
+  id: "planned-" + i,
+  category,
+  family: "family",
+  weight: 1,
+}));
+const observed: TaskSamples[] = plan.map(({ id, ...task }) => ({
+  ...task,
+  taskId: id,
+  runs: [1, 2, 3].map((attempt) => ({
+    attempt,
+    score: 90,
+    mergeable: true,
+    criticalFailure: false,
+    costUsd: 1,
+    wallSeconds: 50,
+    tokens: 100,
+  })),
+}));
+test("suite coverage requires the pinned roster even with all categories present", () => {
+  assertSuiteCoverage(plan, [...observed].reverse(), 3);
+  const missing = observed.slice(0, -1);
+  assert.equal(engineeringIndex(missing).score, 90);
+  assert.throws(() => assertSuiteCoverage(plan, missing, 3));
+  assert.throws(() => assertSuiteCoverage([...plan, plan[0]], observed, 3));
+  assert.throws(() => assertSuiteCoverage([], [], 3));
+  for (const change of [
+    { taskId: "replacement" },
+    { taskId: observed[1].taskId },
+    { weight: 2 },
+    { family: "other" },
+    { category: categories[2] },
+  ]) {
+    assert.throws(() =>
+      assertSuiteCoverage(
+        plan,
+        [{ ...observed[0], ...change }, ...observed.slice(1)],
+        3,
+      ),
+    );
+  }
+});
+test("suite coverage accepts reordered attempts and rejects repeated, missing or extra attempts", () => {
+  const withAttempts = (attempts: (number | undefined)[]) =>
+    observed.map((t) => ({
+      ...t,
+      runs: attempts.map((attempt) => ({ ...t.runs[0], attempt })),
+    }));
+  assertSuiteCoverage(plan, withAttempts([3, 1, 2]), 3);
+  for (const ids of [
+    [1, 2],
+    [1, 2, 3, 4],
+    [1, 2, 2],
+    [1, 2, 4],
+    [0, 1, 2],
+    [1, 2, 2.5],
+    [1, 2, undefined],
+  ]) {
+    assert.throws(() => assertSuiteCoverage(plan, withAttempts(ids), 3));
+  }
+});
+test("reported failure flags and resource usage must be internally consistent", () => {
+  for (const change of [
+    { criticalFailure: true },
+    { criticalFailure: true, score: 0 },
+    { tokens: 1.3 },
+    { costUsd: -1 },
+    { costUsd: NaN },
+    { wallSeconds: Infinity },
+  ]) {
+    const bad = observed.map((t) => ({
+      ...t,
+      runs: [{ ...t.runs[0], ...change }],
+    }));
+    assert.throws(() => efficiency(bad));
+    assert.throws(() => engineeringIndex(bad));
+  }
+  assert.equal(
+    efficiency(
+      observed.map((t) => ({ ...t, runs: [{ ...t.runs[0], costUsd: null }] })),
+    ).costPerMerge,
+    null,
+  );
+});
+test("unexpected category weights cannot silently lower the index, extreme valid weights stay finite", () => {
+  const weights = {
+    ...defaultWeights,
+    "software-engineering": 0.1,
+    extra: 0.3,
+  };
+  assert.throws(() => engineeringIndex(observed, weights));
+  for (const weight of [Number.MAX_VALUE, Number.MIN_VALUE]) {
+    assert.equal(
+      engineeringIndex(observed.map((t) => ({ ...t, weight }))).score,
+      90,
+    );
+    assert.equal(
+      scoreTask(
+        { ...task, objectives: task.objectives.map((o) => ({ ...o, weight })) },
+        {
+          objectives: { a: 1, b: 0 },
+          guardrails: { tenant: true },
+          checks: { tests: true },
+          mergeGates: {},
+        },
+      ).score,
+      50,
+    );
+  }
 });

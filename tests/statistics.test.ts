@@ -1,7 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { categories } from "../src/core/schema";
-import { bootstrapCI, pairedBootstrap, pareto } from "../src/core/statistics";
+import {
+  bootstrapCI,
+  pairedBootstrap,
+  pareto,
+  quantile,
+} from "../src/core/statistics";
 import { scoreReview } from "../src/core/review";
 const samples = categories.map((category, i) => ({
   taskId: `t${i}`,
@@ -22,6 +27,29 @@ test("hierarchical bootstrap is seeded and brackets estimate", () => {
   assert.deepEqual(a, bootstrapCI(samples, 500));
   assert.equal(a.estimate, 80);
   assert.ok(a.lower < 80 && a.upper > 80);
+});
+test("intervals identify families where resampling cannot vary the task", () => {
+  const expanded = [...samples, { ...samples[0], taskId: "another" }];
+  const result = bootstrapCI(expanded, 100);
+  assert.deepEqual(
+    result.singletonStrata.map((s) => s.taskId),
+    samples.slice(1).map((s) => s.taskId),
+  );
+  assert.deepEqual(
+    pairedBootstrap(expanded, expanded, 100).singletonStrata,
+    result.singletonStrata,
+  );
+});
+test("invalid quantile, seed or unbalanced attempt counts cannot yield a comparison", () => {
+  assert.throws(() => quantile([1, 2], NaN));
+  assert.throws(() => bootstrapCI(samples, 100, Infinity));
+  assert.throws(() =>
+    pairedBootstrap(
+      samples,
+      samples.map((t) => ({ ...t, runs: t.runs.slice(0, 2) })),
+      100,
+    ),
+  );
 });
 test("paired comparison holds tasks together and detects a clear advantage", () => {
   const b = samples.map((t) => ({
