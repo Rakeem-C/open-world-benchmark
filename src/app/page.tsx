@@ -120,8 +120,10 @@ export default function Page() {
           </pre>
           <p>
             Omit <code>--full</code> for starter reports. To run repeated trials
-            automatically, follow the batch guide in the kit. Local results are
-            unverified.
+            automatically, follow the batch guide in the kit. If a Codex trial
+            stops early, use the kit’s <code>operator:inspect</code> command to
+            check saved actions and delivery receipts. Partial attempts stay
+            unscored. Local results are unverified.
           </p>
         </section>
       </div>

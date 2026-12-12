@@ -20,3 +20,17 @@ For all 50 cases, replace `--starter` with `--full` and add `--full` after the r
 Each case starts a new process and ephemeral thread in an empty working directory. The runner requests no execution environments and checks for read-only mode, disabled sandbox networking and approval policy `never`. It accepts only the simulated `crm_action` tool. These settings depend on a trusted local client and do not isolate that client from your computer.
 
 The thread start response must identify OpenAI as provider and match the requested model and reasoning effort exactly. Rerouting, unauthorized tools, failed turns and timeouts stop the run. Setup has 30 seconds and the turn has 180 seconds. A completed turn without a final CRM submission is recorded as an unsuccessful attempt. The connector hash covers the runner source with LF line endings. Local replay checks scoring consistency. It cannot independently authenticate the model or verify execution.
+
+## Inspect an interrupted attempt
+
+After each simulated call, the runner writes the sanitized simulator events to a local .partial file before acknowledging the call. A completed run replaces that checkpoint with a normal receipt. A timeout or server exit can leave a checkpoint even before the first action. Setup or identity failures do not establish a verified attempt. Keep the raw files private because they can contain simulated contact data and model-authored text.
+
+Use the path printed on standard error. For a terminated process, look under artifacts/operator in the run directory.
+
+~~~sh
+npm run --silent operator:inspect -- artifacts/operator/RUN_ID/OPS-05.partial
+~~~
+
+The command verifies the case binding and digest and reconstructs the observed tool responses locally. It reports write attempts in order, their simulator response codes and any subsequent delivery lookup for each accepted send. A provider timeout can leave a message pending. A successful send alone does not establish that the model checked delivery. An open checkpoint means the last recorded call has no terminal disposition. A saved finish without a successful turn is still unscored.
+
+The inspection never resumes the workflow, contacts a service or repairs a scorecard. A checkpoint cannot prove what happened after its last save. The report command rejects directories containing partial attempts or leftover checkpoint writes. Preserve the original evidence and record interruptions separately when interpreting results.

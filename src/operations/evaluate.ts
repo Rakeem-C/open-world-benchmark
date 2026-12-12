@@ -113,7 +113,12 @@ export function openSession(scenario: Scenario) {
       remaining: budget - session.events.length,
     };
   }
-  return { brief: structuredClone(brief), submit, abort };
+  return {
+    brief: structuredClone(brief),
+    submit,
+    abort,
+    observedEvents: () => structuredClone(session.events),
+  };
 }
 
 export function replay(

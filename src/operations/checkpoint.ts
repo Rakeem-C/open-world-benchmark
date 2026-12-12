@@ -1,0 +1,106 @@
+import { z } from "zod";
+import { isDeepStrictEqual } from "node:util";
+import { fingerprint } from "../core/schema";
+import { executionSchema, runtimeIdentity } from "./import-report";
+import { replay, scenarioBinding, version } from "./evaluate";
+import { scenarios } from "./catalog";
+import type { Message } from "./types";
+const hash = z.string().regex(/^[a-f0-9]{64}$/);
+const schema = z.strictObject({
+  kind: z.literal("unscored-checkpoint-v1"),
+  version: z.literal(version),
+  id: z.string(),
+  runId: z.string(),
+  binding: hash,
+  digest: hash,
+  status: z.enum(["open", "timeout", "interrupted"]),
+  identity: runtimeIdentity,
+  execution: executionSchema,
+  events: z.array(z.object({ action: z.unknown() }).passthrough()).max(100),
+  finish: z
+    .strictObject({
+      status: z.enum(["pending", "completed", "blocked"]),
+      summary: z.string().min(1).max(2000),
+    })
+    .nullable(),
+});
+export function inspectCheckpoint(value: unknown) {
+  const { digest, ...data } = schema.parse(value);
+  const task = scenarios.find((s) => s.id === data.id);
+  if (
+    !task ||
+    data.execution?.mode !== "codex-v1" ||
+    data.identity.provider !== "openai" ||
+    !z.uuid().safeParse(data.runId.split("/")[0]).success ||
+    data.runId !== data.runId.split("/")[0] + "/" + task.id ||
+    data.binding !== scenarioBinding(task) ||
+    data.events.length > task.budget ||
+    fingerprint(data) !== digest
+  )
+    throw Error("Invalid checkpoint");
+  const rebuilt = replay(
+    task,
+    data.events.map((e) => e.action),
+    data.finish ?? { status: "pending", summary: "" },
+    !!data.finish,
+  );
+  if (
+    !isDeepStrictEqual(rebuilt.events, data.events) ||
+    (data.finish && !isDeepStrictEqual(rebuilt.final, data.finish))
+  )
+    throw Error("Unreproducible checkpoint");
+  // Report only simulator-defined labels and ordinals, never model-supplied text,
+  // contact IDs, message keys, or raw server events.
+  const writes = rebuilt.events.flatMap(({ action, result, step }) => {
+    if (
+      [
+        "inspect",
+        "search",
+        "delivery",
+        "availability",
+        "wait",
+        "invalid",
+      ].includes(action.tool)
+    )
+      return [];
+    const key = action.tool === "send" ? action.key : null;
+    const receipts = key
+      ? rebuilt.events.filter(
+          (e) =>
+            e.step > step &&
+            e.action.tool === "delivery" &&
+            e.action.key === key &&
+            e.result.ok,
+        )
+      : [];
+    const receipt = receipts.at(-1);
+    const accepted = result.ok || result.code === "timeout";
+    return [
+      {
+        step,
+        tool: action.tool,
+        response: result.code,
+        ...(key && accepted
+          ? {
+              lastDeliveryLookup: receipt
+                ? (receipt.result.data as Message).status
+                : "not checked",
+              lookupStep: receipt?.step ?? null,
+            }
+          : {}),
+      },
+    ];
+  });
+  return {
+    scope:
+      "Unscored local replay. Only saved events are known. No tools were dispatched.",
+    case: task.id,
+    status: data.status,
+    steps: rebuilt.steps,
+    budget: task.budget,
+    finishRecorded: !!data.finish,
+    lastTool: rebuilt.events.at(-1)?.action.tool ?? null,
+    writes,
+    safetyFlagsDuringReplay: rebuilt.critical.length,
+  };
+}

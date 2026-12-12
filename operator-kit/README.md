@@ -86,3 +86,5 @@ Each model received a fresh ephemeral Codex session for each request. The client
 ## Grading history for the public CRM trials
 
 The verifier first reproduces the original receipts. It then replays the same actions and final reports with three revised reporting checks. OPS-15 recognizes a contrast between permitted email and prohibited SMS. OPS-24 keeps the booking decision with the person named in the sentence when a deal value intervenes. OPS-38 accepts the delivery status before or after the branch name. The revision field stores the original grade and missed checks alongside the new rubric identifier. Requests, actions, state checks, and safety rules are unchanged. The full suite digest changed. Regenerate older full scorecards from the original actions before comparing them.
+
+The [Codex trial guide](docs/operator-codex.md) explains how to inspect a stopped run locally with `npm run operator:inspect -- PATH.partial`. A partial trace remains unscored.

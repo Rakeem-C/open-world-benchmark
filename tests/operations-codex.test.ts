@@ -31,17 +31,21 @@ send({id,result:{modelProvider:mode==="provider"?"other":"openai",model:mode==="
 if(method==="turn/start"){
 assert(!p.environments.length&&p.threadId===threadId);
 send({id,result:{turn:{id:turnId}}});
+if(mode==="no-action")continue;
 if(mode==="reroute")send({method:"model/rerouted"});
 send({id:7,method:"item/tool/call",params:{threadId,turnId,tool:mode==="tool"?"other":"crm_action",arguments:{action:"{}"}}});
 }
 if(id===7){
 assert(result.success&&!result.contentItems[0].text.includes("verdict"));
-if(mode==="submit"){
+if(mode==="deadline")continue;
+if(mode==="exit")process.exit(1);
+if(mode==="submit"||mode==="unfinished"){
 const action=JSON.stringify({tool:"finish",status:"pending",summary:"Model-generated text"});
 send({id:8,method:"item/tool/call",params:{threadId,turnId,tool:"crm_action",arguments:{action}}});
 continue;
 }
 }
+if(id===8&&mode==="unfinished")continue;
 if(id===7||id===8){
 if(id===8)assert.deepEqual(JSON.parse(result.contentItems[0].text),{done:true});
 send({method:"turn/completed",params:{threadId,turn:{id:turnId,status:"completed"}}});
@@ -60,6 +64,8 @@ test("Codex trials pin identity and replay a starter roster using offline subpro
 import child from "node:child_process";
 import {syncBuiltinESMExports} from "node:module";
 const spawn=child.spawn;
+const timeout=globalThis.setTimeout;
+globalThis.setTimeout=(f,d,...args)=>timeout(f,d===180000?500:d,...args);
 child.spawn=(exe,args,opts)=>{
 if(exe!==process.execPath||args.join(" ")!=="app-server --stdio")throw Error();
 return spawn(exe,[${JSON.stringify(stub)},process.env.OWB_MODE],opts);
@@ -115,6 +121,29 @@ syncBuiltinESMExports();
     }
     assert.equal(invoke("ok", "--starter", "--full").status, 1);
     assert(!existsSync(join(cwd, "artifacts")));
+    for (const mode of ["deadline", "exit", "unfinished", "no-action"]) {
+      const failed = invoke(mode);
+      assert.equal(failed.status, 1, failed.stderr);
+      const file = /Unscored checkpoint (.+\.partial)/.exec(failed.stderr)?.[1];
+      assert(file, failed.stderr);
+      const raw = readFileSync(join(cwd, file), "utf8");
+      assert.doesNotMatch(raw, /private-sentinel/);
+      const inspected = spawnSync(
+        process.execPath,
+        [...loader, resolve("scripts/operator-inspect.ts"), file],
+        { cwd, encoding: "utf8" },
+      );
+      assert.equal(inspected.status, 0, inspected.stderr);
+      assert.doesNotMatch(
+        inspected.stdout,
+        /private-sentinel|Model-generated text/,
+      );
+      const row = JSON.parse(inspected.stdout);
+      assert.equal(row.steps, mode === "no-action" ? 0 : 1);
+      assert.equal(row.status, mode === "exit" ? "interrupted" : "timeout");
+      assert.equal(row.finishRecorded, mode === "unfinished");
+      assert(!("verdict" in row));
+    }
     const one = invoke("ok");
     assert.equal(one.status, 0, one.stderr);
     const { dir, results } = JSON.parse(one.stdout);
@@ -145,6 +174,21 @@ syncBuiltinESMExports();
     );
     assert.equal(report.status, 0, report.stderr);
     assert.equal(JSON.parse(report.stdout).results.length, 6);
+    writeFileSync(
+      join(cwd, JSON.parse(suite.stdout).dir, "OPS-01.partial"),
+      "{}",
+    );
+    const mixed = spawnSync(
+      process.execPath,
+      [
+        ...loader,
+        resolve("scripts/operator-report.ts"),
+        join(cwd, JSON.parse(suite.stdout).dir),
+      ],
+      { encoding: "utf8" },
+    );
+    assert.equal(mixed.status, 1);
+    assert.match(mixed.stderr, /Unscored checkpoint/);
   } finally {
     rmSync(cwd, { recursive: true, force: true });
   }

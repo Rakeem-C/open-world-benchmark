@@ -21,9 +21,12 @@ let execution: unknown;
 let identity: unknown;
 const prior = new Map<string, string>();
 for (const [index, dir] of dirs.entries()) {
-  const names = readdirSync(dir)
-    .filter((n) => n.endsWith(".json"))
-    .sort();
+  const files = readdirSync(dir);
+  if (files.some((f) => f.endsWith(".partial") || f.includes(".partial.")))
+    throw Error(
+      "Unscored checkpoint present. Inspect the interrupted run separately.",
+    );
+  const names = files.filter((n) => n.endsWith(".json")).sort();
   if (
     fingerprint(names) !==
     fingerprint(scenarios.map((s) => s.id + ".json").sort())

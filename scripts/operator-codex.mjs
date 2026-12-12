@@ -5,6 +5,8 @@ import {
   mkdtempSync,
   readFileSync,
   rmdirSync,
+  renameSync,
+  unlinkSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -65,7 +67,7 @@ function options() {
   return { ...values, plan };
 }
 
-async function trial(task, { model, effort, executable }, cwd) {
+async function trial(task, { model, effort, executable }, cwd, log) {
   const config = {
     model_reasoning_effort: effort,
     web_search: "disabled",
@@ -128,7 +130,26 @@ async function trial(task, { model, effort, executable }, cwd) {
     return await new Promise((resolve, reject) => {
       let stopped = false;
       const fail = (message = "Trial protocol failed") => {
+        if (stopped) return;
         stopped = true;
+        if (
+          phase >= 3 &&
+          (log.saved ||
+            message === "Trial timeout" ||
+            message === "Server exited" ||
+            message === "Incomplete turn")
+        ) {
+          try {
+            log.save(
+              identity,
+              session.observedEvents(),
+              report,
+              message === "Trial timeout" ? "timeout" : "interrupted",
+            );
+          } catch {
+            message = "Checkpoint write failed";
+          }
+        }
         reject(new TrialError(message));
       };
       const send = (m) => child.stdin.write(JSON.stringify(m) + "\n");
@@ -233,6 +254,12 @@ async function trial(task, { model, effort, executable }, cwd) {
           }
           const out = session.submit(action);
           if (out.done) report = out.report;
+          // Persist the sanitized simulator record before acknowledging the call.
+          try {
+            log.save(identity, session.observedEvents(), report, "open");
+          } catch {
+            return fail("Checkpoint write failed");
+          }
           return send({
             id: m.id,
             result: {
@@ -310,9 +337,41 @@ async function run(opts) {
   let identity;
   for (const task of opts.plan) {
     const cwd = mkdtempSync(join(tmpdir(), "owb-trial-"));
+    const file = join(dir, task.id + ".partial");
+    const log = {
+      saved: false,
+      save(identity, events, report, status) {
+        const data = {
+          kind: "unscored-checkpoint-v1",
+          version,
+          id: task.id,
+          runId: uuid + "/" + task.id,
+          binding: scenarioBinding(task),
+          execution,
+          identity,
+          status,
+          events,
+          finish: report?.checks["Submitted a final report within budget"]
+            ? report.final
+            : null,
+        };
+        mkdirSync(dir, { recursive: true, mode: 0o700 });
+        const tmp = file + "." + randomUUID() + ".tmp";
+        writeFileSync(
+          tmp,
+          JSON.stringify({ ...data, digest: fingerprint(data) }),
+          { flag: "wx", mode: 0o600, flush: true },
+        );
+        renameSync(tmp, file);
+        this.saved = true;
+      },
+    };
     let result;
     try {
-      result = await trial(task, opts, cwd);
+      result = await trial(task, opts, cwd, log);
+    } catch (error) {
+      if (log.saved) console.error("Unscored checkpoint " + file);
+      throw error;
     } finally {
       try {
         rmdirSync(cwd);
@@ -349,8 +408,9 @@ async function run(opts) {
     writeFileSync(
       join(dir, task.id + ".json"),
       JSON.stringify({ ...receipt, digest: fingerprint(receipt) }),
-      { flag: "wx", mode: 0o600 },
+      { flag: "wx", mode: 0o600, flush: true },
     );
+    if (log.saved) unlinkSync(file);
     results.push({ id: task.id, verdict: report.verdict, steps: report.steps });
   }
   console.log(JSON.stringify({ dir, identity, execution, results }));

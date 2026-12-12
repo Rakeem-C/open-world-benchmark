@@ -5,6 +5,7 @@ $files+=@('docs/operator-batch.md','scripts/operator-batch.ts','tests/operations
 $files+=@('scripts/operator-offline.py','scripts/linux-probe-driver.py','scripts/prepare-node-runtime.sh')
 $files+=@('src/operations/review.ts','src/operations/study.ts','scripts/verify-study.ts','public/crm-study.json','public/crm-workflows.json','tests/operations-study.test.ts')
 $files+=@('scripts/operator-codex.mjs','tests/operations-codex.test.ts','docs/operator-codex.md','tests/operator-compare.test.ts')
+$files+=@('src/operations/checkpoint.ts','scripts/operator-inspect.ts','tests/operations-checkpoint.test.ts')
 Add-Type -AssemblyName System.IO.Compression
 $public=New-Item -ItemType Directory -Path (Join-Path $root 'public') -Force
 $target=Join-Path $public.FullName 'open-world-operator.zip'
