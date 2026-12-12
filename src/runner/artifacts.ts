@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
-import {lstat,readFile,readdir} from 'node:fs/promises';
-import {join,relative,resolve} from 'node:path';
+import {constants, type Stats} from 'node:fs';
+import {lstat,open,readdir} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
 import {z} from 'zod';
 import {fingerprint} from '../core/schema';
 
@@ -22,31 +23,83 @@ export const artifactSchema=z.object({
 export interface CandidateFile {path:string;content:Buffer}
 export const defaultLimits={maxFiles:10000,maxFileBytes:8*1024*1024,maxTotalBytes:128*1024*1024};
 type Limits=typeof defaultLimits;
+function checkLimits({maxFiles,maxFileBytes,maxTotalBytes}:Limits){
+  if([maxFiles,maxFileBytes,maxTotalBytes].some(n=>!Number.isSafeInteger(n)||n<0))
+    throw new Error('Invalid candidate limits');
+}
 function validateFiles(files:CandidateFile[],limits:Limits){
+  checkLimits(limits);
   if(files.length>limits.maxFiles)throw new Error('Too many candidate files');
   const seen=new Set<string>();let total=0;
   for(const file of files){safeCandidatePath(file.path);const key=file.path.toLowerCase();if(seen.has(key))throw new Error('Duplicate or case-colliding candidate path');seen.add(key);total+=file.content.length;if(file.content.length>limits.maxFileBytes||total>limits.maxTotalBytes)throw new Error('Candidate exceeds byte limits');}
 }
 export function fileDigest(content:Uint8Array){return createHash('sha256').update(content).digest('hex');}
 export function snapshotDigest(files:CandidateFile[]){return fingerprint(files.map(f=>({path:f.path,digest:fileDigest(f.content)})).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0));}
+async function readSingleLink(filename:string, expected:Stats):Promise<Buffer> {
+  if(expected.nlink!==1)throw new Error('Candidate hard link rejected');
+  const handle=await open(filename,constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0));
+  try {
+    const verify=async()=>{
+      const current=await handle.stat();
+      if(!current.isFile()||current.nlink!==1||current.dev!==expected.dev||
+        current.ino!==expected.ino||current.size!==expected.size)
+        throw new Error('Candidate changed during verification');
+    };
+    await verify();
+    // Never let growth between stat and read allocate beyond the reserved budget.
+    const content=Buffer.alloc(expected.size);
+    for(let offset=0;offset<content.length;){
+      const {bytesRead}=await handle.read(content,offset,content.length-offset,offset);
+      if(!bytesRead)throw new Error('Candidate changed during verification');
+      offset+=bytesRead;
+    }
+    await verify();
+    return content;
+  } finally {
+    await handle.close();
+  }
+}
 /** Reads bytes only; never imports, evaluates or executes candidate code. */
 export async function loadSnapshot(rootPath:string,rawManifest:unknown,expectedDigest:string,limits:Limits=defaultLimits):Promise<CandidateFile[]> {
+  checkLimits(limits);
+  if(Array.isArray(rawManifest)&&rawManifest.length>limits.maxFiles)throw new Error('Too many candidate files');
   const manifest=z.array(fileSchema).max(limits.maxFiles).parse(rawManifest);
   if(!sha.safeParse(expectedDigest).success||fingerprint(manifest)!==expectedDigest)throw new Error('Snapshot manifest digest mismatch');
-  const root=resolve(rootPath);if(!(await lstat(root)).isDirectory()||(await lstat(root)).isSymbolicLink())throw new Error('Snapshot root must be a regular directory');
+  // snapshotDigest sorts by path. Check canonical order once, then match the
+  // actual bytes directly against that authenticated inventory in any walk order.
+  const pending=new Map<string,string>();
+  const seen=new Set<string>();
+  for(const [index,file] of manifest.entries()){
+    const key=file.path.toLowerCase();
+    if(seen.has(key))throw new Error('Duplicate or case-colliding candidate path');
+    if(index && manifest[index-1].path>=file.path)throw new Error('Noncanonical snapshot inventory');
+    seen.add(key);
+    pending.set(file.path,file.digest);
+  }
+  const root=resolve(rootPath);
+  if(!(await lstat(root)).isDirectory())throw new Error('Snapshot root must be a regular directory');
   const files:CandidateFile[]=[];
-  async function walk(directory:string){
+  let remaining=limits.maxTotalBytes;
+  async function walk(directory:string,prefix:string){
     for(const entry of await readdir(directory,{withFileTypes:true})){
-      const absolute=join(directory,entry.name),rel=relative(root,absolute).replaceAll('\\','/');safeCandidatePath(rel);
+      const absolute=join(directory,entry.name),rel=safeCandidatePath(prefix+entry.name);
       const stat=await lstat(absolute);if(stat.isSymbolicLink())throw new Error('Candidate symlink rejected');
-      if(stat.isDirectory())await walk(absolute);else if(stat.isFile()){
+      if(stat.isDirectory())await walk(absolute,rel+'/');else if(stat.isFile()){
+        const digest=pending.get(rel);
+        if(!digest)throw new Error('Candidate file contents or inventory mismatch');
         if(stat.size>limits.maxFileBytes)throw new Error('Candidate file too large');
-        files.push({path:rel,content:await readFile(absolute)});validateFiles(files,limits);
+        if(!Number.isSafeInteger(stat.size)||stat.size<0||stat.size>remaining)
+          throw new Error('Candidate exceeds byte limits');
+        remaining-=stat.size;
+        const content=await readSingleLink(absolute,stat);
+        if(fileDigest(content)!==digest)throw new Error('Candidate file contents or inventory mismatch');
+        pending.delete(rel);
+        files.push({path:rel,content});
       }else throw new Error('Non-regular candidate file');
     }
   }
-  await walk(root);validateFiles(files,limits);
-  if(snapshotDigest(files)!==expectedDigest)throw new Error('Candidate file contents or inventory mismatch');
+  await walk(root,'');
+  if(pending.size)throw new Error('Candidate file contents or inventory mismatch');
   return files;
 }
 /** Validate the entire artifact before a caller creates a VM or uploads bytes. */

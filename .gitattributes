@@ -1,3 +1,6 @@
 # Preserve historical diff bytes, including required blank context-line prefixes.
 hidden/**/historical-reference.patch -text -whitespace
 scripts/probe-linux-isolation.sh text eol=lf
+scripts/prepare-node-runtime.sh text eol=lf
+scripts/linux-probe-driver.py text eol=lf
+src/runner/linux-driver.ts text eol=lf
