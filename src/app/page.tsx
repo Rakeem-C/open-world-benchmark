@@ -144,6 +144,21 @@ export default function Page() {
               summary: "Describe the verified outcome here.",
             })}
           </pre>
+          <h3>Check offline execution</h3>
+          <p>
+            A scripted policy ran all six recovery cases twice in fresh Linux
+            environments. All 12 attempts passed. This checks the local runner
+            independently of the model trials.
+          </p>
+          <p>
+            <a href="/crm-offline.json" download>
+              Download the offline control report
+            </a>{" "}
+            to inspect it in the comparison tool. To repeat the test, follow the
+            Ubuntu setup in <code>docs/operator-batch.md</code> in the kit, then
+            run
+          </p>
+          <pre>npm run --silent operator:verify-offline</pre>
           <h3>Replay a local pilot</h3>
           <p>
             Run <code>npm run operator:pilot</code> for the six starter cases or

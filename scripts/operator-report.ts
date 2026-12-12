@@ -54,7 +54,13 @@ for (const [index, dir] of dirs.entries()) {
       throw Error("Invalid pilot receipt");
     if (
       receipt.infrastructureFailure ||
-      ["timeout", "spawn", "connector-exit"].includes(receipt.failure)
+      [
+        "timeout",
+        "spawn",
+        "connector-exit",
+        "surplus-output",
+        "unterminated-output",
+      ].includes(receipt.failure)
     )
       throw Error(
         "Infrastructure failure in " +

@@ -361,6 +361,38 @@ try {
       "Recovery reports load and cannot be compared against a different suite",
     );
   }
+  const offline = await (
+    await page.request.get(base + "/crm-offline.json")
+  ).json();
+  assert.equal(offline.probe.passed, true);
+  assert.equal(offline.modelTrial, false);
+  assert.equal(offline.score.execution.mode, "offline-v2");
+  assert.equal(offline.score.passed, 12);
+  assert.equal(
+    await page
+      .getByRole("link", { name: "Download the offline control report" })
+      .getAttribute("href"),
+    "/crm-offline.json",
+  );
+  const right = page.locator(".oc-slots input").last();
+  await right.setInputFiles({
+    name: "control.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(offline)),
+  });
+  await page.getByText(/Scripted control · Recovery/).waitFor();
+  if (process.env.VERIFY_RECOVERY)
+    await page.getByText(/Scripted controls and model trials/).waitFor();
+  await input.setInputFiles([]);
+  await page.locator(".oc-row").first().waitFor();
+  assert.equal(
+    await page
+      .locator(".oc-slots")
+      .getByText("12 / 12 passed", { exact: true })
+      .count(),
+    1,
+  );
+  checks.push("Offline evidence opens separately from model scorecards");
   checks.push("Operator kit downloads and malformed reports are rejected");
   await page.getByRole("link", { name: "Engineering", exact: true }).click();
   await page

@@ -4,3 +4,5 @@ scripts/probe-linux-isolation.sh text eol=lf
 scripts/prepare-node-runtime.sh text eol=lf
 scripts/linux-probe-driver.py text eol=lf
 src/runner/linux-driver.ts text eol=lf
+
+scripts/recovery-control.mjs text eol=lf

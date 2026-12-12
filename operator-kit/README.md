@@ -103,3 +103,7 @@ The separate recovery suite has six synthetic snapshots of the same two-order ha
 - Pass **--recovery** to operator:pilot, operator:batch or operator:codex instead of --full. Use the same flag with operator:report. For example, run **npm run --silent operator:report -- --recovery RUN_DIRECTORY** and save its JSON output to compare in the browser.
 - Replay all 12 published attempts with **npm run operator:verify-recovery**. This uses no external models. Collection used independent sessions with a 180-second deadline, a model identity check and one simulated action tool. Run IDs are local batch identifiers. Evidence hashes check reproducibility. They cannot establish independent model provenance.
 - North's initial receipt is pending, delivered or failed. Only the pending state permits waiting. The only difference within each pair is South's email permission. Passing a pair requires both cases to pass, including the exact four-field export. These represent six variations of one workflow. The starting snapshots simulate a prior interruption. No agent process is killed and restarted during the trial.
+
+## Verify offline execution
+
+Follow the Linux or Ubuntu WSL setup in docs/operator-batch.md, then run **npm run --silent operator:verify-offline**. This runs a deterministic connector twice across all six recovery states. It checks isolation and scoring without calling a model.

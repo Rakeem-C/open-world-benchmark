@@ -7,6 +7,7 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { fingerprint } from "../src/core/schema";
 import {
+  isFinish,
   openSession,
   scenarioBinding,
   version,
@@ -19,6 +20,8 @@ type Failure =
   | "timeout"
   | "spawn"
   | "connector-exit"
+  | "surplus-output"
+  | "unterminated-output"
   | "empty-output"
   | "invalid-json"
   | "oversized-output"
@@ -60,6 +63,7 @@ function runCase(
         stdio: ["pipe", "pipe", "ignore"],
       },
     );
+    let pendingFinish: unknown;
     let stopped = false,
       ready = !offlineSource;
     const brief = JSON.stringify(session.brief) + "\n";
@@ -69,7 +73,8 @@ function runCase(
       clearTimeout(timer);
       child.stdin.destroy();
       child.stdout.destroy();
-      child.kill("SIGKILL");
+      if (child.exitCode === null && child.signalCode === null)
+        child.kill("SIGKILL");
     }
     function end(failure?: Failure, report?: Report) {
       if (stopped) return;
@@ -98,6 +103,13 @@ function runCase(
         return end("invalid-json");
       }
 
+      // A well-formed finish is only a proposal until stdout drains and the
+      // process exits successfully. Do not close the simulated session yet.
+      if (isFinish(action)) {
+        pendingFinish = action;
+        child.stdin.end();
+        return;
+      }
       // A schema error is a simulated tool call. Let the model recover in budget.
       try {
         const step = session.submit(action);
@@ -118,6 +130,8 @@ function runCase(
     child.stdout.on("data", (chunk: Buffer) => {
       let data = Buffer.concat([partial, chunk]);
       while (!stopped) {
+        if (pendingFinish !== undefined && data.length)
+          return end("surplus-output");
         const newline = data.indexOf(10);
         if (newline < 0) {
           if (data.length > 8192)
@@ -137,8 +151,16 @@ function runCase(
       if (stopped) return;
       if (!ready) return end("spawn");
       if (code !== 0) return end("connector-exit");
-      if (partial.length) line(partial);
-      end("empty-output");
+      if (partial.length) return end("unterminated-output");
+      if (pendingFinish === undefined) return end("empty-output");
+      try {
+        const step = session.submit(pendingFinish);
+        if (!step.done) throw Error("Invalid final state");
+        end(undefined, step.report);
+      } catch (error) {
+        stop();
+        reject(error);
+      }
     });
     child.stdin.write(
       offlineSource ? offlineSource.toString("base64") + "\n" : brief,
@@ -209,7 +231,7 @@ async function main() {
       : scenarios;
   const source = readFileSync(config.connector);
   const execution = {
-    mode: config.offline ? "offline-v1" : "host-v1",
+    mode: config.offline ? "offline-v2" : "host-v2",
     timeoutMs: config.timeout,
     connectorSha256: createHash("sha256").update(source).digest("hex"),
   };
@@ -238,7 +260,9 @@ async function main() {
       const infrastructure =
         failure === "timeout" ||
         failure === "spawn" ||
-        failure === "connector-exit";
+        failure === "connector-exit" ||
+        failure === "surplus-output" ||
+        failure === "unterminated-output";
       if (failure) failures.push({ runId, failure });
       if (infrastructure) infrastructureFailures++;
       const receipt = {

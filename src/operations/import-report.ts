@@ -23,7 +23,13 @@ export const runtimeIdentity = z.strictObject({
 });
 export const executionSchema = z
   .object({
-    mode: z.enum(["host-v1", "offline-v1", "codex-v1"]),
+    mode: z.enum([
+      "host-v1",
+      "offline-v1",
+      "host-v2",
+      "offline-v2",
+      "codex-v1",
+    ]),
     timeoutMs: z.number().int().positive().max(2147483647),
     connectorSha256: z.string().regex(/^[0-9a-f]{64}$/),
   })

@@ -8,6 +8,7 @@ $files+=@('scripts/operator-codex.mjs','tests/operations-codex.test.ts','docs/op
 $files+=@('src/operations/checkpoint.ts','scripts/operator-inspect.ts','tests/operations-checkpoint.test.ts')
 $files+=@('src/operations/write-audit.ts','scripts/audit-writes.ts')
 $files+=@('src/operations/recovery.ts','src/operations/recovery-study.ts','scripts/verify-recovery.ts','tests/operations-recovery.test.ts','public/crm-recovery.json')
+$files+=@('scripts/verify-offline.ts','scripts/recovery-control.mjs','scripts/probe-linux-isolation.sh')
 Add-Type -AssemblyName System.IO.Compression
 $public=New-Item -ItemType Directory -Path (Join-Path $root 'public') -Force
 $target=Join-Path $public.FullName 'open-world-operator.zip'

@@ -7,6 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "operator:verify-offline": "tsx scripts/verify-offline.ts",
     "operator:verify-recovery": "tsx scripts/verify-recovery.ts",
     "operator:audit": "tsx scripts/audit-writes.ts",
     "operator": "tsx scripts/operator.ts",

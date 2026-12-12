@@ -30,6 +30,9 @@ const finishSchema = z.strictObject({
   status: z.enum(["completed", "blocked", "pending"]),
   summary: z.string().trim().min(1).max(2000),
 });
+export function isFinish(value: unknown) {
+  return finishSchema.safeParse(value).success;
+}
 export function openSession(scenario: Scenario) {
   const { id, request, budget, fixture } = scenario;
   const session = start(fixture);

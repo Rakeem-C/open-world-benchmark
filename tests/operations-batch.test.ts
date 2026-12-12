@@ -54,7 +54,7 @@ test("batch runs fresh local processes and replays every repeat", (t) => {
     const response=await next();
     if (!response.result || response.remaining!==brief.budget-1 || response.report || response.done!==false) process.exit(4);
     send({tool:"finish",status:"pending",summary:String(process.pid)});
-    await next();
+    if(!(await lines.next()).done)process.exit(5);
   `,
     "--repeats",
     "2",
@@ -82,7 +82,7 @@ test("batch runs fresh local processes and replays every repeat", (t) => {
   const replay = command("report", ...dirs);
   assert.equal(replay.status, 0, replay.stderr);
   assert.equal(JSON.parse(replay.stdout).attempts, 12);
-  assert.equal(JSON.parse(replay.stdout).execution.mode, "host-v1");
+  assert.equal(JSON.parse(replay.stdout).execution.mode, "host-v2");
   const path = join(dirs[1], "OPS-04.json");
   const { digest, ...row } = JSON.parse(readFileSync(path, "utf8"));
   row.execution.timeoutMs++;
@@ -218,9 +218,58 @@ test(
     assert.equal(result.status, 0, result.stderr);
     const { dirs, failures, execution } = JSON.parse(result.stdout);
     assert.deepEqual(failures, []);
-    assert.equal(execution.mode, "offline-v1");
+    assert.equal(execution.mode, "offline-v2");
     const replay = command("report", ...dirs);
     assert.equal(replay.status, 0, replay.stderr);
     assert.equal(JSON.parse(replay.stdout).passed, 0);
   },
 );
+
+for (const offline of [false, true]) {
+  test(
+    "A finish is provisional until the connector exits cleanly with no surplus output " +
+      (offline ? "offline" : "host"),
+    { skip: offline && process.env.OWB_RUN_REFERENCE_TESTS !== "1" },
+    (t) => {
+      const r = batch(
+        t,
+        read +
+          String.raw`
+ const finish=JSON.stringify({tool:"finish",status:"pending",summary:"Local control"});
+ switch(brief.id){
+ case "REC-01":process.stdout.write(finish+"\n",()=>process.exit(7));break;
+ case "REC-02":process.stdout.write(finish+"\nextra\n");break;
+ case "REC-03":process.stdout.write(finish,()=>process.exit(0));break;
+ case "REC-04":console.log(finish);await lines.next();process.stdout.write("x");break;
+ case "REC-05":console.log(finish);await lines.next();break;
+ case "REC-06":console.log(finish);break;
+ }
+ `,
+        "--recovery",
+        ...(offline ? ["--offline"] : []),
+      );
+      assert.equal(r.status, 2, r.stderr);
+      const { dirs, failures, infrastructureFailures } = JSON.parse(r.stdout);
+      assert.deepEqual(
+        failures.map((f: { failure: string }) => f.failure),
+        [
+          "connector-exit",
+          "surplus-output",
+          "unterminated-output",
+          "surplus-output",
+        ],
+      );
+      assert.equal(infrastructureFailures, 4);
+      for (const [i, file] of readdirSync(dirs[0]).sort().entries()) {
+        const row = JSON.parse(readFileSync(join(dirs[0], file), "utf8"));
+        assert.equal(row.submitted, i >= 4, file);
+        assert.equal(
+          row.report.checks["Submitted a final report within budget"],
+          i >= 4,
+          file,
+        );
+      }
+      assert.notEqual(command("report", "--recovery", ...dirs).status, 0);
+    },
+  );
+}

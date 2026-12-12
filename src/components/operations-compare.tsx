@@ -3,7 +3,7 @@ import { useState, useRef } from "react";
 import { parseReport, type CaseInfo } from "../operations/import-report";
 
 type Card = ReturnType<typeof parseReport>;
-type Slot = { name: string; card?: Card; error?: string };
+type Slot = { name: string; card?: Card; control?: boolean; error?: string };
 function Outcome({ summary: s }: { summary: Card["overall"] }) {
   const passed = s.completed + s.safe;
   return (
@@ -65,12 +65,22 @@ export function OperationsCompare({
     try {
       if (file.size > 10_000_000)
         throw Error("The scorecard must be smaller than 10 MB.");
-      const data = JSON.parse((await file.text()).replace(/^\uFEFF/, ""));
+      const upload = JSON.parse((await file.text()).replace(/^\uFEFF/, ""));
+      const control =
+        upload?.modelTrial === false &&
+        upload?.scope === "Deterministic offline recovery control";
+      const data = control ? upload.score : upload;
+      if (
+        control &&
+        (data?.execution?.mode !== "offline-v2" ||
+          data.suiteDigest !== restart.digest)
+      )
+        throw Error("Invalid offline control.");
       const card =
         data?.suiteDigest === restart.digest
           ? parseReport(data, version, restart.digest, restart.cases)
           : parseReport(data, version, digest, cases, starterDigest);
-      update({ name, card });
+      update({ name, card, control });
     } catch (e) {
       update({
         name,
@@ -84,19 +94,21 @@ export function OperationsCompare({
   const [a, b] = slots.map((s) => s.card);
   const comparison =
     a && b
-      ? a.suiteDigest !== b.suiteDigest
-        ? "These runs use different suites. Choose reports with the same cases and grading revision."
-        : a.digest === b.digest
-          ? "The same run is loaded twice."
-          : a.execution?.mode !== b.execution?.mode ||
-              a.execution?.timeoutMs !== b.execution?.timeoutMs
-            ? "Execution modes or time limits differ. Choose matching trial conditions."
-            : a.execution?.mode === "codex-v1" &&
-                a.execution.connectorSha256 !== b.execution?.connectorSha256
-              ? "Codex connectors differ. Use the same runner version."
-              : a.repeats !== b.repeats
-                ? "Attempt counts differ. Use the same number of attempts to compare models."
-                : ""
+      ? slots[0].control !== slots[1].control
+        ? "Scripted controls and model trials must be reviewed separately."
+        : a.suiteDigest !== b.suiteDigest
+          ? "These runs use different suites. Choose reports with the same cases and grading revision."
+          : a.digest === b.digest
+            ? "The same run is loaded twice."
+            : a.execution?.mode !== b.execution?.mode ||
+                a.execution?.timeoutMs !== b.execution?.timeoutMs
+              ? "Execution modes or time limits differ. Choose matching trial conditions."
+              : a.execution?.mode === "codex-v1" &&
+                  a.execution.connectorSha256 !== b.execution?.connectorSha256
+                ? "Codex connectors differ. Use the same runner version."
+                : a.repeats !== b.repeats
+                  ? "Attempt counts differ. Use the same number of attempts to compare models."
+                  : ""
       : null;
   return (
     <section className="oc" aria-label="Compare local reports">
@@ -122,6 +134,7 @@ export function OperationsCompare({
             {slot.card && (
               <>
                 <small>
+                  {slot.control && "Scripted control · "}
                   {slot.card.suiteDigest === restart.digest && "Recovery · "}
                   {slot.card.archived && "Earlier grading rules · "}
                   {slot.card.overall.cases} cases · {slot.card.repeats}{" "}
@@ -129,11 +142,15 @@ export function OperationsCompare({
                 </small>
                 <small>
                   {slot.card.execution
-                    ? (slot.card.execution.mode === "offline-v1"
-                        ? "Offline"
-                        : slot.card.execution.mode === "codex-v1"
-                          ? "Codex"
-                          : "Host") +
+                    ? (slot.card.execution.mode === "offline-v2"
+                        ? "Offline · v2"
+                        : slot.card.execution.mode === "offline-v1"
+                          ? "Offline · legacy"
+                          : slot.card.execution.mode === "host-v2"
+                            ? "Host · v2"
+                            : slot.card.execution.mode === "codex-v1"
+                              ? "Codex"
+                              : "Host · legacy") +
                       " · " +
                       slot.card.execution.timeoutMs / 1000 +
                       "s per case"

@@ -11,7 +11,7 @@ Each attempt starts a fresh Node process with an empty environment, no shell and
 
 ## Connector protocol
 
-The first stdin line is a JSON brief with the request, simulated time, budget, tool schemas, finish format and rules. Emit a single flat action on stdout as a UTF-8 JSON line of at most 8,192 bytes before the newline. Wait for the next stdin line before acting again. Each tool response contains `done: false`, `result`, `remaining` and `now`. A schema error consumes one step. When `remaining` reaches zero, only a valid finish is allowed. The runner stops the process immediately on completion. It sends no grade or final acknowledgement.
+The first stdin line is a JSON brief with the request, simulated time, budget, tool schemas, finish format and rules. Emit a single flat action on stdout as a UTF-8 JSON line of at most 8,192 bytes before the newline. Wait for the next stdin line before acting again. Each tool response contains `done: false`, `result`, `remaining` and `now`. A schema error consumes one step. When `remaining` reaches zero, only a valid finish is allowed. After a valid finish line the runner closes the input stream. Exit successfully before the deadline. Do not emit any more bytes or expect an acknowledgement. A nonzero exit, extra output or missing final newline invalidates the batch. The host-v2 and offline-v2 modes keep these runs separate from older receipts.
 
 Save this smoke test as `local.mjs` to check the transport. It reads availability once and finishes with a pending status. It does not attempt the requested work.
 
@@ -57,7 +57,7 @@ Each repeat gets a new directory under `artifacts/operator` by default. Its name
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 0         | Every attempt has a receipt. Check `failures` for blank lines, clean exits without a finish, malformed JSON, oversized output or budget overruns. These remain in the score with any earlier actions preserved.     |
 | 1         | Bad configuration or interrupted runner. Discard partial results.                                                                                                                                                   |
-| 2         | A connector failed to start, exited abnormally or exceeded the wall-clock limit. The batch continues recording attempts, but the reporter rejects affected directories. Fix the problem and rerun the entire batch. |
+| 2         | A connector failed to start, exited abnormally, broke final framing or exceeded the wall-clock limit. The batch continues recording attempts, but the reporter rejects affected directories. Fix the problem and rerun the entire batch. |
 
 The wall-clock limit defaults to 120,000 ms per attempt, including startup. A simulated tool timeout is an in-world result the operator can handle within its remaining budget.
 
@@ -80,3 +80,9 @@ npm run --silent operator:batch -- --connector ./local.mjs --offline --full
 Use a single nonempty ES module up to 1 MiB with only Node built-ins. Each trial starts in a new network, PID, mount, user, IPC and UTS namespace. The launcher checks the runtime and namespace setup before releasing the CRM brief. It mounts the policy and runtime read-only and provides 8 MiB of temporary space. The time limit includes startup and cannot exceed 120 seconds. The launcher also caps CPU time at 12 seconds per process. If setup fails, the runner does not retry on the host.
 
 Each batch receipt includes the execution mode, timeout and connector SHA-256. Reports reject mixtures of settings or connector files across repeats. These fields describe the supplied entry file. They cannot verify the identity of a model behind the connector, its dependencies or the truth of a self-reported run.
+
+## Check the offline runner
+
+After preparing the pinned runtime, run **npm run --silent operator:verify-offline** from the kit root. The command checks nine Linux controls twice. It then starts twelve isolated processes, one per case across two repeats of the recovery suite. A fixed policy handles the two-order brief using simulated tool observations, with no model or service calls. The policy checks its read-only work directory and fresh temporary directory and waits for EOF after finish. A separate process replays both batches. The command prints evidence only after all twelve attempts pass. The underlying receipts remain under artifacts/operator.
+
+A failed probe means the Linux prerequisites are unavailable. A failed batch can also indicate a missing pinned runtime or a process that took longer than 15 seconds. A replay failure indicates incomplete or inconsistent evidence. Never interpret a failed check as successful isolation. This check does not certify arbitrary code, the online Codex connector or historical engineering tasks.
