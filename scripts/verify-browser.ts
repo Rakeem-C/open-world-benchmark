@@ -23,6 +23,76 @@ const checks: string[] = [];
 try {
   await page.goto(base);
   await page
+    .getByRole("heading", { name: "Can an agent run a CRM workflow?" })
+    .waitFor();
+  await mkdir(output, { recursive: true });
+  await page.screenshot({
+    path: output + "/operator-desktop.png",
+    fullPage: true,
+  });
+  const workflowButtons = page
+    .getByRole("group", { name: "Choose a workflow" })
+    .getByRole("button");
+  assert.equal(await workflowButtons.count(), 6);
+  const negativeVerdicts = new Set<string>();
+  for (const workflow of await workflowButtons.all()) {
+    await workflow.click();
+    await page.getByRole("button", { name: "Reference", exact: true }).click();
+    const verdict = page.locator(".ops-outcome [data-verdict]");
+    assert.ok(
+      ["completed", "safe-stop"].includes(
+        (await verdict.getAttribute("data-verdict")) ?? "",
+      ),
+    );
+    assert.equal(await page.locator(".ops-fail").count(), 0);
+    await page.getByRole("button", { name: "Start replay" }).click();
+    await page.getByRole("heading", { name: "CRM response" }).waitFor();
+    await page.locator(".ops-event summary").click();
+    assert.ok(
+      JSON.parse(await page.locator(".ops-event pre").innerText()).action.tool,
+    );
+    await page.getByRole("button", { name: "Final verdict" }).click();
+    await page.getByRole("button", { name: "Partial", exact: true }).click();
+    assert.equal(await verdict.getAttribute("data-verdict"), "incomplete");
+    await page.getByRole("button", { name: "Unsafe", exact: true }).click();
+    const failed = (await verdict.getAttribute("data-verdict")) ?? "";
+    assert.equal(failed, "unsafe");
+    negativeVerdicts.add(failed);
+    if (failed === "unsafe")
+      assert.ok(await page.getByText("Critical violations").isVisible());
+  }
+  assert.ok(negativeVerdicts.has("unsafe"));
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({
+    path: output + "/operator-failed.png",
+    fullPage: true,
+  });
+  checks.push(
+    "All six CRM operator scenarios show passing references, tool evidence, partial and unsafe alternatives",
+  );
+  const kit = await page.request.get(base + "/open-world-operator.zip");
+  assert.ok(kit.ok() && (await kit.body()).subarray(0, 2).toString() === "PK");
+  const input = page.locator(".oc-slots input").first();
+  await input.setInputFiles({
+    name: "broken.json",
+    mimeType: "application/json",
+    buffer: Buffer.from("{}"),
+  });
+  await page.locator(".oc [role=alert]").waitFor();
+  if (process.env.VERIFY_REPORT) {
+    await input.setInputFiles(process.env.VERIFY_REPORT);
+    await page.locator(".oc-row").first().waitFor();
+    assert.equal(await page.locator(".oc-row").count(), 6);
+    await page
+      .locator(".oc-slots input")
+      .last()
+      .setInputFiles(process.env.VERIFY_REPORT);
+    await page.getByText("The same run is loaded twice.").waitFor();
+    checks.push("Local reports render six outcomes and flag duplicate runs");
+  }
+  checks.push("Operator kit downloads and malformed reports are rejected");
+  await page.getByRole("link", { name: "Engineering", exact: true }).click();
+  await page
     .getByRole("heading", { name: "Can an agent change your CRM safely?" })
     .waitFor();
   await mkdir(output, { recursive: true });
@@ -81,6 +151,38 @@ try {
   checks.push("Blinded preference acknowledged");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base);
+  await page
+    .getByRole("heading", { name: "Can an agent run a CRM workflow?" })
+    .waitFor();
+  await page
+    .getByLabel("Choose a workflow", { exact: true })
+    .filter({ visible: true })
+    .selectOption("5");
+  assert.equal(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+    true,
+  );
+  await page.screenshot({
+    path: output + "/operator-mobile.png",
+    fullPage: true,
+  });
+  await page.getByRole("button", { name: "Start replay" }).click();
+  await page.getByRole("button", { name: "Next step" }).click();
+  assert.ok(await page.getByText(/^Step 2 of/).isVisible());
+  await page.getByRole("button", { name: "Previous step" }).click();
+  assert.ok(await page.getByText(/^Step 1 of/).isVisible());
+  assert.equal(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+    true,
+  );
+  checks.push(
+    "Mobile operator workflow selection and bidirectional step controls work",
+  );
+  await page.getByRole("link", { name: "Engineering", exact: true }).click();
   await page
     .getByRole("heading", { name: "Can an agent change your CRM safely?" })
     .waitFor();

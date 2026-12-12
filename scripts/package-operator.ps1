@@ -1,0 +1,21 @@
+$ErrorActionPreference='Stop'
+$root=Split-Path $PSScriptRoot -Parent
+$files=@('operator-kit/package.json','operator-kit/package-lock.json','operator-kit/README.md','LICENSE','src/core/schema.ts','src/operations/engine.ts','src/operations/types.ts','src/operations/scenarios.ts','src/operations/evaluate.ts','src/operations/scorecard.ts','scripts/operator.ts','scripts/operator-pilot.ts','scripts/operator-report.ts','tests/operations-engine.test.ts','tests/operations-evaluation.test.ts','tests/operations-scenarios.test.ts')
+Add-Type -AssemblyName System.IO.Compression
+$public=New-Item -ItemType Directory -Path (Join-Path $root 'public') -Force
+$target=Join-Path $public.FullName 'open-world-operator.zip'
+$buffer=[IO.MemoryStream]::new()
+$zip=[IO.Compression.ZipArchive]::new($buffer,[IO.Compression.ZipArchiveMode]::Create,$true)
+try {
+ foreach($path in $files){
+   $name=$path -replace '^operator-kit/',''
+   $entry=$zip.CreateEntry($name)
+   $entry.LastWriteTime=[DateTimeOffset]::Parse('2026-01-01T00:00:00Z')
+   $bytes=[Text.Encoding]::UTF8.GetBytes([IO.File]::ReadAllText((Join-Path $root $path)).Replace("`r`n","`n"))
+   $stream=$entry.Open()
+   try{$stream.Write($bytes,0,$bytes.Length)} finally{$stream.Dispose()}
+ }
+} finally {$zip.Dispose()}
+[IO.File]::WriteAllBytes($target,$buffer.ToArray())
+$buffer.Dispose()
+Get-FileHash $target

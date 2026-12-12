@@ -49,7 +49,7 @@ export function Dashboard({ rows }: { rows: DemoRow[] }) {
   return (
     <>
       <p className="caption">
-        <Link href="/">Coverage limits ↗</Link> ·{" "}
+        <Link href="/engineering">Coverage limits ↗</Link> ·{" "}
         {rows[0].ci.singletonStrata.length} groups have only one task. Intervals
         cannot capture task variation within them.
       </p>

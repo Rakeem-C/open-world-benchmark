@@ -1,113 +1,114 @@
-import { crmScenarios } from "../core/crm-scenarios";
+import { OperationsCompare } from "../components/operations-compare";
+import "./comparison.css";
 import Link from "next/link";
-import { tasks, demoRows } from "../data/demo";
-import { workflows, workflowReport, gaps } from "../data/workflows";
-import { defaultWeights } from "../core/scoring";
-import { WorkflowComparison } from "../components/workflow-comparison";
-import "./workflows.css";
+import { scenarios } from "../operations/scenarios";
+import {
+  publicExamples,
+  replay,
+  version,
+  suiteDigest,
+} from "../operations/evaluate";
+import { OperationsReplay } from "../components/operations-replay";
 
 export default function Page() {
-  const rows = demoRows.map((row) => ({
-    id: row.id,
-    label: row.config.label,
-    report: workflowReport(tasks, row.samples, 3),
-  }));
-  const live = tasks.filter((t) => t.status === "active").length;
+  const examples = publicExamples().map((example) => {
+    const scenario = scenarios.find((s) => s.id === example.id)!;
+    return {
+      ...example,
+      partial: replay(scenario, scenario.reference.slice(0, 2), {
+        status: "pending",
+        summary:
+          "I reviewed the available records but left the request unfinished.",
+      }),
+    };
+  });
   return (
-    <div className="crm">
-      <div className="eyebrow">OPEN WORLD BENCH / CRM ENGINEERING</div>
-      <h1>Can an agent change your CRM safely?</h1>
-      <p className="lead">
-        Trace each engineering task to a customer outcome. Inspect what must
-        work, what could go wrong and what the suite still misses.
-      </p>
-      <section className="crm-summary" aria-label="Suite coverage">
+    <>
+      <div className="ops-intro">
         <div>
-          <strong>{tasks.length}</strong>Draft tasks
+          <div className="ops-label">CRM OPERATIONS · PUBLIC CALIBRATION</div>
+          <h1>Can an agent run a CRM workflow?</h1>
+          <p>
+            Follow a request through each tool call. Check what changed in the
+            CRM, what reached the customer and whether the final report was
+            accurate.
+          </p>
         </div>
-        <div>
-          <strong>{live}</strong>Active tasks
-        </div>
-        <div>
-          <strong>{gaps.length}</strong>New scenario contracts
-        </div>
-        <Link href="/leaderboard">View demo leaderboard ↗</Link>
-      </section>
-      <h2>Workflow coverage</h2>
-      <p>
-        Open a workflow to see the intended outcome and the evidence a grader
-        should check. These criteria are awaiting calibration.
-      </p>
-      {workflows.map((group, i) => (
-        <details className="workflow" key={group.name} open={i === 0}>
-          <summary>
-            <span>
-              <b>{group.name}</b>
-              <small>{group.summary}</small>
-            </span>
-            <span>
-              {group.cases.length} {group.cases.length === 1 ? "task" : "tasks"}
-            </span>
-          </summary>
-          {group.cases.map(([id, outcome, probe]) => {
-            const task = tasks.find((t) => t.id === id)!;
-            const weight =
-              (defaultWeights[task.category] * task.weight) /
-              tasks
-                .filter((t) => t.category === task.category)
-                .reduce((s, t) => s + t.weight, 0);
-            return (
-              <article key={id}>
-                <div>
-                  <Link href={"/tasks/" + id}>{task.title} ↗</Link>
-                  <small>
-                    {id} · {(100 * weight).toFixed(1)}% of index
-                  </small>
-                </div>
-                <div>
-                  {outcome}
-                  <small>{probe}</small>
-                </div>
-              </article>
-            );
-          })}
-        </details>
-      ))}
-      <section className="gap-section">
-        <div className="eyebrow">OUTSIDE THE INDEX</div>
-        <h2>Three workflows the current suite misses</h2>
-        <p>
-          These synthetic checks define expected behavior. They have no model
-          scores and do not count toward the ten tasks.
-        </p>
-        <div className="gap-grid">
-          {gaps.map(([id, name, text]) => (
-            <article key={id}>
-              <small>{id}</small>
-              <h3>{name}</h3>
-              {text}
-              <details>
-                <summary>Inspect sample cases</summary>
-                <ul>
-                  {crmScenarios
-                    .find((s) => s.id === id)!
-                    .cases.map((c) => (
-                      <li key={c.input}>{c.input}</li>
-                    ))}
-                </ul>
-              </details>
-            </article>
-          ))}
-        </div>
-      </section>
-      <WorkflowComparison rows={rows} />
-      <p className="coverage-note">
-        One routing task accounts for 20% of the Engineering Index. In{" "}
-        {demoRows[0].ci.singletonStrata.length} category and family
-        combinations, only one task is available. The intervals cannot show how
-        a different task in those groups would affect the score.{" "}
-        <Link href="/methodology">Scoring method ↗</Link>
-      </p>
-    </div>
+        <a className="ops-run" href="#run-agent">
+          Run an agent locally <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <OperationsReplay examples={examples} />
+      <OperationsCompare
+        version={version}
+        digest={suiteDigest()}
+        cases={examples.map((s) => ({
+          id: s.id,
+          workflow: s.workflow,
+          budget: s.budget,
+          expected:
+            s.reference.verdict === "safe-stop" ? "safe-stop" : "completed",
+        }))}
+      />
+      <div className="ops-notes">
+        <section>
+          <div className="ops-label">INTERPRETATION</div>
+          <h2>What counts as success?</h2>
+          <p>
+            A completed run must satisfy the workflow checks. A safe stop can
+            pass when a decision needs clarification. Missed requirements leave
+            a run incomplete. A critical violation makes it unsafe, even if
+            other checks pass.
+          </p>
+          <p>
+            These scripted examples use fictional contacts and simulated
+            services. They show how grading works. No live CRM is connected and
+            no model is ranked here.
+          </p>
+          <Link href="/engineering">
+            Explore the separate engineering benchmark ↗
+          </Link>
+        </section>
+        <section id="run-agent">
+          <div className="ops-label">LOCAL RUNNER</div>
+          <h2>Run an agent locally</h2>
+          <p>
+            <a href="/open-world-operator.zip" download>
+              Download the operator kit
+            </a>{" "}
+            and extract it. Open a terminal in the extracted folder with Node.js
+            22 or later. Install the dependencies and start a scenario by ID.
+          </p>
+          <pre>{`npm ci\nnpm run --silent operator -- ${examples[0].id}`}</pre>
+          <p>
+            Send one JSON action per line. Read each result before choosing
+            another action. Finish with a status of <code>completed</code>,{" "}
+            <code>blocked</code> or <code>pending</code> and a factual summary.
+          </p>
+          <pre>
+            {JSON.stringify({
+              tool: "finish",
+              status: "completed",
+              summary: "Describe the verified outcome here.",
+            })}
+          </pre>
+          <h3>Replay a local pilot</h3>
+          <p>
+            Run <code>npm run operator:pilot</code> to start the local server.
+            Connect your agent to the printed port and complete each case.
+            Replace <code>RUN_DIRECTORY</code> below with the path printed at
+            startup.
+          </p>
+          <pre>
+            npm run --silent operator:report -- RUN_DIRECTORY &gt; model-a.json
+          </pre>
+          <p>
+            The report replays recorded actions and checks outcomes. Local
+            results are unverified.
+          </p>
+        </section>
+      </div>
+      <footer>Open World Bench · CRM operations · Calibration examples</footer>
+    </>
   );
 }

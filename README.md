@@ -1,6 +1,12 @@
 # Open World Bench
 
-An open engineering evaluation platform. Next.js / TypeScript dashboard over deterministic demo data, a versioned task suite derived from real engineering work, deterministic scoring and statistics, and an isolated-runner contract that fails closed until an adapter proves isolation.
+Open World Bench evaluates whether agents can carry out CRM workflows from the operator’s request through the resulting records, customer communications and final report. The separate engineering track measures changes to the software itself.
+
+## CRM operations
+
+The homepage replays six public scenarios with complete, incomplete and unsafe examples. The [operator kit](operator-kit/README.md) explains the JSON tool protocol, full-suite pilot and scorecard. Run it from this repository or use the [standalone ZIP](public/open-world-operator.zip). Rebuild the ZIP using PowerShell 7 with scripts/package-operator.ps1 after changing any bundled file.
+
+The comparison panel reads local scorecards in the browser. Files must cover the same suite version and attempt count. Review safety incidents separately from the number of correct outcomes. A safe stop can be the right result. Public scenarios and unauthenticated transcripts are calibration material, unsuitable for public model rankings.
 
 This repository contains the public surface of the benchmark: task manifests, environment manifests, scoring code, methodology, and the dashboard. Held-out grading material (gold references, hidden checks, mutation recipes, authoring notes) is deliberately not published — see `docs/contamination.md`.
 

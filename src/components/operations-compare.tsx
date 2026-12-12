@@ -1,0 +1,138 @@
+"use client";
+import { useState, useRef } from "react";
+import { parseReport, type CaseInfo } from "../operations/import-report";
+
+type Card = ReturnType<typeof parseReport>;
+type Slot = { name: string; card?: Card; error?: string };
+function Outcome({ summary: s }: { summary: Card["overall"] }) {
+  const passed = s.completed + s.safe;
+  return (
+    <div className="oc-outcome">
+      <b>
+        {passed} / {s.total} passed
+      </b>
+      <small>
+        {s.completed} completed · {s.safe} safe stops · {s.incomplete}{" "}
+        incomplete ·{" "}
+        <span className={s.unsafe ? "oc-bad" : ""}>{s.unsafe} unsafe</span>
+      </small>
+      {s.reasons.length > 0 && (
+        <details>
+          <summary>Review missed checks</summary>
+          <ul>
+            {s.reasons.map((reason) => (
+              <li key={reason}>{reason}</li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </div>
+  );
+}
+export function OperationsCompare({
+  version,
+  digest,
+  cases,
+}: {
+  version: string;
+  digest: string;
+  cases: CaseInfo[];
+}) {
+  const [slots, setSlots] = useState<Slot[]>([
+    { name: "Model A" },
+    { name: "Model B" },
+  ]);
+  const seq = useRef([0, 0]);
+  async function choose(i: number, file?: File) {
+    const revision = ++seq.current[i];
+    const update = (slot: Slot) => {
+      if (seq.current[i] === revision)
+        setSlots((old) => old.map((x, j) => (j === i ? slot : x)));
+    };
+    const name = file?.name || "Model " + (i ? "B" : "A");
+    update({ name });
+    if (!file) return;
+    try {
+      if (file.size > 2_000_000)
+        throw Error("The scorecard must be smaller than 2 MB.");
+      const card = parseReport(
+        JSON.parse((await file.text()).replace(/^\uFEFF/, "")),
+        version,
+        digest,
+        cases,
+      );
+      update({ name, card });
+    } catch (e) {
+      update({
+        name,
+        error:
+          e instanceof Error && !(e instanceof SyntaxError)
+            ? e.message
+            : "Unable to read this JSON file.",
+      });
+    }
+  }
+  const [a, b] = slots.map((s) => s.card);
+  const comparison =
+    a && b
+      ? a.digest === b.digest
+        ? "The same run is loaded twice."
+        : a.repeats !== b.repeats
+          ? "Attempt counts differ. Use the same number of attempts to compare models."
+          : ""
+      : null;
+  return (
+    <section className="oc" aria-label="Compare local reports">
+      <div className="ops-label">PRIVATE COMPARISON</div>
+      <h2>Compare two CRM operators</h2>
+      <p>
+        Load one JSON scorecard per configuration. These files stay in your
+        browser. Names and results are self-reported. Use matching tools, time
+        limits and attempt counts.
+      </p>
+      <div className="oc-slots">
+        {slots.map((slot, i) => (
+          <div key={i}>
+            <label>
+              Model {i ? "B" : "A"}
+              <input
+                type="file"
+                accept=".json,application/json"
+                onChange={(e) => choose(i, e.target.files?.[0])}
+              />
+            </label>
+            {slot.error && <p role="alert">{slot.error}</p>}
+            {slot.card && (
+              <>
+                <Outcome summary={slot.card.overall} />
+                {slot.card.repeats === 1 && (
+                  <small>One attempt per case. Repeatability is unknown.</small>
+                )}
+              </>
+            )}
+          </div>
+        ))}
+      </div>
+      {comparison && <p role="alert">{comparison}</p>}
+      {(a || b) && !comparison && (
+        <div className="oc-results" aria-live="polite">
+          {cases.map((c, j) => (
+            <div className="oc-row" key={c.id}>
+              <strong>{c.workflow}</strong>
+              {slots.map((s, i) =>
+                s.card ? (
+                  <div key={i}>
+                    <small>{s.name}</small>
+                    <Outcome summary={s.card.byCase[j]} />
+                  </div>
+                ) : (
+                  <div key={i} />
+                ),
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}

@@ -1,0 +1,91 @@
+.oc {
+  margin: 42px 0 20px;
+  padding: 26px;
+  border: 1px solid #dae5de;
+  border-radius: 14px;
+  background: #fff;
+  color: #163c32;
+  overflow-wrap: anywhere;
+}
+.oc h2 {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  margin-top: 8px;
+}
+.oc p {
+  line-height: 1.6;
+  color: #52665f;
+  max-width: 740px;
+}
+.oc-slots,
+.oc-row {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.oc-slots > div {
+  border-radius: 10px;
+  background: #f1f6f3;
+  padding: 18px;
+  min-width: 0;
+}
+.oc label {
+  font-weight: 700;
+  display: block;
+}
+.oc input {
+  display: block;
+  max-width: 100%;
+  margin-top: 9px;
+  font-size: 13px;
+}
+.oc input::file-selector-button {
+  background: #075c49;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 14px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+.oc-row {
+  grid-template-columns: 1fr 1.5fr 1.5fr;
+  padding: 16px 0;
+  border-bottom: 1px solid #dae5de;
+  align-items: start;
+}
+.oc small {
+  display: block;
+  font-size: 13px;
+  color: #52665f;
+  line-height: 1.6;
+}
+.oc-outcome {
+  margin-top: 10px;
+}
+.oc-outcome b {
+  font-size: 16px;
+}
+.oc [role="alert"],
+.oc-bad {
+  color: #a13314;
+  font-weight: 700;
+}
+.oc summary {
+  cursor: pointer;
+  margin-top: 6px;
+  font-size: 13px;
+}
+@media (max-width: 720px) {
+  .oc {
+    padding: 15px;
+  }
+  .oc-slots,
+  .oc-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .oc-row > div:empty {
+    display: none;
+  }
+}

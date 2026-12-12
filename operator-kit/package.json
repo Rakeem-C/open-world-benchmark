@@ -1,0 +1,19 @@
+{
+  "name": "open-world-operator",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "operator": "tsx scripts/operator.ts",
+    "operator:pilot": "tsx scripts/operator-pilot.ts",
+    "operator:report": "tsx scripts/operator-report.ts",
+    "test": "tsx --test tests/operations-*.test.ts"
+  },
+  "dependencies": {
+    "tsx": "4.23.15",
+    "zod": "4.6.7"
+  }
+}
