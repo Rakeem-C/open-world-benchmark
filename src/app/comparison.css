@@ -89,3 +89,14 @@
     display: none;
   }
 }
+.oc-case {
+  padding: 12px 0;
+  border-top: 1px solid #d5e3dc;
+  font-size: 14px;
+}
+.oc details {
+  margin-top: 10px;
+}
+.oc-row > div {
+  min-width: 0;
+}

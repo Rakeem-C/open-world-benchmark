@@ -1,27 +1,14 @@
 import { OperationsCompare } from "../components/operations-compare";
 import "./comparison.css";
 import Link from "next/link";
-import { scenarios } from "../operations/scenarios";
-import {
-  publicExamples,
-  replay,
-  version,
-  suiteDigest,
-} from "../operations/evaluate";
+import { scenarios } from "../operations/catalog";
+import { publicExamples, version, suiteDigest } from "../operations/evaluate";
+import { withPartial } from "../components/operations-public";
 import { OperationsReplay } from "../components/operations-replay";
 
 export default function Page() {
-  const examples = publicExamples().map((example) => {
-    const scenario = scenarios.find((s) => s.id === example.id)!;
-    return {
-      ...example,
-      partial: replay(scenario, scenario.reference.slice(0, 2), {
-        status: "pending",
-        summary:
-          "I reviewed the available records but left the request unfinished.",
-      }),
-    };
-  });
+  const examples = publicExamples(scenarios);
+  const groups = new Set(examples.map((e) => e.workflow)).size;
   return (
     <>
       <div className="ops-intro">
@@ -29,22 +16,31 @@ export default function Page() {
           <div className="ops-label">CRM OPERATIONS · PUBLIC CALIBRATION</div>
           <h1>Can an agent run a CRM workflow?</h1>
           <p>
-            Follow a request through each tool call. Check what changed in the
-            CRM, what reached the customer and whether the final report was
-            accurate.
+            Explore {examples.length} cases across {groups} workflows. Check
+            what changed in the CRM, what reached the customer and whether the
+            final report was accurate.
           </p>
         </div>
         <a className="ops-run" href="#run-agent">
           Run an agent locally <span aria-hidden="true">↓</span>
         </a>
       </div>
-      <OperationsReplay examples={examples} />
+      <OperationsReplay
+        roster={examples.map(({ id, title, workflow }) => ({
+          id,
+          title,
+          workflow,
+        }))}
+        first={withPartial(scenarios[0], examples[0])}
+      />
       <OperationsCompare
         version={version}
-        digest={suiteDigest()}
+        digest={suiteDigest(scenarios)}
+        starterDigest={suiteDigest()}
         cases={examples.map((s) => ({
           id: s.id,
           workflow: s.workflow,
+          title: s.title,
           budget: s.budget,
           expected:
             s.reference.verdict === "safe-stop" ? "safe-stop" : "completed",
@@ -94,16 +90,20 @@ export default function Page() {
           </pre>
           <h3>Replay a local pilot</h3>
           <p>
-            Run <code>npm run operator:pilot</code> to start the local server.
+            Run <code>npm run operator:pilot</code> for the six starter cases or
+            use this command for all {examples.length} cases.
+          </p>
+          <pre>npm run operator:pilot -- --full</pre>
+          <p>
             Connect your agent to the printed port and complete each case.
             Replace <code>RUN_DIRECTORY</code> below with the path printed at
             startup.
           </p>
           <pre>
-            npm run --silent operator:report -- RUN_DIRECTORY &gt; model-a.json
+            npm run --silent operator:report -- --full RUN_DIRECTORY &gt; model-a.json
           </pre>
           <p>
-            The report replays recorded actions and checks outcomes. Local
+            Omit <code>--full</code> for starter reports. To run repeated trials automatically, follow the batch guide in the kit. Local
             results are unverified.
           </p>
         </section>

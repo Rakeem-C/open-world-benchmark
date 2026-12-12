@@ -126,12 +126,12 @@ nav[aria-label="Engineering benchmark"] a[aria-current] {
 }
 .ops-workflows {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 16px;
 }
 .ops-workflows button {
-  padding: 15px 16px;
+  padding: 15px 12px;
   text-align: left;
   display: flex;
   flex-direction: column;
@@ -544,7 +544,7 @@ nav[aria-label="Engineering benchmark"] a[aria-current] {
 }
 @media (max-width: 950px) {
   .ops-workflows {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .ops-workflows button {
     gap: 6px;
@@ -708,5 +708,78 @@ nav[aria-label="Engineering benchmark"] a[aria-current] {
   }
   .ops-notes h2 {
     font-size: 20px;
+  }
+}
+.ops-cases,
+.ops-case-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ops-cases {
+  margin: 0 0 18px;
+  font-size: 14px;
+}
+.ops-cases label {
+  font-weight: 650;
+  white-space: nowrap;
+}
+.ops-cases select {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  font-weight: 550;
+  color: #0a5040;
+  border-color: #ccdcd2;
+  padding: 0 12px;
+  text-overflow: ellipsis;
+}
+.ops-case-nav {
+  gap: 12px;
+  margin-left: auto;
+  font-size: 13px;
+  color: #465f52;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ops-case-nav button {
+  width: 44px;
+  height: 44px;
+  color: #0a5040;
+  font-size: 18px;
+  padding: 0;
+}
+.ops-case-nav button:disabled {
+  color: #84948c;
+  background: #f0f3f1;
+  cursor: default;
+}
+.ops-loading {
+  min-height: 430px;
+  padding: 32px;
+  border-radius: 14px;
+  background: #fff;
+  text-align: center;
+  color: #486059;
+}
+@media (max-width: 700px) {
+  .ops-cases {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .ops-cases select {
+    width: 100%;
+    font-size: 15px;
+  }
+  .ops-case-nav {
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+  .ops-choose {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

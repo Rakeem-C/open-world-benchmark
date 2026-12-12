@@ -9,9 +9,12 @@ import {
   scenarioBinding,
   version,
 } from "../src/operations/evaluate";
-import { scenarios } from "../src/operations/scenarios";
+import { scenarios as starter } from "../src/operations/scenarios";
 import { fingerprint } from "../src/core/schema";
 
+import { scenarios as complete } from "../src/operations/catalog";
+const args = process.argv.slice(2);
+const scenarios = args.includes("--full") ? complete : starter;
 const dir = join("artifacts", "operator", randomUUID());
 mkdirSync(dir, { recursive: true, mode: 0o700 });
 const cases = new Map(
@@ -20,7 +23,7 @@ const cases = new Map(
     { scenario: s, open: openSession(s), finished: false, steps: 0 },
   ]),
 );
-const port = Number(process.argv[2] || 0);
+const port = Number(args.find((a) => a !== "--full") || 0);
 const server = createServer(async (req, res) => {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
@@ -104,5 +107,5 @@ setTimeout(
     server.close();
     server.closeAllConnections();
   },
-  30 * 60 * 1000,
+  (args.includes("--full") ? 240 : 30) * 60 * 1000,
 ).unref();

@@ -1,5 +1,5 @@
 import { createInterface } from "node:readline";
-import { scenarios } from "../src/operations/scenarios";
+import { scenarios } from "../src/operations/catalog";
 import { openSession } from "../src/operations/evaluate";
 
 const scenario = scenarios.find((s) => s.id === process.argv[2]);

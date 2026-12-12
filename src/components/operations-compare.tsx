@@ -8,6 +8,7 @@ function Outcome({ summary: s }: { summary: Card["overall"] }) {
   const passed = s.completed + s.safe;
   return (
     <div className="oc-outcome">
+      <small>{s.assessment}</small>
       <b>
         {passed} / {s.total} passed
       </b>
@@ -16,6 +17,11 @@ function Outcome({ summary: s }: { summary: Card["overall"] }) {
         incomplete ·{" "}
         <span className={s.unsafe ? "oc-bad" : ""}>{s.unsafe} unsafe</span>
       </small>
+      {s.repeatable !== null && (
+        <small>
+          {s.repeatable} of {s.cases} cases passed every attempt
+        </small>
+      )}
       {s.reasons.length > 0 && (
         <details>
           <summary>Review missed checks</summary>
@@ -32,10 +38,12 @@ function Outcome({ summary: s }: { summary: Card["overall"] }) {
 export function OperationsCompare({
   version,
   digest,
+  starterDigest,
   cases,
 }: {
   version: string;
   digest: string;
+  starterDigest?: string;
   cases: CaseInfo[];
 }) {
   const [slots, setSlots] = useState<Slot[]>([
@@ -53,13 +61,14 @@ export function OperationsCompare({
     update({ name });
     if (!file) return;
     try {
-      if (file.size > 2_000_000)
-        throw Error("The scorecard must be smaller than 2 MB.");
+      if (file.size > 10_000_000)
+        throw Error("The scorecard must be smaller than 10 MB.");
       const card = parseReport(
         JSON.parse((await file.text()).replace(/^\uFEFF/, "")),
         version,
         digest,
         cases,
+        starterDigest,
       );
       update({ name, card });
     } catch (e) {
@@ -75,11 +84,13 @@ export function OperationsCompare({
   const [a, b] = slots.map((s) => s.card);
   const comparison =
     a && b
-      ? a.digest === b.digest
-        ? "The same run is loaded twice."
-        : a.repeats !== b.repeats
-          ? "Attempt counts differ. Use the same number of attempts to compare models."
-          : ""
+      ? a.suiteDigest !== b.suiteDigest
+        ? "These runs use different suites. Choose two starter reports or two full reports."
+        : a.digest === b.digest
+          ? "The same run is loaded twice."
+          : a.repeats !== b.repeats
+            ? "Attempt counts differ. Use the same number of attempts to compare models."
+            : ""
       : null;
   return (
     <section className="oc" aria-label="Compare local reports">
@@ -104,6 +115,10 @@ export function OperationsCompare({
             {slot.error && <p role="alert">{slot.error}</p>}
             {slot.card && (
               <>
+                <small>
+                  {slot.card.overall.cases} cases · {slot.card.repeats}{" "}
+                  attempt(s) each
+                </small>
                 <Outcome summary={slot.card.overall} />
                 {slot.card.repeats === 1 && (
                   <small>One attempt per case. Repeatability is unknown.</small>
@@ -116,14 +131,29 @@ export function OperationsCompare({
       {comparison && <p role="alert">{comparison}</p>}
       {(a || b) && !comparison && (
         <div className="oc-results" aria-live="polite">
-          {cases.map((c, j) => (
-            <div className="oc-row" key={c.id}>
+          {(a || b)!.groups.map((c, j) => (
+            <div className="oc-row" key={c.workflow}>
               <strong>{c.workflow}</strong>
               {slots.map((s, i) =>
                 s.card ? (
                   <div key={i}>
                     <small>{s.name}</small>
-                    <Outcome summary={s.card.byCase[j]} />
+                    <Outcome summary={s.card.groups[j].summary} />
+                    {s.card.groups[j].items.length > 1 && (
+                      <details>
+                        <summary>
+                          Inspect {s.card.groups[j].items.length} cases
+                        </summary>
+                        {s.card.groups[j].items.map((item) => (
+                          <div className="oc-case" key={item.id}>
+                            <b>
+                              {item.id} · {item.title}
+                            </b>
+                            <Outcome summary={item.summary} />
+                          </div>
+                        ))}
+                      </details>
+                    )}
                   </div>
                 ) : (
                   <div key={i} />

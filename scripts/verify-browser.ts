@@ -1,6 +1,6 @@
 import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
 const base = process.env.VERIFY_BASE_URL ?? "http://localhost:3100";
 const output = process.env.VERIFY_OUTPUT ?? ".next/qa";
 const browser = await chromium.launch({ headless: true, channel: "chrome" });
@@ -21,7 +21,18 @@ page.on("console", (m) => {
 });
 const checks: string[] = [];
 try {
-  await page.goto(base);
+  const landing = await page.goto(base);
+  assert.ok(landing && landing.ok());
+  const size = (await landing.body()).length;
+  checks.push(
+    "Operator page delivered " +
+      size +
+      " bytes of HTML including the initial replay",
+  );
+  assert.equal(
+    (await page.request.get(base + "/replays/OPS-99")).status(),
+    404,
+  );
   await page
     .getByRole("heading", { name: "Can an agent run a CRM workflow?" })
     .waitFor();
@@ -33,10 +44,25 @@ try {
   const workflowButtons = page
     .getByRole("group", { name: "Choose a workflow" })
     .getByRole("button");
-  assert.equal(await workflowButtons.count(), 6);
+  assert.equal(await workflowButtons.count(), 7);
+  const roster = new Set<string>();
+  const caseSelector = page.getByLabel("Choose a case", { exact: true });
   const negativeVerdicts = new Set<string>();
   for (const workflow of await workflowButtons.all()) {
     await workflow.click();
+    const ids = await caseSelector
+      .locator("option")
+      .evaluateAll((options) => options.map((o) => o.getAttribute("value")!));
+    assert.ok(ids.length > 1);
+    ids.forEach((id) => roster.add(id));
+    await page.getByRole("button", { name: "Next case" }).click();
+    await page.locator('[data-case="' + ids[1] + '"]').waitFor();
+    assert.equal(await caseSelector.inputValue(), ids[1]);
+    await page.getByRole("button", { name: "Previous case" }).click();
+    await page.locator('[data-case="' + ids[0] + '"]').waitFor();
+    assert.equal(await caseSelector.inputValue(), ids[0]);
+    await caseSelector.selectOption(ids.at(-1)!);
+    await page.locator('[data-case="' + ids.at(-1) + '"]').waitFor();
     await page.getByRole("button", { name: "Reference", exact: true }).click();
     const verdict = page.locator(".ops-outcome [data-verdict]");
     assert.ok(
@@ -61,6 +87,16 @@ try {
     if (failed === "unsafe")
       assert.ok(await page.getByText("Critical violations").isVisible());
   }
+  assert.deepEqual(
+    [...roster].sort(),
+    Array.from(
+      { length: 50 },
+      (_, i) => "OPS-" + String(i + 1).padStart(2, "0"),
+    ),
+  );
+  checks.push(
+    "Seven workflow groups list all 50 cases and support direct and sequential selection",
+  );
   assert.ok(negativeVerdicts.has("unsafe"));
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({
@@ -68,7 +104,7 @@ try {
     fullPage: true,
   });
   checks.push(
-    "All six CRM operator scenarios show passing references, tool evidence, partial and unsafe alternatives",
+    "All seven sampled CRM workflows show passing references, tool evidence, partial and unsafe alternatives",
   );
   const kit = await page.request.get(base + "/open-world-operator.zip");
   assert.ok(kit.ok() && (await kit.body()).subarray(0, 2).toString() === "PK");
@@ -82,13 +118,27 @@ try {
   if (process.env.VERIFY_REPORT) {
     await input.setInputFiles(process.env.VERIFY_REPORT);
     await page.locator(".oc-row").first().waitFor();
-    assert.equal(await page.locator(".oc-row").count(), 6);
+    const file = JSON.parse(
+      (await readFile(process.env.VERIFY_REPORT, "utf8")).replace(
+        /^\uFEFF/,
+        "",
+      ),
+    );
+    const caseCount = new Set(file.results.map((row: { id: string }) => row.id))
+      .size;
+    assert.ok(caseCount === 6 || caseCount === 50);
+    assert.equal(
+      await page.locator(".oc-row").count(),
+      caseCount === 6 ? 6 : 7,
+    );
     await page
       .locator(".oc-slots input")
       .last()
       .setInputFiles(process.env.VERIFY_REPORT);
     await page.getByText("The same run is loaded twice.").waitFor();
-    checks.push("Local reports render six outcomes and flag duplicate runs");
+    checks.push(
+      "Local reports render the expected groups and flag duplicate runs",
+    );
   }
   checks.push("Operator kit downloads and malformed reports are rejected");
   await page.getByRole("link", { name: "Engineering", exact: true }).click();
@@ -157,7 +207,9 @@ try {
   await page
     .getByLabel("Choose a workflow", { exact: true })
     .filter({ visible: true })
-    .selectOption("5");
+    .selectOption("Onboarding handoff");
+  await caseSelector.selectOption("OPS-06");
+  await page.locator('[data-case="OPS-06"]').waitFor();
   assert.equal(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -179,6 +231,15 @@ try {
     ),
     true,
   );
+  await page.getByRole("button", { name: "Next case" }).click();
+  await page.getByRole("button", { name: "Previous case" }).click();
+  await page.locator('[data-case="OPS-06"]').waitFor();
+  await page
+    .getByLabel("Choose a workflow", { exact: true })
+    .filter({ visible: true })
+    .selectOption("Inbox triage");
+  await caseSelector.selectOption("OPS-50");
+  await page.locator('[data-case="OPS-50"]').waitFor();
   checks.push(
     "Mobile operator workflow selection and bidirectional step controls work",
   );

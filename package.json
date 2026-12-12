@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "operator:batch": "tsx scripts/operator-batch.ts",
     "operator:pilot": "tsx scripts/operator-pilot.ts",
     "operator:report": "tsx scripts/operator-report.ts",
     "operator": "tsx scripts/operator.ts",

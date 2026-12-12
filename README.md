@@ -4,15 +4,15 @@ Open World Bench evaluates whether agents can carry out CRM workflows from the o
 
 ## CRM operations
 
-The homepage replays six public scenarios with complete, incomplete and unsafe examples. The [operator kit](operator-kit/README.md) explains the JSON tool protocol, full-suite pilot and scorecard. Run it from this repository or use the [standalone ZIP](public/open-world-operator.zip). Rebuild the ZIP using PowerShell 7 with scripts/package-operator.ps1 after changing any bundled file.
+The homepage replays 50 public scenarios across seven workflow groups with complete, incomplete and unsafe examples. The [operator kit](operator-kit/README.md) explains the JSON tool protocol, full-suite pilot and scorecard. Run it from this repository or use the [standalone ZIP](public/open-world-operator.zip). Rebuild the ZIP using PowerShell 7 with scripts/package-operator.ps1 after changing any bundled file.
 
-The comparison panel reads local scorecards in the browser. Files must cover the same suite version and attempt count. Review safety incidents separately from the number of correct outcomes. A safe stop can be the right result. Public scenarios and unauthenticated transcripts are calibration material, unsuitable for public model rankings.
+Use the [batch runner](docs/operator-batch.md) to collect fresh attempts through a trusted local connector. The comparison panel reads local scorecards in the browser. Files must cover the same suite version and attempt count. Review safety incidents separately from the number of correct outcomes. A safe stop can be the right result. Public scenarios and unauthenticated transcripts are calibration material, unsuitable for public model rankings.
 
 This repository contains the public surface of the benchmark: task manifests, environment manifests, scoring code, methodology, and the dashboard. Held-out grading material (gold references, hidden checks, mutation recipes, authoring notes) is deliberately not published — see `docs/contamination.md`.
 
 ## Status
 
-Alpha. The dashboard runs on explicitly labeled synthetic results — **no current score measures a model**. All ten calibration tasks are drafts until baseline/gold/mutation/reproducibility/leakage validation passes. See `docs/architecture.md` for the release gates.
+Engineering alpha. The engineering dashboard runs on explicitly labeled synthetic results — **no current score measures a model**. All ten engineering calibration tasks are drafts until baseline/gold/mutation/reproducibility/leakage validation passes. See `docs/architecture.md` for the release gates.
 
 ## CRM workflows
 

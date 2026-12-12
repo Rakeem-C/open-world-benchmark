@@ -2,11 +2,14 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { fingerprint } from "../src/core/schema";
-import { scenarios } from "../src/operations/scenarios";
+import { scenarios as starter } from "../src/operations/scenarios";
 import { version, suiteDigest } from "../src/operations/evaluate";
 import { assessSuite, type Attempt } from "../src/operations/scorecard";
 
-const dirs = process.argv.slice(2).map((d) => resolve(d));
+import { scenarios as complete } from "../src/operations/catalog";
+const args = process.argv.slice(2);
+const dirs = args.filter((d) => d !== "--full").map((d) => resolve(d));
+const scenarios = args.includes("--full") ? complete : starter;
 if (!dirs.length || new Set(dirs).size !== dirs.length)
   throw Error("Supply one distinct complete pilot directory per repeat");
 const attempts: Attempt[] = [];
@@ -31,12 +34,29 @@ for (const [index, dir] of dirs.entries()) {
       fingerprint(receipt) !== digest
     )
       throw Error("Invalid pilot receipt");
-    const runId = basename(dir) + "/" + receipt.id;
+    if (
+      receipt.infrastructureFailure ||
+      ["timeout", "spawn", "connector-exit"].includes(receipt.failure)
+    )
+      throw Error(
+        "Infrastructure failure in " +
+          receipt.id +
+          ". Do not publish an incomplete run.",
+      );
+    const submitted =
+      receipt.report.checks["Submitted a final report within budget"];
+    if (
+      typeof submitted !== "boolean" ||
+      (receipt.submitted !== undefined && receipt.submitted !== submitted)
+    )
+      throw Error("Mismatched final response status");
+    const runId = receipt.runId ?? basename(dir) + "/" + receipt.id;
     prior.set(runId, fingerprint(receipt.report));
     attempts.push({
       runId,
       id: receipt.id,
       binding: receipt.binding,
+      submitted,
       attempt: index + 1,
       actions: receipt.report.events.map((e: { action: unknown }) => e.action),
       final: receipt.report.final,
@@ -60,7 +80,7 @@ console.log(
     {
       version,
       kind: "unverified diagnostic",
-      suiteDigest: suiteDigest(),
+      suiteDigest: suiteDigest(scenarios),
       ...summary,
       results: observations.map(({ id, attempt, report: r }) => ({
         id,

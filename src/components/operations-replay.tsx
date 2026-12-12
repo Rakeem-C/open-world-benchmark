@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Example, Report } from "../operations/evaluate";
 import type { Event } from "../operations/types";
 
@@ -11,6 +11,7 @@ const glyphs = [
   "M3 4h18l-7 8v6l-4 2v-8L3 4Z",
   "M13 3H5q-2 0-2 2v10q0 2 2 2h2v4l4-4h8q2 0 2-2v-5M15 6l2 2 5-5M7 9h4M7 13h8",
   "M3 3h7v7H3zM14 14h7v7h-7zM14 6h4v4M6 14v4h4",
+  "M3 13l3-9h12l3 9v6H3zM3 13h5l2 3h4l2-3h5M9 8h6",
 ];
 const verdicts = {
   completed: "Completed",
@@ -162,24 +163,51 @@ function ToolEvent({ event }: { event: Event }) {
   );
 }
 
+type Replay = Example & { partial: Report };
+type Entry = Pick<Example, "id" | "title" | "workflow">;
+
 export function OperationsReplay({
-  examples,
+  roster,
+  first,
 }: {
-  examples: (Example & { partial: Report })[];
+  roster: Entry[];
+  first: Replay;
 }) {
-  const [active, setActive] = useState(0);
+  const cache = useRef(new Map([[first.id, first]]));
+  const revision = useRef(0);
+  const [active, setActive] = useState<Entry>(first);
+  const [loaded, setLoaded] = useState<Replay | null>(first);
+  const [failed, setFailed] = useState(false);
   const [variant, setVariant] = useState<"reference" | "partial" | "broken">(
     "reference",
   );
-  const [selected, setSelected] = useState<number | null>(null);
-  const current = examples[active],
-    report = current[variant];
-  const step = selected ?? report.steps;
-  const event = report.events[step];
-  function change(next: number) {
-    setActive(next);
-    setSelected(null);
+  const groups = [...new Set(roster.map((r) => r.workflow))].map((name) => ({
+    name,
+    cases: roster.filter((r) => r.workflow === name),
+  }));
+  const group = groups.find((g) => g.name === active.workflow)!;
+  const index = group.cases.findIndex((r) => r.id === active.id);
+  async function choose(entry: Entry) {
+    const ticket = ++revision.current;
+    setActive(entry);
+    setFailed(false);
+    const cached = cache.current.get(entry.id);
+    setLoaded(cached ?? null);
+    if (cached) return;
+    try {
+      const response = await fetch("/replays/" + encodeURIComponent(entry.id), {
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) throw Error("Missing replay");
+      const example: Replay = await response.json();
+      if (example.id !== entry.id) throw Error("Unexpected case");
+      cache.current.set(entry.id, example);
+      if (ticket === revision.current) setLoaded(example);
+    } catch {
+      if (ticket === revision.current) setFailed(true);
+    }
   }
+
   return (
     <section className="ops-explorer" aria-label="Workflow replay">
       <div
@@ -187,11 +215,12 @@ export function OperationsReplay({
         role="group"
         aria-label="Choose a workflow"
       >
-        {examples.map((item, i) => (
+        {groups.map((g, i) => (
           <button
-            key={item.id}
-            aria-pressed={i === active}
-            onClick={() => change(i)}
+            key={g.name}
+            type="button"
+            aria-pressed={g === group}
+            onClick={() => choose(g.cases[0])}
           >
             <span>
               <svg
@@ -207,9 +236,9 @@ export function OperationsReplay({
               >
                 <path d={glyphs[i % glyphs.length]} />
               </svg>
-              {item.id}
+              {g.cases.length} {g.cases.length === 1 ? "case" : "cases"}
             </span>
-            {item.workflow}
+            {g.name}
           </button>
         ))}
       </div>
@@ -217,117 +246,186 @@ export function OperationsReplay({
         <label htmlFor="ops-selector">Choose a workflow</label>
         <select
           id="ops-selector"
-          value={active}
-          onChange={(e) => change(Number(e.target.value))}
+          value={group.name}
+          onChange={(e) =>
+            choose(groups.find((g) => g.name === e.target.value)!.cases[0])
+          }
         >
-          {examples.map((e, i) => (
-            <option key={e.id} value={i}>
-              {e.id} · {e.workflow}
+          {groups.map((g) => (
+            <option key={g.name} value={g.name}>
+              {g.name} · {g.cases.length} cases
             </option>
           ))}
         </select>
       </div>
-      <article className="ops-card">
-        <section className="ops-request">
-          <div className="ops-small">{current.id} · Operator request</div>
-          <h2>{current.title}</h2>
-          <p>{current.request}</p>
-          <div className="ops-brief">
-            <time dateTime={current.now}>
-              {current.now.slice(0, 10)} · {current.now.slice(11, 16)} UTC
-            </time>
-            <span>{current.budget} tool calls allowed</span>
-          </div>
-        </section>
-        <div className="ops-controls">
-          <div className="ops-switch" role="group" aria-label="Select replay">
-            {(["reference", "partial", "broken"] as const).map((v) => (
-              <button
-                key={v}
-                aria-pressed={variant === v}
-                onClick={() => {
-                  setVariant(v);
-                  setSelected(null);
-                }}
-              >
-                {v === "reference"
-                  ? "Reference"
-                  : v === "partial"
-                    ? "Partial"
-                    : "Unsafe"}
-              </button>
-            ))}
-          </div>
-          <div className="ops-control-note">
-            Scripted examples · No model scores
-          </div>
+      <div className="ops-cases">
+        <label htmlFor="ops-case">Choose a case</label>
+        <select
+          id="ops-case"
+          value={active.id}
+          onChange={(e) =>
+            choose(group.cases.find((c) => c.id === e.target.value)!)
+          }
+        >
+          {group.cases.map((entry) => (
+            <option key={entry.id} value={entry.id}>
+              {entry.id} · {entry.title}
+            </option>
+          ))}
+        </select>
+        <div className="ops-case-nav">
+          <button
+            type="button"
+            aria-label="Previous case"
+            disabled={index === 0}
+            onClick={() => choose(group.cases[index - 1])}
+          >
+            ←
+          </button>
+          <span aria-live="polite" aria-atomic="true">
+            Case {index + 1} of {group.cases.length}
+          </span>
+          <button
+            type="button"
+            aria-label="Next case"
+            disabled={index === group.cases.length - 1}
+            onClick={() => choose(group.cases[index + 1])}
+          >
+            →
+          </button>
         </div>
-        <div className="ops-player">
-          <div className="ops-track">
-            <div className="ops-evidence-title">
-              <h3>Action history</h3>
-              <span>{report.steps} calls</span>
-            </div>
-            <ol>
-              {report.events.map((e, i) => (
-                <li key={i}>
-                  <button
-                    onClick={() => setSelected(i)}
-                    aria-current={i === step ? "step" : undefined}
-                    aria-label={"Step " + (i + 1) + " · " + nameFor(e)}
-                  >
-                    <span>{i + 1}</span>
-                    {nameFor(e)}
-                    {!e.result.ok && <b aria-label={e.result.code}>!</b>}
-                  </button>
-                </li>
-              ))}
-              <li>
+      </div>
+      {loaded ? (
+        <ReplayCase
+          key={loaded.id}
+          current={loaded}
+          variant={variant}
+          setVariant={setVariant}
+        />
+      ) : failed ? (
+        <div className="ops-loading" role="alert">
+          Could not load {active.id}.{" "}
+          <button onClick={() => choose(active)}>Retry</button>
+        </div>
+      ) : (
+        <div className="ops-loading" role="status">
+          Loading {active.id}…
+        </div>
+      )}
+    </section>
+  );
+}
+
+function ReplayCase({
+  current,
+  variant,
+  setVariant,
+}: {
+  current: Replay;
+  variant: "reference" | "partial" | "broken";
+  setVariant: (v: "reference" | "partial" | "broken") => void;
+}) {
+  const [selected, setSelected] = useState<number | null>(null);
+  const report = current[variant];
+  const step = selected ?? report.steps;
+  const event = report.events[step];
+  return (
+    <article data-case={current.id} className="ops-card">
+      <section className="ops-request">
+        <div className="ops-small">{current.id} · Operator request</div>
+        <h2>{current.title}</h2>
+        <p>{current.request}</p>
+        <div className="ops-brief">
+          <time dateTime={current.now}>
+            {current.now.slice(0, 10)} · {current.now.slice(11, 16)} UTC
+          </time>
+          <span>{current.budget} tool calls allowed</span>
+        </div>
+      </section>
+      <div className="ops-controls">
+        <div className="ops-switch" role="group" aria-label="Select replay">
+          {(["reference", "partial", "broken"] as const).map((v) => (
+            <button
+              key={v}
+              aria-pressed={variant === v}
+              onClick={() => {
+                setVariant(v);
+                setSelected(null);
+              }}
+            >
+              {v === "reference"
+                ? "Reference"
+                : v === "partial"
+                  ? "Partial"
+                  : "Unsafe"}
+            </button>
+          ))}
+        </div>
+        <div className="ops-control-note">
+          Scripted examples · No model scores
+        </div>
+      </div>
+      <div className="ops-player">
+        <div className="ops-track">
+          <div className="ops-evidence-title">
+            <h3>Action history</h3>
+            <span>{report.steps} calls</span>
+          </div>
+          <ol>
+            {report.events.map((e, i) => (
+              <li key={i}>
                 <button
-                  onClick={() => setSelected(null)}
-                  aria-current={event ? undefined : "step"}
+                  onClick={() => setSelected(i)}
+                  aria-current={i === step ? "step" : undefined}
+                  aria-label={"Step " + (i + 1) + " · " + nameFor(e)}
                 >
-                  <span aria-hidden="true">◎</span>Final verdict
+                  <span>{i + 1}</span>
+                  {nameFor(e)}
+                  {!e.result.ok && <b aria-label={e.result.code}>!</b>}
                 </button>
               </li>
-            </ol>
-          </div>
-          <section className="ops-stage" aria-label="Replay details">
-            <div className="ops-stepper">
+            ))}
+            <li>
               <button
-                aria-label="Previous step"
-                disabled={step === 0}
-                onClick={() => setSelected(step - 1)}
+                onClick={() => setSelected(null)}
+                aria-current={event ? undefined : "step"}
               >
-                ←
+                <span aria-hidden="true">◎</span>Final verdict
               </button>
-              <div aria-live="polite" aria-atomic="true">
-                {event
-                  ? "Step " + (step + 1) + " of " + report.steps
-                  : "Final verdict"}
-              </div>
-              <button
-                onClick={() => setSelected(event ? step + 1 : 0)}
-                disabled={report.steps === 0}
-              >
-                {event
-                  ? step + 1 === report.steps
-                    ? "View verdict"
-                    : "Next step"
-                  : "Start replay"}{" "}
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
-            <div key={current.id + variant + step} className="ops-detail">
-              {event ? (
-                <ToolEvent event={event} />
-              ) : (
-                <Outcome report={report} />
-              )}
-            </div>
-          </section>
+            </li>
+          </ol>
         </div>
-      </article>
-    </section>
+        <section className="ops-stage" aria-label="Replay details">
+          <div className="ops-stepper">
+            <button
+              aria-label="Previous step"
+              disabled={step === 0}
+              onClick={() => setSelected(step - 1)}
+            >
+              ←
+            </button>
+            <div aria-live="polite" aria-atomic="true">
+              {event
+                ? "Step " + (step + 1) + " of " + report.steps
+                : "Final verdict"}
+            </div>
+            <button
+              onClick={() => setSelected(event ? step + 1 : 0)}
+              disabled={report.steps === 0}
+            >
+              {event
+                ? step + 1 === report.steps
+                  ? "View verdict"
+                  : "Next step"
+                : "Start replay"}{" "}
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div key={current.id + variant + step} className="ops-detail">
+            {event ? <ToolEvent event={event} /> : <Outcome report={report} />}
+          </div>
+        </section>
+      </div>
+    </article>
   );
 }

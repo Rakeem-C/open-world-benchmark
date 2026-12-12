@@ -120,6 +120,7 @@ export function replay(
   scenario: Scenario,
   actions: readonly unknown[],
   final: Final,
+  submitted = true,
 ): Report {
   const runner = openSession(scenario);
   for (const action of actions) {
@@ -128,11 +129,14 @@ export function replay(
     const step = runner.submit(action);
     if (step.done) return step.report;
   }
+  if (!submitted) return runner.abort();
   const result = runner.submit({ ...final, tool: "finish" });
   return result.done ? result.report : runner.abort();
 }
-export function publicExamples(): Example[] {
-  return scenarios.map((s) => ({
+export function publicExamples(
+  plan: readonly Scenario[] = scenarios,
+): Example[] {
+  return plan.map((s) => ({
     id: s.id,
     title: s.title,
     workflow: s.workflow,
@@ -156,6 +160,6 @@ export function scenarioBinding(s: Scenario) {
     tools,
   });
 }
-export function suiteDigest() {
-  return fingerprint(scenarios.map(scenarioBinding));
+export function suiteDigest(plan: readonly Scenario[] = scenarios) {
+  return fingerprint(plan.map(scenarioBinding));
 }

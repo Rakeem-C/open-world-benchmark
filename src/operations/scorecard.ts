@@ -9,6 +9,7 @@ export type Attempt = {
   actions: unknown[];
   final: Final;
   runId: string;
+  submitted?: boolean;
 };
 export type Observation = {
   id: string;
@@ -47,7 +48,7 @@ export function assessSuite(
       slots.add(slot);
       runIds.add(row.runId);
       if (!Array.isArray(row.actions)) throw Error("Missing operator trace");
-      const report = replay(task, row.actions, row.final);
+      const report = replay(task, row.actions, row.final, row.submitted);
       return {
         id: row.id,
         workflow: task.workflow,
