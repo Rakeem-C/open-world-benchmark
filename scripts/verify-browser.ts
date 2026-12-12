@@ -136,6 +136,35 @@ try {
       .last()
       .setInputFiles(process.env.VERIFY_REPORT);
     await page.getByText("The same run is loaded twice.").waitFor();
+    if (file.execution) {
+      for (const change of [
+        {
+          mode: file.execution.mode === "offline-v1" ? "host-v1" : "offline-v1",
+        },
+        { timeoutMs: file.execution.timeoutMs === 1 ? 2 : 1 },
+      ]) {
+        await page
+          .locator(".oc-slots input")
+          .last()
+          .setInputFiles({
+            name: "mismatch.json",
+            mimeType: "application/json",
+            buffer: Buffer.from(
+              JSON.stringify({
+                ...file,
+                trialDigest:
+                  file.trialDigest === "a".repeat(64)
+                    ? "b".repeat(64)
+                    : "a".repeat(64),
+                execution: { ...file.execution, ...change },
+              }),
+            ),
+          });
+        await page.getByText(/Execution modes or time limits differ/).waitFor();
+        assert.equal(await page.locator(".oc-row").count(), 0);
+      }
+      checks.push("Comparison rejects differing execution modes and deadlines");
+    }
     checks.push(
       "Local reports render the expected groups and flag duplicate runs",
     );

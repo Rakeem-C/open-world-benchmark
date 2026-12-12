@@ -1,6 +1,8 @@
+import { createHash } from "node:crypto";
+import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { mkdirSync, statSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { fingerprint } from "../src/core/schema";
@@ -27,17 +29,40 @@ function runCase(
   task: Scenario,
   connector: string,
   timeout: number,
+  offlineSource?: Buffer,
 ): Promise<Outcome> {
   const session = openSession(task);
   return new Promise((resolve, reject) => {
-    // This process boundary is for state reset, not isolation from untrusted code.
-    const child = spawn(process.execPath, ["--", connector], {
-      shell: false,
-      env: {} as NodeJS.ProcessEnv,
-      windowsHide: true,
-      stdio: ["pipe", "pipe", "ignore"],
-    });
-    let stopped = false;
+    const win = process.platform === "win32";
+    const root = process.env.SystemRoot ?? "C:\\Windows";
+    const python = "/usr/bin/python3";
+    const linuxArgs = ["-ISB", "scripts/operator-offline.py"];
+    const child = spawn(
+      offlineSource
+        ? win
+          ? join(root, "System32", "wsl.exe")
+          : python
+        : process.execPath,
+      offlineSource
+        ? win
+          ? ["-d", "Ubuntu", "--exec", python, ...linuxArgs]
+          : linuxArgs
+        : ["--", connector],
+      {
+        cwd: offlineSource
+          ? fileURLToPath(new URL("../", import.meta.url))
+          : undefined,
+        shell: false,
+        env: (offlineSource && win
+          ? { SystemRoot: root }
+          : {}) as NodeJS.ProcessEnv,
+        windowsHide: true,
+        stdio: ["pipe", "pipe", "ignore"],
+      },
+    );
+    let stopped = false,
+      ready = !offlineSource;
+    const brief = JSON.stringify(session.brief) + "\n";
     const timer = setTimeout(() => end("timeout"), timeout);
     function stop() {
       stopped = true;
@@ -57,6 +82,12 @@ function runCase(
     }
 
     function line(bytes: Buffer) {
+      if (!ready) {
+        if (bytes.toString() !== "owb-offline-v1") return end("spawn");
+        ready = true;
+        child.stdin.write(brief);
+        return;
+      }
       if (bytes.length > 8192) return end("oversized-output");
       let action: unknown;
       try {
@@ -89,7 +120,8 @@ function runCase(
       while (!stopped) {
         const newline = data.indexOf(10);
         if (newline < 0) {
-          if (data.length > 8192) return end("oversized-output");
+          if (data.length > 8192)
+            return end(ready ? "oversized-output" : "spawn");
           partial = data;
           return;
         }
@@ -103,11 +135,14 @@ function runCase(
     child.stdout.once("error", () => end("connector-exit"));
     child.once("close", (code) => {
       if (stopped) return;
+      if (!ready) return end("spawn");
       if (code !== 0) return end("connector-exit");
       if (partial.length) line(partial);
       end("empty-output");
     });
-    child.stdin.write(JSON.stringify(session.brief) + "\n");
+    child.stdin.write(
+      offlineSource ? offlineSource.toString("base64") + "\n" : brief,
+    );
   });
 }
 
@@ -123,6 +158,7 @@ function options() {
       connector: { type: "string" },
       repeats: { type: "string", default: "1" },
       full: { type: "boolean" },
+      offline: { type: "boolean" },
       "timeout-ms": { type: "string", default: "120000" },
       out: { type: "string", default: join("artifacts", "operator") },
     },
@@ -132,11 +168,22 @@ function options() {
     !statSync(values.connector).isFile()
   )
     throw Error("Missing connector");
+  if (
+    values.offline &&
+    (!["linux", "win32"].includes(process.platform) ||
+      statSync(values.connector).size > 1048576 ||
+      !statSync(values.connector).size)
+  )
+    throw Error("Invalid offline policy");
   return {
+    offline: !!values.offline,
     connector: resolve(values.connector),
     repeats: integer(values.repeats, 100),
     full: values.full,
-    timeout: integer(values["timeout-ms"], 2147483647),
+    timeout: integer(
+      values["timeout-ms"],
+      values.offline ? 120000 : 2147483647,
+    ),
     out: resolve(values.out),
   };
 }
@@ -147,7 +194,7 @@ async function main() {
     config = options();
   } catch {
     console.error(
-      "Usage: operator:batch --connector trusted.mjs [--full] [--repeats 1..100] [--timeout-ms 120000] [--out directory]",
+      "Usage: operator:batch --connector trusted.mjs [--offline] [--full] [--repeats 1..100] [--timeout-ms 120000] [--out directory]",
     );
     process.exitCode = 1;
     return;
@@ -155,6 +202,12 @@ async function main() {
   const plan = config.full
     ? (await import("../src/operations/catalog")).scenarios
     : scenarios;
+  const source = readFileSync(config.connector);
+  const execution = {
+    mode: config.offline ? "offline-v1" : "host-v1",
+    timeoutMs: config.timeout,
+    connectorSha256: createHash("sha256").update(source).digest("hex"),
+  };
   const batch = randomUUID();
   const dirs: string[] = [];
   const failures: { runId: string; failure: Failure }[] = [];
@@ -166,12 +219,17 @@ async function main() {
     mkdirSync(dir, { mode: 0o700 });
     dirs.push(dir);
     for (const task of plan) {
+      if (!config.offline && !source.equals(readFileSync(config.connector)))
+        throw Error("Connector changed during batch");
       const runId = name + "/" + task.id;
       const { report, failure } = await runCase(
         task,
         config.connector,
         config.timeout,
+        config.offline ? source : undefined,
       );
+      if (config.offline && failure === "spawn")
+        throw Error("Offline setup rejected");
       const infrastructure =
         failure === "timeout" ||
         failure === "spawn" ||
@@ -180,6 +238,7 @@ async function main() {
       if (infrastructure) infrastructureFailures++;
       const receipt = {
         kind: "local-unverified-pilot",
+        execution,
         version,
         id: task.id,
         runId,
@@ -200,6 +259,7 @@ async function main() {
     JSON.stringify(
       {
         dirs,
+        execution,
         attempts: plan.length * config.repeats,
         infrastructureFailures,
         failures,
@@ -212,7 +272,7 @@ async function main() {
 }
 main().catch(() => {
   console.error(
-    "Batch interrupted by a runner error. Do not score partial output.",
+    "Batch interrupted. Check connector and offline runtime prerequisites. Do not score partial output.",
   );
   process.exitCode = 1;
 });

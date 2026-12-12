@@ -60,3 +60,23 @@ Each repeat gets a new directory under `artifacts/operator` by default. Its name
 | 2         | A connector failed to start, exited abnormally or exceeded the wall-clock limit. The batch continues recording attempts, but the reporter rejects affected directories. Fix the problem and rerun the entire batch. |
 
 The wall-clock limit defaults to 120,000 ms per attempt, including startup. A simulated tool timeout is an in-world result the operator can handle within its remaining budget.
+
+## Offline controls
+
+Use the optional offline mode to measure self-contained policies or replay controls with no network and no access to the benchmark directory. A connector that needs an external model API cannot use this mode directly. Use reviewed code only. A Linux namespace shares the host kernel, and the runner does not attest to model identity.
+
+Use x86-64 Ubuntu with a regular user, Python 3.11+, bubblewrap with user namespaces enabled and the system libraries required by Node. On Windows use the Ubuntu WSL distribution. From the kit directory in Ubuntu, prepare the pinned Node runtime once. This setup step uses the network and verifies the archive digest.
+
+~~~sh
+sh scripts/prepare-node-runtime.sh
+~~~
+
+Run the batch from the kit directory in your usual terminal. The smoke test above works with either mode.
+
+~~~sh
+npm run --silent operator:batch -- --connector ./local.mjs --offline --full
+~~~
+
+Use a single nonempty ES module up to 1 MiB with only Node built-ins. Each trial starts in a new network, PID, mount, user, IPC and UTS namespace. The launcher checks the runtime and namespace setup before releasing the CRM brief. It mounts the policy and runtime read-only and provides 8 MiB of temporary space. The time limit includes startup and cannot exceed 120 seconds. The launcher also caps CPU time at 12 seconds per process. If setup fails, the runner does not retry on the host.
+
+Each batch receipt includes the execution mode, timeout and connector SHA-256. Reports reject mixtures of settings or connector files across repeats. These fields describe the supplied entry file. They cannot verify the identity of a model behind the connector, its dependencies or the truth of a self-reported run.

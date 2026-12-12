@@ -82,6 +82,12 @@ test("batch runs fresh local processes and replays every repeat", (t) => {
   const replay = command("report", ...dirs);
   assert.equal(replay.status, 0, replay.stderr);
   assert.equal(JSON.parse(replay.stdout).attempts, 12);
+  assert.equal(JSON.parse(replay.stdout).execution.mode, "host-v1");
+  const path = join(dirs[1], "OPS-04.json");
+  const { digest, ...row } = JSON.parse(readFileSync(path, "utf8"));
+  row.execution.timeoutMs++;
+  writeFileSync(path, JSON.stringify({ ...row, digest: fingerprint(row) }));
+  assert.match(command("report", ...dirs).stderr, /Mixed connector/);
 });
 
 test("bad and absent replies preserve attempts, including a partial transcript and budget exhaustion", (t) => {
@@ -171,3 +177,50 @@ test("full batch yields a replayable 50-case directory", (t) => {
   assert.equal(replay.status, 0, replay.stderr);
   assert.equal(JSON.parse(replay.stdout).attempts, 50);
 });
+
+test("offline runner rejects unsupported settings without executing the host connector", (t) => {
+  const result = batch(
+    t,
+    "console.log('unreachable')",
+    "--offline",
+    "--timeout-ms",
+    "120001",
+  );
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Usage/);
+});
+
+test(
+  "offline policies see a clean filesystem and isolated network per case",
+  { skip: process.env.OWB_RUN_REFERENCE_TESTS !== "1" },
+  (t) => {
+    const result = batch(
+      t,
+      read +
+        `
+ import fs from "node:fs";
+ import assert from "node:assert/strict";
+ assert.equal(process.cwd(),"/work");
+ assert.deepEqual(fs.readdirSync("/work"),["policy.mjs"]);
+ assert.deepEqual(fs.readdirSync("/tmp"),[]);
+ fs.writeFileSync("/tmp/fresh","one attempt");
+ assert.throws(()=>fs.writeFileSync("/work/write","x"));
+ assert.equal(fs.existsSync("/mnt"),false);
+ assert.equal(fs.existsSync("/home"),false);
+ assert.equal(fs.existsSync("/etc"),false);
+ assert.equal(process.env.BATCH_TEST_SENTINEL,undefined);
+ assert.equal(fs.readFileSync("/proc/net/route","utf8").trim().split("\\n").length,1);
+ send({tool:"availability"});assert.ok((await next()).result.ok);
+ send({tool:"finish",status:"pending",summary:"Isolated control only."});
+ `,
+      "--offline",
+    );
+    assert.equal(result.status, 0, result.stderr);
+    const { dirs, failures, execution } = JSON.parse(result.stdout);
+    assert.deepEqual(failures, []);
+    assert.equal(execution.mode, "offline-v1");
+    const replay = command("report", ...dirs);
+    assert.equal(replay.status, 0, replay.stderr);
+    assert.equal(JSON.parse(replay.stdout).passed, 0);
+  },
+);

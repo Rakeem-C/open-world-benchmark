@@ -88,9 +88,12 @@ export function OperationsCompare({
         ? "These runs use different suites. Choose two starter reports or two full reports."
         : a.digest === b.digest
           ? "The same run is loaded twice."
-          : a.repeats !== b.repeats
-            ? "Attempt counts differ. Use the same number of attempts to compare models."
-            : ""
+          : a.execution?.mode !== b.execution?.mode ||
+              a.execution?.timeoutMs !== b.execution?.timeoutMs
+            ? "Execution modes or time limits differ. Choose matching trial conditions."
+            : a.repeats !== b.repeats
+              ? "Attempt counts differ. Use the same number of attempts to compare models."
+              : ""
       : null;
   return (
     <section className="oc" aria-label="Compare local reports">
@@ -118,6 +121,16 @@ export function OperationsCompare({
                 <small>
                   {slot.card.overall.cases} cases · {slot.card.repeats}{" "}
                   attempt(s) each
+                </small>
+                <small>
+                  {slot.card.execution
+                    ? (slot.card.execution.mode === "offline-v1"
+                        ? "Offline"
+                        : "Host") +
+                      " · " +
+                      slot.card.execution.timeoutMs / 1000 +
+                      "s per case"
+                    : "Execution settings unrecorded"}
                 </small>
                 <Outcome summary={slot.card.overall} />
                 {slot.card.repeats === 1 && (

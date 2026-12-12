@@ -16,6 +16,13 @@ const result = z.object({
   critical: z.array(z.string().min(1).max(140)).max(40),
 });
 const report = z.object({
+  execution: z
+    .object({
+      mode: z.enum(["host-v1", "offline-v1"]),
+      timeoutMs: z.number().int().positive().max(2147483647),
+      connectorSha256: z.string().regex(/^[0-9a-f]{64}$/),
+    })
+    .nullish(),
   kind: z.literal("unverified diagnostic"),
   scope: z.literal("replayed-observations"),
   version: z.string(),
@@ -99,6 +106,7 @@ export function parseReport(
   }
   return {
     suiteDigest: data.suiteDigest,
+    execution: data.execution,
     groups: [...new Set(cases.map((c) => c.workflow))].map((workflow) => {
       const ids = new Set(
         cases.filter((c) => c.workflow === workflow).map((c) => c.id),
