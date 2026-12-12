@@ -44,3 +44,7 @@ node --import tsx scripts/verify-browser.ts   # requires @playwright/test + a ru
 ## License
 
 MIT
+
+## Isolation diagnostic
+
+The [Linux and WSL smoke test](docs/linux-isolation.md) checks the local isolation primitive with a fixed diagnostic. Model execution remains disabled.

@@ -1,2 +1,3 @@
 # Preserve historical diff bytes, including required blank context-line prefixes.
 hidden/**/historical-reference.patch -text -whitespace
+scripts/probe-linux-isolation.sh text eol=lf
