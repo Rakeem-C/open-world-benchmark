@@ -1,3 +1,4 @@
+import { PrivatePairs } from "../components/private-pairs";
 import { OperatorStudy } from "../components/operator-study";
 import { published, handoffs } from "../components/published-workflows";
 import { WorkflowStudy } from "../components/workflow-study";
@@ -28,6 +29,9 @@ export default function Page() {
           <a className="ops-run" href="#workflow-study">
             View model trials <span aria-hidden="true">↓</span>
           </a>
+          <a className="ops-run" href="#paired-study">
+            View repeated trials <span aria-hidden="true">↓</span>
+          </a>
           <a className="ops-run" href="#run-agent">
             Run an agent locally <span aria-hidden="true">↓</span>
           </a>
@@ -42,6 +46,7 @@ export default function Page() {
         first={withPartial(scenarios[0], examples[0])}
       />
       <WorkflowStudy study={published} />
+      <PrivatePairs />
       <OperatorStudy study={handoffs} />
       <OperationsCompare
         version={version}

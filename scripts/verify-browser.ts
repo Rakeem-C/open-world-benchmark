@@ -1,3 +1,4 @@
+import { pairedStudy } from "../src/operations/paired-study";
 import { verifyStudy } from "../src/operations/study";
 import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
@@ -43,6 +44,44 @@ try {
     fullPage: true,
   });
   await page.getByRole("link", { name: "View model trials" }).click();
+  const pairs = page.locator("#paired-study");
+  await page.getByRole("link", { name: "View repeated trials" }).click();
+  const evidence = await (
+    await page.request.get(base + "/crm-pairs.json")
+  ).json();
+  const groups = pairedStudy(evidence);
+  assert.equal(await pairs.locator(".pp-group").count(), 3);
+  assert.equal(await pairs.locator("[data-receipt]").count(), 36);
+  for (const [i, m] of groups.entries()) {
+    assert.equal(
+      await pairs.locator(".ws-passed b").nth(i).innerText(),
+      String(m.pairs),
+    );
+    for (const [j, g] of m.groups.entries()) {
+      const panel = pairs.locator(".pp-group").nth(j);
+      if (!i) await panel.locator("summary").click();
+      assert.equal(
+        await panel.locator("summary strong").nth(i).innerText(),
+        g.passed + " / 3",
+      );
+      for (const r of g.pairs.flatMap((p) => p.trials)) {
+        const item = panel.locator(
+          '[data-receipt="' + (r.receipt ?? "unrecorded") + '"]',
+        );
+        assert.ok(await item.isVisible());
+        assert.equal(await item.getAttribute("data-result"), r.verdict);
+      }
+    }
+  }
+  for (const summary of await pairs.locator(".pp-group summary").all())
+    await summary.click();
+  await pairs.screenshot({
+    path: output + "/pairs.png",
+    style: "header{position:static!important}",
+  });
+  checks.push(
+    "All 36 private outcome rows and paired totals match the downloadable results",
+  );
   const full = verifyStudy(
     await (await page.request.get(base + "/crm-workflows.json")).json(),
     "full",
@@ -321,6 +360,17 @@ try {
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   );
+  await pairs.locator(".pp-group summary").last().click();
+  assert.equal(
+    await pairs.locator(".pp-group[open] [data-receipt]").count(),
+    12,
+  );
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  );
+  checks.push("Expanded private round details fit mobile screens");
   await section.screenshot({
     style: "header { position:static !important }",
     path: output + "/workflows-mobile.png",
