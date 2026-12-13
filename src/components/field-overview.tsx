@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useControlsReady } from "./use-controls-ready";
 import type { Overview } from "../operations/workflow-evidence";
 import type { FieldSummaryStats } from "../operations/field-study";
 import "./field-overview.css";
@@ -50,6 +51,7 @@ function Measure({ value, index }: { value: number[]; index: number }) {
   );
 }
 export function FieldOverview({ study }: { study: Overview }) {
+  const ready = useControlsReady();
   const [metric, choose] = useState(0);
   const choice = controls[metric];
   const { models, agreement } = study;
@@ -75,6 +77,7 @@ export function FieldOverview({ study }: { study: Overview }) {
           {controls.map((c, i) => (
             <button
               type="button"
+              disabled={!ready}
               aria-pressed={i === metric}
               key={c.label}
               onClick={() => choose(i)}
@@ -152,6 +155,7 @@ export function FieldOverview({ study }: { study: Overview }) {
             <button
               type="button"
               key={label}
+              disabled={!ready}
               aria-pressed={Number(regional) === i}
               onClick={() => setRegional(!!i)}
             >

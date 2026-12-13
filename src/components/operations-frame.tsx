@@ -20,7 +20,9 @@ export function OperationsFrame({ children }: { children: React.ReactNode }) {
     <>
       <header className="ops-top">
         <div className="ops-top-inner">
-          <Link href="/" className="ops-brand">
+          {/* Navigation is explicit. Eager route fetches repeatedly loaded the large
+              comparison in the background and could fail during a page change. */}
+          <Link prefetch={false} href="/" className="ops-brand">
             <svg
               width="35"
               height="35"
@@ -41,10 +43,15 @@ export function OperationsFrame({ children }: { children: React.ReactNode }) {
             Open World Bench
           </Link>
           <nav aria-label="Evaluation tracks" className="ops-modes">
-            <Link aria-current={operator ? "page" : undefined} href="/">
+            <Link
+              prefetch={false}
+              aria-current={operator ? "page" : undefined}
+              href="/"
+            >
               CRM operations
             </Link>
             <Link
+              prefetch={false}
               aria-current={!operator ? "true" : undefined}
               href="/engineering"
             >
@@ -68,6 +75,7 @@ export function OperationsFrame({ children }: { children: React.ReactNode }) {
             <nav aria-label="Engineering benchmark">
               {links.map(([href, label]) => (
                 <Link
+                  prefetch={false}
                   key={href}
                   href={href}
                   aria-current={path === href ? "page" : undefined}

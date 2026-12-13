@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { useControlsReady } from "./use-controls-ready";
 import type { callStudy } from "../operations/call-study";
 
 type Results = ReturnType<typeof callStudy>;
 export function CallDiagnostics({ results }: { results: Results }) {
+  const ready = useControlsReady();
   const [current, select] = useState(0);
   const [original, clarified] = results;
   const rejected = original.reduce((n, m) => n + m.invalid, 0);
@@ -60,6 +62,7 @@ export function CallDiagnostics({ results }: { results: Results }) {
         <label>
           Shift case{" "}
           <select
+            disabled={!ready}
             value={current}
             onChange={(e) => select(Number(e.target.value))}
           >

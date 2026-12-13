@@ -467,7 +467,7 @@ export default function Page() {
               Download checks by case and step
             </a>
           </details>
-          <Link href="/engineering">
+          <Link prefetch={false} href="/engineering">
             Explore the separate engineering benchmark ↗
           </Link>
         </section>

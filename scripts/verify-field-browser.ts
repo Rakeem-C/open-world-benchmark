@@ -42,10 +42,23 @@ const check = (label: string) => {
 };
 const signature = (data: Buffer) =>
   createHash("sha256").update(data).digest("hex");
+// Until a track link is activated, none of these tests request the other track
+// or a router refresh. Prefetches here used to fail on mobile navigation.
+let switchingTracks = false;
+let backgroundRoutes = 0;
 const observe = (p: Page) => {
   p.setDefaultTimeout(25000);
   p.on("pageerror", (e) => errors.push(e.name));
   p.on("request", (r) => {
+    const target = new URL(r.url());
+    if (
+      !switchingTracks &&
+      target.origin === base.origin &&
+      (target.pathname === "/" || target.pathname === "/engineering") &&
+      target.searchParams.has("_rsc") &&
+      r.resourceType() === "fetch"
+    )
+      backgroundRoutes++;
     if (
       !["GET", "HEAD", "OPTIONS"].includes(r.method()) &&
       new URL(r.url()).hostname === base.hostname
@@ -60,14 +73,74 @@ try {
     acceptDownloads: true,
   });
   observe(p);
-  await first(p, "/");
+  // Hold client chunks on a cold load. Test real HTML and the first click
+  // after it becomes interactive, without a clock-based delay.
+  let resume!: () => void;
+  const unblock = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  let held = 0;
+  const scripts = (target: URL) =>
+    target.origin === base.origin &&
+    target.pathname.startsWith("/_next/static/") &&
+    target.pathname.endsWith(".js");
+  await p.route(scripts, async (route) => {
+    held++;
+    await unblock;
+    await route.continue();
+  });
+  const primaryControls = p.locator(
+    ".fw-overview button, #completion-window :is(select,button,input), #call-diagnostics select, #compare-operators input[type=file]",
+  );
+  try {
+    const res = await p.goto(new URL("/", base).href, {
+      waitUntil: "commit",
+      timeout: 90000,
+    });
+    assert.equal(res?.status(), 200);
+    await expect(primaryControls).toHaveCount(13, { timeout: 30000 });
+    await expect.poll(() => held, { timeout: 10000 }).toBeGreaterThan(0);
+    assert.equal(
+      await primaryControls.evaluateAll(
+        (elements) => elements.filter((e) => e.matches(":enabled")).length,
+      ),
+      0,
+    );
+    await expect(p.locator(".fw-total .fw-measure strong")).toHaveText([
+      "48 / 48",
+      "47 / 48",
+    ]);
+    await expect(p.locator(".fw-actions .fw-button")).toHaveAttribute(
+      "href",
+      "/workflows",
+    );
+  } finally {
+    resume();
+  }
+  const land = p.locator(".fw-overview");
+  await land.getByRole("button", { name: "Changed contacts" }).click();
+  await expect(land.locator(".fw-total .fw-measure strong")).toHaveText([
+    "101 / 101",
+    "95 / 101",
+  ]);
+  await control(p, "Full workflows");
+  await p.waitForLoadState("domcontentloaded");
+  await p.unroute(scripts);
+  await p.evaluate(() => document.fonts.ready);
+  await expect(p.locator("#completion-window input[type=range]")).toBeEnabled();
+  await expect(
+    p.locator("#compare-operators input[type=file]").first(),
+  ).toBeEnabled();
+  await expect(p.locator("#call-diagnostics select")).toBeEnabled();
+  check(
+    "Cold HTML keeps results and links available and the first enabled filter click works",
+  );
   await expect(p.locator(".fw-total .fw-measure strong")).toHaveText([
     "48 / 48",
     "47 / 48",
   ]);
   await fit(p);
   await p.screenshot({ path: join(output, "overview.png") });
-  const land = p.locator(".fw-overview");
   await land.getByRole("button", { name: "Changed contacts" }).click();
   await expect(land.locator(".fw-total .fw-measure strong")).toHaveText([
     "101 / 101",
@@ -435,6 +508,33 @@ try {
     fullPage: true,
   });
   check("Call comparison link and expanded round table fit small screens");
+  assert.equal(
+    backgroundRoutes,
+    0,
+    "Speculative route requests during CRM workflows",
+  );
+  switchingTracks = true;
+  await narrow
+    .locator(".ops-modes")
+    .getByRole("link", { name: "Engineering", exact: true })
+    .click();
+  await expect(
+    narrow.getByRole("heading", {
+      name: "Can an agent change your CRM safely?",
+    }),
+  ).toBeVisible({ timeout: 30000 });
+  await narrow
+    .locator(".ops-modes")
+    .getByRole("link", { name: "CRM operations", exact: true })
+    .click();
+  await expect(narrow.locator(".fw-total .fw-measure strong")).toHaveText(
+    ["48 / 48", "47 / 48"],
+    { timeout: 30000 },
+  );
+  await fit(narrow);
+  check(
+    "No speculative track requests and explicit mobile navigation works in both directions",
+  );
   assert.deepEqual(errors, []);
   await writeFile(
     join(output, "workflow-browser.json"),

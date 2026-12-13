@@ -3,6 +3,7 @@ import { ReportScope } from "./report-scope";
 import { RequestResults } from "./request-results";
 import { firstComparison, type CrmReference } from "./crm-baseline";
 import { useState, useRef } from "react";
+import { useControlsReady } from "./use-controls-ready";
 import { parseReport, type CaseInfo } from "../operations/import-report";
 
 type Card = ReturnType<typeof parseReport>;
@@ -209,6 +210,7 @@ export function OperationsCompare({
   dispatch: { digest: string; cases: CaseInfo[] };
   cases: CaseInfo[];
 }) {
+  const ready = useControlsReady();
   const [slots, setSlots] = useState<Slot[]>([
     { name: "Model A" },
     { name: "Model B" },
@@ -367,6 +369,7 @@ export function OperationsCompare({
               Model {i ? "B" : "A"}
               <input
                 type="file"
+                disabled={!ready}
                 accept=".json,application/json"
                 onChange={(e) => choose(i, e.target.files?.[0])}
               />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useControlsReady } from "./use-controls-ready";
 import {
   withinWindow,
   type WindowUnit,
@@ -11,6 +12,7 @@ import "./workflow-window.css";
 
 const tracks = ["Field operations", "12-site dispatch", "20-site dispatch"];
 export function WorkflowWindow({ series }: { series: Observation[][] }) {
+  const ready = useControlsReady();
   const [track, pick] = useState(0);
   const [unit, measure] = useState<WindowUnit>("seconds");
   const [limit, set] = useState<number | null>(null);
@@ -35,6 +37,7 @@ export function WorkflowWindow({ series }: { series: Observation[][] }) {
         </div>
         <div className="ww-pickers">
           <select
+            disabled={!ready}
             aria-label="Efficiency study"
             value={track}
             onChange={(e) => {
@@ -57,6 +60,7 @@ export function WorkflowWindow({ series }: { series: Observation[][] }) {
               <button
                 type="button"
                 key={n}
+                disabled={!ready}
                 aria-pressed={unit === n}
                 onClick={() => {
                   measure(n);
@@ -76,7 +80,11 @@ export function WorkflowWindow({ series }: { series: Observation[][] }) {
               Strict passes by {selected}
               {suffix}
             </label>
-            <button type="button" disabled={full} onClick={() => set(null)}>
+            <button
+              type="button"
+              disabled={!ready || full}
+              onClick={() => set(null)}
+            >
               Reset
             </button>
           </div>
@@ -140,6 +148,7 @@ export function WorkflowWindow({ series }: { series: Observation[][] }) {
               </svg>
               <input
                 id="ww-max"
+                disabled={!ready}
                 aria-label={
                   unit === "seconds"
                     ? "Show passes within local seconds"

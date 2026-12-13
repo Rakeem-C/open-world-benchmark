@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useControlsReady } from "./use-controls-ready";
 import { names } from "./field-overview";
 import {
   callComparison,
@@ -69,9 +70,8 @@ function ScopeTable({ cases, extra }: { cases: CallPair[]; extra: number }) {
 
 export function CallBreakdown({ pairs }: { pairs: CallPair[] }) {
   const [scope, choose] = useState("all"),
-    [extra, setExtra] = useState(0),
-    [ready, enable] = useState(false);
-  useEffect(() => enable(true), []);
+    [extra, setExtra] = useState(0);
+  const ready = useControlsReady();
   const primary = pairs.filter((c) => c.round === 1);
   const follow = scope.startsWith("repeat");
   const subset = follow
