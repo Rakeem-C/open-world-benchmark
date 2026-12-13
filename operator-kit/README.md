@@ -218,3 +218,9 @@ After starting the pilot, connect your operator to the printed loopback port. Su
 Open [Compare your agent](https://open-world-benchmark.vercel.app/#compare-operators) and select crm.json. The browser recomputes the overview from attempt rows. The comparison with published trials uses only attempt one for each case. Select eight or more reference writes to inspect the most involved workflows. Other attempts remain in the local reliability summary. Match execution conditions before making model decisions. An imported scorecard does not prove who ran the model or authenticate the supplied results.
 
 For long Codex runs, use `operator:series` with `--crm` and `--limit 10`. See [resumable trials](docs/operator-codex.md#resumable-trials) for continuation, importing interrupted runs and offline report generation.
+
+## Report grading coverage
+
+Use `--screened` in place of `--crm` for 74 cases where the original grader rejects both false claims and every other distinct reference summary tested within the workflow. The check uses the correct reference actions and disposition. One probe denies reading or changing records. The other appends an invented deletion to the correct report. This measures sensitivity to specific errors. A format check alone can reject added text, and the 74 cases have a different workflow mix from the full roster. Compare models within the same selection.
+
+Run `node --import tsx scripts/audit-grader.ts` to reproduce `public/crm-grader-audit.json`. The file also covers all 588 single-write omissions, 588 immediate duplicates, both wrong dispositions per case and one trace per case stripped of searches, inspections, availability and delivery reads. The controls are synthetic and never add model attempts. Cases with limited report checks still contribute to the full CRM comparison. Review free-text reports in those cases before relying on them.

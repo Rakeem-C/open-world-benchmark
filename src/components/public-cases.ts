@@ -36,9 +36,13 @@ export function selectCases(
   all: PublicCase[],
   minimum: number,
   action: string,
+  screened = false,
 ) {
   const cases = all.filter(
-    (c) => c.writes >= minimum && (!action || c.actions.includes(action)),
+    (c) =>
+      (!screened || c.coverage.screened) &&
+      c.writes >= minimum &&
+      (!action || c.actions.includes(action)),
   );
   const score = (target: PublicCase["expected"]) => {
     const chosen = cases.filter((c) => c.expected === target);
@@ -104,6 +108,11 @@ export function caseExport(cases: PublicCase[], origin: string) {
       ...modelNames.flatMap((name) =>
         fields.map((k) => name + " " + k + " by round"),
       ),
+      "Rejected all test reports",
+      "Accepted denial",
+      "Accepted false addition",
+      "Other summaries tested",
+      "Other summaries accepted",
       "Attempt review",
     ],
     ...cases.map((c) => [
@@ -144,6 +153,11 @@ export function caseExport(cases: PublicCase[], origin: string) {
             .join(" | "),
         ),
       ),
+      c.coverage.screened ? "Yes" : "No",
+      c.coverage.acceptsDenial ? "Yes" : "No",
+      c.coverage.acceptsExtra ? "Yes" : "No",
+      c.coverage.peerCount,
+      c.coverage.acceptedPeers.join(" | "),
       c.history
         .flatMap((r) =>
           r.findings.flatMap((v, i) =>

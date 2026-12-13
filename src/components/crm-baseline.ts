@@ -2,6 +2,7 @@ import type { CaseInfo, parseReport } from "../operations/import-report";
 export type CrmReference = CaseInfo & {
   requestGroup: string;
   variants: number;
+  coverage: { screened: boolean };
   writes: number;
   link: string;
   passes: boolean[];
@@ -10,6 +11,7 @@ export function firstComparison(
   cases: CrmReference[],
   first: ReturnType<typeof parseReport>["first"],
   minimum: number,
+  screened = false,
 ) {
   const byId = new Map(first.map((r) => [r.id, r.verdict]));
   if (
@@ -25,7 +27,7 @@ export function firstComparison(
         throw Error("Incomplete CRM evidence");
       return { ...c, verdict, passed: [verdict === c.expected, ...c.passes] };
     })
-    .filter((c) => c.writes >= minimum);
+    .filter((c) => c.writes >= minimum && (!screened || c.coverage.screened));
   const scores = (label: string, selected: typeof rows) => ({
     label,
     total: selected.length,

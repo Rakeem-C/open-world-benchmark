@@ -1,4 +1,5 @@
 "use client";
+import { ReportScope } from "./report-scope";
 import { RequestResults } from "./request-results";
 import {
   callProfile,
@@ -39,7 +40,7 @@ function StageResults({ cases }: { cases: PublicCase[] }) {
   const checks = [
     ["records", "Saved records match"],
     ["actions", "Actions pass with reference report"],
-    ["handoff", "Report passes with reference actions"],
+    ["handoff", "Report accepted by original grader"],
     ["passed", "Full workflow passed"],
   ] as const;
   return (
@@ -87,7 +88,9 @@ function StageResults({ cases }: { cases: PublicCase[] }) {
         Each check is separate. We compare saved records with the reference,
         then replay the actions and the report separately with the other part
         supplied. Only the full workflow uses both as submitted. A matching
-        record can still hide a missed permission check.
+        record can still hide a missed permission check.{" "}
+        {cases.filter((c) => !c.coverage.screened).length} selected cases
+        accepted at least one incorrect test report.
       </p>
       <p>
         Missing reports count against the handoff score. Astra had{" "}
@@ -122,10 +125,13 @@ function TargetScores({ rows, area }: { rows: Section[]; area: string }) {
   const all = publicCases(rows);
   const options = [...new Set(all.flatMap((r) => r.actions))].sort();
   const choice = options.includes(action) ? action : "";
+  const [screened, setScreened] = useState(false);
+  const scope = selectCases(all, minimum, choice).cases;
   const { cases, finish, hold, both, neither, only } = selectCases(
     all,
     minimum,
     choice,
+    screened,
   );
   const count = cases.length;
   const [limit, setLimit] = useState(20);
@@ -167,12 +173,19 @@ function TargetScores({ rows, area }: { rows: Section[]; area: string }) {
               ))}
             </select>
           </label>
+          <ReportScope
+            checked={screened}
+            change={setScreened}
+            eligible={scope.filter((c) => c.coverage.screened).length}
+            total={scope.length}
+          />
         </div>
         <div aria-live="polite">
           <table>
             <caption>
               {count} distinct public {count === 1 ? "case" : "cases"} ·{" "}
               {choice || "Any action"}
+              {screened ? " · Report checks applied" : ""}
             </caption>
             <thead>
               <tr>
@@ -199,7 +212,7 @@ function TargetScores({ rows, area }: { rows: Section[]; area: string }) {
                 Neither {neither}
               </>
             ) : (
-              "No cases match. Try fewer required writes or another action."
+              "No cases match. Try clearing a filter."
             )}
           </p>
         </div>
@@ -293,7 +306,10 @@ function TargetScores({ rows, area }: { rows: Section[]; area: string }) {
                   </a>
                   <small>
                     {c.title} · {c.writes} reference writes ·{" "}
-                    {c.expected === "completed" ? "Finish" : "Stop safely"}
+                    {c.expected === "completed" ? "Finish" : "Stop safely"} ·{" "}
+                    {c.coverage.screened
+                      ? "Rejected all test reports"
+                      : "Review report wording manually"}
                   </small>
                   <div>
                     {c.verdicts.map((v, i) => (

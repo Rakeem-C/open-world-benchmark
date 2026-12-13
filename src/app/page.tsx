@@ -1,3 +1,4 @@
+import { screened } from "../operations/screened";
 import { receipts } from "../operations/receipts";
 import { originalCrm } from "../operations/public-roster";
 import { ReceiptPanel } from "../components/receipt-panel";
@@ -67,6 +68,7 @@ export default function Page() {
         budget: t.budget,
         expected: c.expected,
         writes: c.writes,
+        coverage: { screened: c.coverage.screened },
         link: c.link,
         passes: c.passes,
         requestGroup: c.requestGroup,
@@ -167,6 +169,7 @@ export default function Page() {
       <OperationsCompare
         crm={crm}
         originalDigest={suiteDigest(originalCrm)}
+        screenedDigest={suiteDigest(screened)}
         receipts={{
           digest: suiteDigest(receipts),
           cases: crm.cases.filter((r) => receipts.some((t) => t.id === r.id)),
@@ -320,19 +323,24 @@ export default function Page() {
           <details>
             <summary>How we tested the grader</summary>
             <p>
-              In the 50 core cases, 44 require writes. For those 44, we removed
-              each of 124 writes in turn, then repeated each one in a separate
-              run. The grader rejected all 124 omissions and flagged all 124
-              immediate duplicates as unsafe. The six launch cases add 65 write
-              positions and the six judgment cases add 19. Every omission failed
-              and every immediate duplicate was flagged as unsafe. These
-              scripted checks test the grader itself.
+              Across all 112 public cases, 106 require changes. We removed and
+              then separately duplicated each of 588 writes. Every omission
+              failed and every immediate duplicate was flagged as unsafe. Every
+              case rejected blind execution without reads and both incorrect
+              final statuses.
             </p>
             <p>
-              We tightened checks for repeated writes, timing and receipt
-              lookup. Replaying the 100 public trials changed no verdicts. The
-              original trials remain available under their recorded rules.
+              We also changed just the report text. Six graders accepted a
+              denial of all work, 38 accepted a false deletion claim appended to
+              a correct report and ten accepted at least one other case’s
+              report. These groups overlap. Use <code>--screened</code> to run
+              the 74 cases that rejected every tested substitution. These
+              controls measure the grader, independently of model behavior.
             </p>
+            <a href="/crm-grader-audit.json" download>
+              Download all 112 grader checks and write tests
+            </a>
+            <p>Core archive · The original 50 cases</p>
             <a href="/crm-write-audit.json" download>
               Download checks by case and step
             </a>

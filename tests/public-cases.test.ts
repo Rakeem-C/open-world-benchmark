@@ -175,3 +175,27 @@ test("matching requests need every variant and both outcomes, even after filteri
   );
   assert.deepEqual(constant.scores, [0, 0]);
 });
+
+test("report coverage filters are fixed before reading any outcomes and exported per case", () => {
+  const selected = selectCases(all, 0, "", true);
+  assert.equal(selected.cases.length, 74);
+  assert.deepEqual(
+    selected.finish.map((s) => s.passed),
+    [43, 42],
+  );
+  assert.deepEqual(
+    selected.hold.map((s) => s.passed),
+    [28, 28],
+  );
+  assert.equal(selectCases(all, 8, "", true).cases.length, 30);
+  const csv = caseExport(all, "https://example.org");
+  assert.equal(
+    csv.filter((r) => r[csv[0].indexOf("Rejected all test reports")] === "Yes")
+      .length,
+    74,
+  );
+  assert.equal(
+    csv.filter((r) => r[csv[0].indexOf("Accepted denial")] === "Yes").length,
+    6,
+  );
+});

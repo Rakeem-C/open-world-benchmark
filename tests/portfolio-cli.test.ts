@@ -41,7 +41,7 @@ test("portfolio selection is exclusive and does not change prior rosters", () =>
         /Choose one suite/,
       );
     const plan = parseSuite(flag ? ["--" + flag] : []).scenarios;
-    if (flag === "crm")
+    if (flag === "crm" || flag === "screened")
       assert.deepEqual(
         plan.filter((t) => ids.includes(t.id)).map((t) => t.id),
         ids,

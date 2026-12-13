@@ -26,3 +26,23 @@ test("local first attempts pair by case id, keep failures, and use reference com
   assert.throws(() => firstComparison(all, rows.slice(1), 0));
   assert.throws(() => firstComparison(all, [rows[1], ...rows.slice(1)], 0));
 });
+
+test("local comparisons validate the complete roster before screening", () => {
+  const rows = all.map((c) => ({ id: c.id, verdict: c.expected }));
+  assert.deepEqual(
+    firstComparison(all, rows, 0, true).metrics[0].counts,
+    [74, 71, 70],
+  );
+  assert.deepEqual(
+    firstComparison(all, rows, 8, true).metrics[0].counts,
+    [30, 27, 26],
+  );
+  assert.throws(() =>
+    firstComparison(
+      all,
+      rows.filter((r) => r.id !== "JDG-01"),
+      0,
+      true,
+    ),
+  );
+});

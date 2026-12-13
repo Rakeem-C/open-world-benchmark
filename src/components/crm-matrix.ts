@@ -1,3 +1,4 @@
+import { coverageFor } from "../operations/screened";
 import { receipts } from "../operations/receipts";
 import { receiptStudy } from "../operations/receipt-study";
 import receiptData from "../../public/crm-receipts.json";
@@ -296,6 +297,7 @@ export function matchCases(rows: Row[][]) {
       calls,
       budget: task.budget,
       writes: target.count,
+      coverage: coverageFor(task.id),
       expected: target.expected,
       round: a.repeat ?? 1,
       actions,

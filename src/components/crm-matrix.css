@@ -529,3 +529,29 @@
 .cm-switch small {
   color: #4c635c;
 }
+
+.cm-scope {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 12px 0;
+  color: #285349;
+}
+.cm-scope label {
+  display: block;
+  cursor: pointer;
+  font-weight: 600;
+}
+.cm-scope input {
+  accent-color: #176955;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.cm-scope summary,
+.cm-scope a {
+  cursor: pointer;
+  text-decoration: underline;
+  margin-top: 5px;
+}
+.cm-scope p {
+  margin: 8px 0;
+}

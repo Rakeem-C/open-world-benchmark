@@ -13,7 +13,7 @@ test("CRM roster is exactly the current public specialists plus the original 50"
   const ids = [];
   for (const key of Object.keys(suiteOptions).filter((x) => x !== "crm")) {
     assert.throws(() => parseSuite(["--crm", "--" + key]), /Choose one/);
-    if (key !== "queue-v1")
+    if (key !== "queue-v1" && key !== "screened")
       ids.push(...parseSuite(["--" + key]).scenarios.map((t) => t.id));
   }
   assert.deepEqual(ids.sort(), plan.map((t) => t.id).sort());

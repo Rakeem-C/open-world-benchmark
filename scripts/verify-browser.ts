@@ -1,3 +1,4 @@
+import auditData from "../public/crm-grader-audit.json";
 import { receiptStudy } from "../src/operations/receipt-study";
 import { cases as crmCases } from "./operator-suites";
 import { renewal } from "../src/operations/renewal";
@@ -104,6 +105,28 @@ try {
   assert.equal(
     await decision.locator(".cm-joint").innerText(),
     "Both passed 104 · Astra only 4 · Sol only 4 · Neither 0",
+  );
+  const reportScope = decision.locator(".cm-scope");
+  assert.match(await reportScope.innerText(), /74\/112/);
+  await reportScope.locator("input").check();
+  assert.deepEqual(await targetValues(), ["43/45", "42/45", "28/29", "28/29"]);
+  await reportScope.locator("summary").click();
+  assert.deepEqual(
+    await (await page.request.get(base + "/crm-grader-audit.json")).json(),
+    auditData,
+  );
+  const filteredDownload = page.waitForEvent("download");
+  await decision.locator(".cm-audit button").click();
+  await (await filteredDownload).saveAs(output + "/CRM-screened.csv");
+  const screenedLines = (await readFile(output + "/CRM-screened.csv", "utf8"))
+    .trim()
+    .split(/\r?\n/);
+  assert.equal(screenedLines.length, 75);
+  assert.ok(screenedLines.every((line) => !line.startsWith('"JDG-')));
+  await reportScope.locator("summary").click();
+  await reportScope.locator("input").uncheck();
+  checks.push(
+    "All report controls match the published audit and the filter exports 74 eligible cases",
   );
   const flips = decision.locator(".cm-switch");
   await flips.locator("summary").click();
@@ -1118,6 +1141,9 @@ try {
         "43/45",
         "44/45",
       ]);
+      await panel.locator(".cm-scope input").check();
+      assert.deepEqual((await values()).slice(1, 3), ["71/74", "70/74"]);
+      await panel.locator(".cm-scope input").uncheck();
       await panel.locator("select").selectOption("8");
       assert.deepEqual(await values(), [
         count(deep),

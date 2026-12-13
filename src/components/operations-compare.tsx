@@ -1,4 +1,5 @@
 "use client";
+import { ReportScope } from "./report-scope";
 import { RequestResults } from "./request-results";
 import { firstComparison, type CrmReference } from "./crm-baseline";
 import { useState, useRef } from "react";
@@ -44,10 +45,13 @@ function Outcome({ summary: s }: { summary: Card["overall"] }) {
 }
 function CompareFirst({ cases, card }: { cases: CrmReference[]; card: Card }) {
   const [minimum, setMinimum] = useState(0);
+  const [only, setOnly] = useState(false);
+  const scope = cases.filter((c) => c.writes >= minimum);
   const { rows, metrics, differences, misses } = firstComparison(
     cases,
     card.first,
     minimum,
+    only,
   );
   return (
     <div className="oc-first">
@@ -68,6 +72,12 @@ function CompareFirst({ cases, card }: { cases: CrmReference[]; card: Card }) {
           <option value="8">8+ writes</option>
         </select>
       </label>
+      <ReportScope
+        checked={only}
+        change={setOnly}
+        eligible={scope.filter((c) => c.coverage.screened).length}
+        total={scope.length}
+      />
       <table aria-label="Matched first attempts">
         <thead>
           <tr>
@@ -116,6 +126,7 @@ export function OperationsCompare({
   crm,
   receipts,
   originalDigest,
+  screenedDigest,
   version,
   digest,
   starterDigest,
@@ -132,6 +143,7 @@ export function OperationsCompare({
   cases,
 }: {
   originalDigest: string;
+  screenedDigest: string;
   receipts: { digest: string; cases: CrmReference[] };
   crm: { digest: string; cases: CrmReference[] };
   version: string;
@@ -157,7 +169,15 @@ export function OperationsCompare({
     digest: originalDigest,
     cases: crm.cases.filter((c) => !receipts.cases.some((t) => t.id === c.id)),
   };
-  const comparable = [crm, archived, receipts];
+  const comparable = [
+    crm,
+    archived,
+    receipts,
+    {
+      digest: screenedDigest,
+      cases: crm.cases.filter((c) => c.coverage.screened),
+    },
+  ];
   const seq = useRef([0, 0]);
   async function choose(i: number, file?: File) {
     const revision = ++seq.current[i];
@@ -260,6 +280,8 @@ export function OperationsCompare({
               <>
                 <small>
                   {slot.control && "Scripted control · "}
+                  {slot.card.suiteDigest === screenedDigest &&
+                    "Report checks · "}
                   {slot.card.suiteDigest === crm.digest && "All CRM · "}
                   {slot.card.suiteDigest === receipts.digest &&
                     "Shipment alerts · "}

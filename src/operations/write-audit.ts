@@ -1,6 +1,6 @@
 import { scenarios } from "./catalog";
 import { replay, suiteDigest } from "./evaluate";
-import type { Action } from "./types";
+import type { Action, Scenario } from "./types";
 
 // Exhaustive over write positions in the public references. These are
 // synthetic controls, never additional model trials.
@@ -27,8 +27,8 @@ function writes(a: Action) {
     }
   }
 }
-export function auditWrites() {
-  const cases = scenarios.map((s) => {
+export function auditWrites(plan: readonly Scenario[] = scenarios) {
+  const cases = plan.map((s) => {
     const actions = s.reference;
     const run = (a: Action[]) => replay(s, a, s.final);
     if (!run(actions).passed) throw Error("Reference failed " + s.id);
@@ -61,7 +61,7 @@ export function auditWrites() {
     return { id: s.id, workflow: s.workflow, probes };
   });
   return {
-    suiteDigest: suiteDigest(scenarios),
+    suiteDigest: suiteDigest(plan),
     references: cases.length,
     withWrites: cases.filter((c) => c.probes.length).length,
     positions: cases.reduce((n, c) => n + c.probes.length, 0),
