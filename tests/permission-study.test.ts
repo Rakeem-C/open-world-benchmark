@@ -1,3 +1,5 @@
+import queueData from "../public/crm-queue.json";
+import { queueV1, queue } from "../src/operations/queue";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { batches, scores } from "../src/components/permission-results";
@@ -21,7 +23,7 @@ test("paired score requires both full workflows and measures final records separ
     ]),
     [
       [11, 11, 8, 0, 0, 11],
-      [11, 11, 10, 0, 0, 11],
+      [11, 11, 11, 0, 0, 11],
     ],
   );
   for (const b of batches)
@@ -49,4 +51,16 @@ test("permission pairs reject a second difference, an unchanged fixture, or tamp
   const altered = structuredClone(data);
   altered.models[0].cases[0].actions.pop();
   assert.throws(() => permissionStudy(altered, dispatch), /Receipt mismatch/);
+});
+
+test("the revised delivery rule changes one permission pair without altering any persisted outcomes", () => {
+  const original = permissionStudy(queueData[1], queueV1);
+  const updated = permissionStudy(queueData[1], queue, queueV1);
+  assert.equal(original[1].pairs[0].full, false);
+  assert.equal(updated[1].pairs[0].full, true);
+  assert.deepEqual(
+    original.flatMap((m) => m.pairs.map((p) => p.state)),
+    updated.flatMap((m) => m.pairs.map((p) => p.state)),
+  );
+  assert.throws(() => permissionStudy(queueData[1], queue));
 });

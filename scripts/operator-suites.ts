@@ -1,7 +1,7 @@
 import { judgment } from "../src/operations/judgment";
 import { portfolio } from "../src/operations/portfolio";
 import { meeting } from "../src/operations/meeting";
-import { queue } from "../src/operations/queue";
+import { queue, queueV1 } from "../src/operations/queue";
 import { parseArgs } from "node:util";
 import { scenarios as starter } from "../src/operations/scenarios";
 import { scenarios as full } from "../src/operations/catalog";
@@ -21,6 +21,7 @@ export const suiteOptions = {
   judgment: { type: "boolean" },
   portfolio: { type: "boolean" },
   meeting: { type: "boolean" },
+  "queue-v1": { type: "boolean" },
   queue: { type: "boolean" },
   full: { type: "boolean" },
   recovery: { type: "boolean" },
@@ -38,6 +39,7 @@ export function selectSuite(flags: Flags) {
   if (flags.judgment) return judgment;
   if (flags.portfolio) return portfolio;
   if (flags.meeting) return meeting;
+  if (flags["queue-v1"]) return queueV1;
   if (flags.queue) return queue;
   if (flags.dispatch) return dispatch;
   if (flags.recovery) return recovery;

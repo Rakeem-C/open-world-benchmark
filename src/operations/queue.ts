@@ -1,7 +1,13 @@
 import { makeDemo } from "./dispatch";
 
 // Fixed seeds keep repeats and both arms of each permission pair comparable.
-function pair(seed: number, company: string, busy: boolean, start: number) {
+function pair(
+  seed: number,
+  company: string,
+  busy: boolean,
+  start: number,
+  acceptDeliveryEvidence: boolean,
+) {
   let state = seed >>> 0;
   const draw = (limit: number) => {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
@@ -24,6 +30,7 @@ function pair(seed: number, company: string, busy: boolean, start: number) {
   const people = take(0, names.length).map((i) => names[i]);
   people[2] = people[0];
   const variant = {
+    acceptDeliveryEvidence,
     company,
     names: people,
     ids: take(110, 840).map((i) => "D" + i),
@@ -52,7 +59,10 @@ function pair(seed: number, company: string, busy: boolean, start: number) {
     ),
   );
 }
-export const queue = [
-  ...pair(73241, "Indigo Freight", false, 1),
-  ...pair(39128, "Orchard Textiles", true, 3),
+const build = (direct: boolean) => [
+  ...pair(73241, "Indigo Freight", false, 1, direct),
+  ...pair(39128, "Orchard Textiles", true, 3, direct),
 ];
+
+export const queueV1 = build(false);
+export const queue = build(true);

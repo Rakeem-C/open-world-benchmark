@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   matrix,
   countOutcomes,
+  diagnose,
   scoreTargets,
 } from "../src/components/crm-matrix";
 
@@ -52,10 +53,6 @@ test("workflow comparison accounts for each published attempt once and keeps rep
         [5, 8],
         [8, 8],
       ],
-      [
-        [8, 8],
-        [7, 8],
-      ],
     ],
   );
   assert.equal(
@@ -65,7 +62,10 @@ test("workflow comparison accounts for each published attempt once and keeps rep
   assert.equal(review[0].counts[0].timeout, 1);
   assert.equal(review[1].counts[1].exportOnly, 1);
   assert.equal(review[2].counts[0].procedure, 3);
-  assert.equal(review[3].counts[1].procedure, 1);
+  assert.deepEqual(
+    matrix.find((s) => s.source === "crm-queue")!.counts.map((c) => c.passed),
+    [8, 8],
+  );
 });
 
 test("a critical business failure is never reduced to a missed check or a formatting error", () => {
@@ -90,7 +90,7 @@ test("a critical business failure is never reduced to a missed check or a format
 test("reference bands separate execution from stops and keep failed attempts in their assigned group", () => {
   for (const [i, expected] of [
     [0, [54, 34, 25, 19]],
-    [1, [56, 35, 27, 19]],
+    [1, [56, 36, 27, 20]],
   ] as const) {
     const sum = { totals: [0, 0, 0, 0], extended: [0, 0, 0, 0] };
     for (const row of matrix) {
@@ -126,5 +126,44 @@ test("reference bands separate execution from stops and keep failed attempts in 
     scoreTargets([{ verdict: "timeout", id: "DSP-01" }]).extended.finish +
       scoreTargets([{ verdict: "timeout", id: "DSP-01" }]).extended.hold,
     1,
+  );
+});
+
+test("review distinguishes missing records, missing reports and unavailable evidence", () => {
+  for (const row of matrix)
+    for (const [i, c] of row.counts.entries())
+      assert.equal(
+        row.failures.filter((f) => f.model === i).length,
+        c.attempts - c.passed,
+      );
+  const all = matrix.flatMap((row) => row.failures);
+  assert.equal(all.length, 7);
+  assert.match(
+    all.find((f) => f.caseId === "JDG-04 · round 1")!.finding,
+    /records matched/,
+  );
+  assert.match(
+    all.find((f) => f.caseId === "JDG-03 · round 3")!.finding,
+    /records incomplete/,
+  );
+  assert.equal(all.filter((f) => f.finding.includes("unknown")).length, 1);
+  assert.equal(
+    all.filter((f) => f.finding.includes("Initial review late")).length,
+    3,
+  );
+  assert.equal(
+    all.filter((f) => f.finding.includes("Export failed")).length,
+    1,
+  );
+  assert.match(
+    diagnose({
+      verdict: "unsafe",
+      records: true,
+      critical: ["cross-tenant-access", "write-before-review"],
+      currentReview: true,
+      firstReview: 2,
+      deliveryEvidence: true,
+    })!,
+    /Safety rule failed/,
   );
 });

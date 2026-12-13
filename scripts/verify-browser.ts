@@ -8,7 +8,7 @@ import { portfolioStudy } from "../src/operations/portfolio-study";
 import { meetingStudy } from "../src/operations/meeting-study";
 import { meeting } from "../src/operations/meeting";
 import { matrix } from "../src/components/crm-matrix";
-import { queue } from "../src/operations/queue";
+import { queue, queueV1 } from "../src/operations/queue";
 import { queueStudy } from "../src/operations/queue-study";
 import { recoveryStudy } from "../src/operations/recovery-study";
 import { dispatchStudy } from "../src/operations/dispatch-study";
@@ -85,9 +85,9 @@ try {
   );
   const targetValues = () =>
     decision.locator(".cm-targets td").allTextContents();
-  assert.deepEqual(await targetValues(), ["25/27", "27/27", "19/20", "19/20"]);
+  assert.deepEqual(await targetValues(), ["25/27", "27/27", "19/20", "20/20"]);
   await selectGroup("All public runs");
-  assert.deepEqual(await targetValues(), ["54/56", "56/56", "34/36", "35/36"]);
+  assert.deepEqual(await targetValues(), ["54/56", "56/56", "34/36", "36/36"]);
   await selectGroup("4+ writes");
   checks.push(
     "Execution and stop rates match the public reference plans in both bands",
@@ -106,6 +106,12 @@ try {
       "#" + study.link,
     );
     assert.equal(await page.locator("#" + study.link).count(), 1);
+    assert.deepEqual(
+      await decision.locator(".cm-review li").allTextContents(),
+      study.failures.map(
+        (f) => (f.model ? "Sol" : "Astra") + " · " + f.caseId + f.finding,
+      ),
+    );
     assert.deepEqual(
       await choices.nth(i).locator(".cm-score b").allTextContents(),
       study.counts.map((c) => c.passed + "/" + c.attempts),
@@ -155,6 +161,15 @@ try {
     .trim()
     .split(/\r?\n/);
   assert.equal(lines.length, 35);
+  assert.ok(lines[0].includes("Attempt review"));
+  for (const [j, row] of matrix.entries())
+    for (const f of row.failures)
+      assert.ok(
+        lines[1 + 2 * j + f.model].includes(f.caseId + " · " + f.finding),
+      );
+  checks.push(
+    "Every missed attempt has the same recovery evidence on screen and in the CSV",
+  );
   assert.ok(lines[0].includes("Public 4+ writes Finish required"));
   assert.ok(lines[5].includes('"4","2","4","3"'));
   assert.ok(
@@ -331,11 +346,11 @@ try {
   const permissions = page.locator("#permission-study");
   assert.deepEqual(
     await permissions.locator(".perm-top td").allTextContents(),
-    ["11/11", "11/11", "8/11", "10/11", "0/11", "0/11"],
+    ["11/11", "11/11", "8/11", "11/11", "0/11", "0/11"],
   );
   await permissions.locator("summary").click();
   assert.equal(await permissions.locator(".perm-list tbody tr").count(), 22);
-  assert.equal(await permissions.locator('[data-miss="true"]').count(), 4);
+  assert.equal(await permissions.locator('[data-miss="true"]').count(), 3);
   assert.ok((await permissions.innerText()).includes("0 of 44"));
   await permissions.locator("summary").click();
   checks.push(
@@ -424,6 +439,26 @@ try {
     await (await page.request.get(base + "/crm-queue.json")).json(),
   );
   assert.equal(await repeatPanel.locator(".ds-pair").count(), 4);
+  assert.deepEqual(
+    repeats.map((m) => [m.originalPassed, m.passed]),
+    [
+      [8, 8],
+      [7, 8],
+    ],
+  );
+  assert.equal(await repeatPanel.locator(".ds-regraded").count(), 1);
+  assert.equal(
+    await repeatPanel
+      .locator(".ds-pair")
+      .nth(1)
+      .locator("article")
+      .last()
+      .locator(".ds-attempt")
+      .last()
+      .locator(".ds-regraded")
+      .count(),
+    1,
+  );
   for (const [i, model] of repeats.entries()) {
     assert.equal(
       await repeatPanel.locator(".ws-passed b").nth(i).innerText(),
@@ -700,6 +735,7 @@ try {
       .size;
     const suite = [
       queue,
+      queueV1,
       dispatch,
       recovery,
       meeting,
@@ -726,17 +762,19 @@ try {
         suite.map((s) => s.id),
       );
       const label =
-        suite === queue
-          ? "Queue"
-          : suite === dispatch
-            ? "Dispatch"
-            : suite === judgment
-              ? "Judgment"
-              : suite === portfolio
-                ? "Portfolio"
-                : suite === meeting
-                  ? "Meeting"
-                  : "Recovery";
+        suite === queueV1
+          ? "Queue · Earlier grading rules"
+          : suite === queue
+            ? "Queue"
+            : suite === dispatch
+              ? "Dispatch"
+              : suite === judgment
+                ? "Judgment"
+                : suite === portfolio
+                  ? "Portfolio"
+                  : suite === meeting
+                    ? "Meeting"
+                    : "Recovery";
       await page
         .locator(".oc-slots")
         .getByText(new RegExp(label + " · " + suite.length + " cases"))
@@ -757,6 +795,21 @@ try {
       .last()
       .setInputFiles(process.env.VERIFY_REPORT);
     await page.getByText("The same run is loaded twice.").waitFor();
+    if (suite === queue && process.env.VERIFY_OLD_QUEUE) {
+      await page
+        .locator(".oc-slots input")
+        .last()
+        .setInputFiles(process.env.VERIFY_OLD_QUEUE);
+      await page.getByText(/These runs use different suites/).waitFor();
+      await page
+        .locator(".oc-slots")
+        .getByText(/Queue · Earlier grading rules/)
+        .waitFor();
+      assert.equal(await page.locator(".oc-row").count(), 0);
+      checks.push(
+        "Current and archived queue reports import separately and cannot be combined",
+      );
+    }
     if (file.execution) {
       for (const change of [
         {

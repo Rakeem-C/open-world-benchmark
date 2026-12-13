@@ -112,6 +112,7 @@ function download(rows: Section[]) {
       ),
       "Source",
       "Interpretation",
+      "Attempt review",
     ],
     ...rows.flatMap((r) =>
       r.counts.map((c, i) => [
@@ -129,6 +130,10 @@ function download(rows: Section[]) {
         }),
         new URL("/" + r.source + ".json", location.origin).href,
         r.note,
+        r.failures
+          .filter((f) => f.model === i)
+          .map((f) => f.caseId + " · " + f.finding)
+          .join(" | "),
       ]),
     ),
   ];
@@ -271,6 +276,19 @@ export function ModelMatrix({ rows }: { rows: Section[] }) {
                 ))}
             </tbody>
           </table>
+          {selected.failures.length > 0 && (
+            <ul className="cm-review">
+              {selected.failures.map((f, k) => (
+                <li key={k}>
+                  <b>
+                    {f.model ? "Sol" : "Astra"} · {f.caseId}
+                  </b>
+                  <br />
+                  {f.finding}
+                </li>
+              ))}
+            </ul>
+          )}
           <a
             href={"#" + selected.link}
             onClick={() => {

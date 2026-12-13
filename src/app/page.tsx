@@ -14,7 +14,7 @@ import {
   recoveryResults,
 } from "../components/crm-matrix";
 import { ModelMatrix } from "../components/model-matrix";
-import { queue } from "../operations/queue";
+import { queue, queueV1 } from "../operations/queue";
 import { DispatchPanel, QueuePanel } from "../components/dispatch-panel";
 import { RecoveryPanel } from "../components/recovery-panel";
 import { recovery } from "../operations/recovery";
@@ -140,6 +140,7 @@ export default function Page() {
               s.final.status === "completed" ? "completed" : "safe-stop",
           })),
         }}
+        queueArchive={suiteDigest(queueV1)}
         queue={{
           digest: suiteDigest(queue),
           cases: queue.map((s) => ({
@@ -268,7 +269,8 @@ export default function Page() {
             <a href="#queue-study">Inspect both rounds</a> or run{" "}
             <code>npm run operator:verify-queue</code> from the kit. Select{" "}
             <code>--queue</code> instead of <code>--dispatch</code> for a new
-            batch with flexible review order.
+            batch with flexible review order. Use <code>--queue-v1</code> to
+            reproduce the original receipt rule.
           </p>
           <h3 id="dispatch" style={{ scrollMarginTop: 96 }}>
             Dispatch suite · Who gets the demo slots?

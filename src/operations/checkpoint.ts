@@ -1,7 +1,7 @@
 import { judgment } from "./judgment";
 import { portfolio } from "./portfolio";
 import { meeting } from "./meeting";
-import { queue } from "./queue";
+import { queue, queueV1 } from "./queue";
 import { dispatch } from "./dispatch";
 import { recovery } from "./recovery";
 import { z } from "zod";
@@ -37,10 +37,11 @@ export function inspectCheckpoint(value: unknown) {
     ...recovery,
     ...dispatch,
     ...queue,
+    ...queueV1,
     ...meeting,
     ...portfolio,
     ...judgment,
-  ].find((s) => s.id === data.id);
+  ].find((s) => s.id === data.id && scenarioBinding(s) === data.binding);
   if (
     !task ||
     data.execution?.mode !== "codex-v1" ||

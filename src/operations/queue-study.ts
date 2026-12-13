@@ -1,6 +1,13 @@
 import { demoStudy } from "./dispatch-study";
-import { queue } from "./queue";
+import { suiteDigest } from "./evaluate";
+import { queue, queueV1 } from "./queue";
 import { z } from "zod";
+export function recordedQueue(value: unknown) {
+  const { suiteDigest: d } = z.object({ suiteDigest: z.string() }).parse(value);
+  if (d === suiteDigest(queueV1)) return queueV1;
+  if (d === suiteDigest(queue)) return queue;
+  throw Error("Unknown queue version");
+}
 export function queueStudy(data: unknown) {
   const rounds = z.array(z.unknown()).length(2).parse(data);
   const batches = new Set<string>();
@@ -17,7 +24,8 @@ export function queueStudy(data: unknown) {
   }
   if (batches.size !== 4 || hashes.size !== 1)
     throw Error("Expected four distinct batches from one connector");
-  const runs = rounds.map((r) => demoStudy(r, queue));
+  const recorded = recordedQueue(rounds[0]);
+  const runs = rounds.map((r) => demoStudy(r, queue, recorded));
   return runs[0].map(({ identity }, i) => {
     const attempts = runs.map((r) => r[i]);
     const rows = queue.map((_, j) => attempts.map((a) => a.rows[j]));
@@ -25,6 +33,11 @@ export function queueStudy(data: unknown) {
     return {
       identity,
       rows,
+      originalPassed: all.filter(
+        (r) =>
+          r.originalVerdict === "completed" ||
+          r.originalVerdict === "safe-stop",
+      ).length,
       passed: all.filter((r) => r.passed).length,
       stable: rows.filter((pair) => pair.every((r) => r.passed)).length,
       pairs: attempts.reduce((n, m) => n + m.pairs, 0),

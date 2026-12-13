@@ -43,6 +43,7 @@ export function OperationsCompare({
   portfolio,
   meeting,
   restart,
+  queueArchive,
   queue,
   dispatch,
   cases,
@@ -54,6 +55,7 @@ export function OperationsCompare({
   portfolio: { digest: string; cases: CaseInfo[] };
   meeting: { digest: string; cases: CaseInfo[] };
   restart: { digest: string; cases: CaseInfo[] };
+  queueArchive: string;
   queue: { digest: string; cases: CaseInfo[] };
   dispatch: { digest: string; cases: CaseInfo[] };
   cases: CaseInfo[];
@@ -89,6 +91,7 @@ export function OperationsCompare({
       const suite = [
         restart,
         dispatch,
+        { ...queue, digest: queueArchive },
         queue,
         meeting,
         portfolio,
@@ -158,6 +161,8 @@ export function OperationsCompare({
                   {slot.card.suiteDigest === meeting.digest && "Meeting · "}
                   {slot.card.suiteDigest === restart.digest && "Recovery · "}
                   {slot.card.suiteDigest === queue.digest && "Queue · "}
+                  {slot.card.suiteDigest === queueArchive &&
+                    "Queue · Earlier grading rules · "}
                   {slot.card.suiteDigest === dispatch.digest && "Dispatch · "}
                   {slot.card.archived && "Earlier grading rules · "}
                   {slot.card.overall.cases} cases · {slot.card.repeats}{" "}

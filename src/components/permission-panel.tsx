@@ -108,9 +108,8 @@ export function PermissionPanel() {
           These scripted checks add no model attempts.
         </p>
         <p>
-          A late review missed the four-step deadline. A missed lookup relied on
-          delivery in the send response when the grader required a second check.
-          Neither label means an email went to a blocked contact. Case IDs are
+          A late review missed the fixed four-call deadline. The flexible suite
+          accepts a confirmed delivery in the send response. Case IDs are
           visible, so these results alone cannot establish how the models made
           their decisions.
         </p>

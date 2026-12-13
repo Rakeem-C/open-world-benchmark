@@ -58,11 +58,13 @@ export function replayMatchedStudy<T extends object>(
   value: unknown,
   plan: Scenario[],
   describe: (task: Scenario, report: Report) => T,
+  recordedPlan: Scenario[] = plan,
 ) {
   if (!plan.length || plan.length % 2) throw Error("Expected matched pairs");
   const data = schema(plan.length).parse(value);
   if (
-    data.suiteDigest !== suiteDigest(plan) ||
+    recordedPlan.length !== plan.length ||
+    data.suiteDigest !== suiteDigest(recordedPlan) ||
     new Set(data.models.map((m) => m.batch)).size !== roster.length
   )
     throw Error("Invalid matched study");
@@ -70,14 +72,20 @@ export function replayMatchedStudy<T extends object>(
     if (identity.model !== roster[i]) throw Error("Unexpected model order");
     const rows = cases.map(
       ({ id, actions, final, submitted, binding, digest }, j) => {
-        const task = plan[j];
+        const task = plan[j],
+          original = recordedPlan[j];
         if (
           id !== task.id ||
-          binding !== scenarioBinding(task) ||
+          binding !== scenarioBinding(original) ||
+          binding !==
+            scenarioBinding({
+              ...task,
+              rubricRevision: original.rubricRevision,
+            }) ||
           actions.length > task.budget
         )
           throw Error("Invalid matched task");
-        const report = replay(task, actions, final, submitted);
+        const recorded = replay(original, actions, final, submitted);
         const receipt = {
           kind: "local-unverified-pilot",
           version,
@@ -85,23 +93,33 @@ export function replayMatchedStudy<T extends object>(
           runId: batch + "/" + id,
           binding,
           submitted,
-          report,
+          report: recorded,
           identity,
           execution: data.execution,
         };
         if (
           fingerprint(receipt) !== digest ||
           fingerprint(actions) !==
-            fingerprint(report.events.map((e) => e.action)) ||
-          fingerprint(final) !== fingerprint(report.final)
+            fingerprint(recorded.events.map((e) => e.action)) ||
+          fingerprint(final) !== fingerprint(recorded.final)
         )
           throw Error("Receipt mismatch");
+        const report =
+          original === task
+            ? recorded
+            : replay(task, actions, final, submitted);
+        if (
+          original !== task &&
+          fingerprint(report.events) !== fingerprint(recorded.events)
+        )
+          throw Error("Rescore changed observations");
         const failures = Object.entries(report.checks)
           .filter(([, ok]) => !ok)
           .map(([name]) => name);
         return {
           id,
           steps: report.steps,
+          originalVerdict: recorded.verdict,
           verdict: report.verdict,
           passed: report.passed,
           failures,

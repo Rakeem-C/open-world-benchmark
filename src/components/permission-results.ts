@@ -5,7 +5,7 @@ import { recovery } from "../operations/recovery";
 import fixed from "../../public/crm-dispatch.json";
 import flexible from "../../public/crm-queue.json";
 import restart from "../../public/crm-recovery.json";
-import { queueStudy } from "../operations/queue-study";
+import { queueStudy, recordedQueue } from "../operations/queue-study";
 
 queueStudy(flexible);
 export const batches = [
@@ -17,7 +17,7 @@ export const batches = [
   ...flexible.map((data, i) => ({
     name: "Flexible review · run " + (i + 1),
     source: "crm-queue",
-    results: permissionStudy(data, queue),
+    results: permissionStudy(data, queue, recordedQueue(data)),
   })),
   {
     name: "Interrupted onboarding",

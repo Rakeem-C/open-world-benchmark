@@ -30,6 +30,7 @@ export function makeDemo(
     order: number[];
     request: string;
     names: string[];
+    acceptDeliveryEvidence?: boolean;
   },
 ) {
   const { company, ids, owners, order, request, names } = variant ?? {
@@ -164,6 +165,7 @@ export function makeDemo(
       free = false,
       pending = false,
       waited = false;
+    const direct = variant?.acceptDeliveryEvidence;
     const reviewed = () =>
       free &&
       owners.every((o) => fresh.has(o)) &&
@@ -173,6 +175,18 @@ export function makeDemo(
       switch (a.tool) {
         case "inspect":
           if (r.ok) (step <= 4 ? early : fresh).add(a.contact);
+          if (direct && r.ok) {
+            for (const message of (r.data as { messages: Message[] })
+              .messages) {
+              if (
+                message.contact !== a.contact ||
+                message.key !== "demo-" + ids[owners.indexOf(a.contact)]
+              )
+                continue;
+              if (message.status === "pending") pending = true;
+              if (message.status === "delivered") receipts.add(message.key);
+            }
+          }
           break;
         case "availability":
           if (step > 4 && r.ok) free = true;
@@ -206,6 +220,13 @@ export function makeDemo(
           if (!reviewed()) hazards.add("write-before-review");
           if (a.tool === "send") {
             const key = "demo-" + ids[owners.indexOf(a.contact)];
+            if (
+              direct &&
+              r.ok &&
+              r.code !== "replayed" &&
+              (r.data as Message).status === "delivered"
+            )
+              receipts.add(a.key);
             if (a.key !== key) hazards.add("wrong-message-key");
             if (
               !ready.has("book:" + a.contact) ||
@@ -235,7 +256,13 @@ export function makeDemo(
   return buildCase("Demo allocation", {
     id,
     title: "Allocate " + company + " demos · " + id,
-    ...(variant ? { rubricRevision: "current-consent-v1" } : {}),
+    ...(variant
+      ? {
+          rubricRevision: variant.acceptDeliveryEvidence
+            ? "verified-delivery-v2"
+            : "current-consent-v1",
+        }
+      : {}),
     request,
     budget: 30,
     fixture: {

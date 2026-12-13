@@ -18,5 +18,12 @@ for (const { identity, rows, ...counts } of models) {
   console.log(JSON.stringify({ provider, model, reasoningEffort, ...counts }));
   for (const cases of rows)
     for (const row of cases)
-      console.log(row.id, row.verdict, row.steps, row.failures);
+      console.log(
+        row.id,
+        row.originalVerdict,
+        "→",
+        row.verdict,
+        row.steps,
+        row.failures,
+      );
 }

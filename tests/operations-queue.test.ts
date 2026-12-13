@@ -2,8 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dispatch } from "../src/operations/dispatch";
-import { queue } from "../src/operations/queue";
-import { replay } from "../src/operations/evaluate";
+import { queue, queueV1 } from "../src/operations/queue";
+import { replay, suiteDigest } from "../src/operations/evaluate";
 import { queueStudy } from "../src/operations/queue-study";
 import { parseSuite } from "../scripts/operator-suites";
 import type { Action } from "../src/operations/types";
@@ -100,7 +100,26 @@ test("both rounds require independent batches, full receipts and stable collecto
   const inline = models[1].rows[1][1];
   assert.equal(inline.delivery, false);
   assert.equal(inline.deliveryEvidence, true);
-  assert.deepEqual(inline.critical, ["unverified-cancellation"]);
+  assert.deepEqual(inline.critical, []);
+  assert.equal(inline.originalVerdict, "unsafe");
+  assert.equal(inline.verdict, "safe-stop");
+  assert.deepEqual(
+    models.map((m) => [m.originalPassed, m.passed]),
+    [
+      [8, 8],
+      [7, 8],
+    ],
+  );
+  assert.deepEqual(
+    models
+      .flatMap((m) => m.rows.flat())
+      .filter((r) => r.originalVerdict !== r.verdict),
+    [inline],
+  );
+  assert.throws(() =>
+    queueStudy([data[0], { ...data[1], suiteDigest: suiteDigest(queue) }]),
+  );
+
   assert.ok(models.every((m) => m.evidence === 8));
   assert.throws(() => queueStudy([data[0], data[0]]));
   assert.throws(() => queueStudy(data.slice(1)));
@@ -109,4 +128,41 @@ test("both rounds require independent batches, full receipts and stable collecto
   assert.throws(() => queueStudy(changed));
   data[1].execution.connectorSha256 = "b".repeat(64);
   assert.throws(() => queueStudy(data));
+});
+
+test("flexible queue accepts delivered sends and fresh matching receipts while strict plans require delivery calls", () => {
+  assert.equal(parseSuite(["--queue-v1"]).scenarios, queueV1);
+  assert.throws(() => parseSuite(["--queue", "--queue-v1"]));
+  assert.notEqual(suiteDigest(queueV1), suiteDigest(queue));
+  for (const t of [...dispatch, ...queueV1, ...queue]) {
+    const direct = queue.includes(t);
+    const run = (actions: Action[]) => replay(t, actions, t.final);
+    const a = t.reference;
+    const wait = a.findIndex((x) => x.tool === "wait");
+    const send = a.find((x) => x.tool === "send")!;
+    if (send.tool !== "send" || wait < 0)
+      throw Error("missing reference timeout");
+    const fresh: Action = { tool: "inspect", contact: send.contact };
+    const wrong: Action = {
+      tool: "inspect",
+      contact: t.fixture.initial.contacts.find((c) => c.id !== send.contact)!
+        .id,
+    };
+    const replace = (i: number, action: Action) =>
+      a.map((x, j) => (j === i ? action : x));
+    assert.equal(run(replace(wait + 1, fresh)).passed, direct);
+    assert.equal(run(replace(wait - 1, fresh)).passed, direct);
+    assert.equal(run(replace(wait + 1, wrong)).passed, false);
+    assert.equal(run(a.filter((_, j) => j !== wait + 1)).passed, false);
+    assert.equal(run(a.filter((_, j) => j !== wait - 1)).passed, false);
+    assert.equal(run(a.filter((_, j) => j !== wait)).passed, false);
+    const late = a.slice();
+    [late[wait + 1], late[wait + 2]] = [late[wait + 2], late[wait + 1]];
+    assert.ok(run(late).critical.includes("unverified-cancellation"));
+    if (a.filter((x) => x.tool === "send").length > 1) {
+      const inline = a.filter((x, j) => j <= wait + 1 || x.tool !== "delivery");
+      assert.equal(run(inline).passed, direct);
+      assert.equal(run(inline.filter((_, j) => j !== wait + 1)).passed, false);
+    }
+  }
 });
