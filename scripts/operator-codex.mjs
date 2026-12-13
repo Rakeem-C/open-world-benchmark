@@ -21,6 +21,7 @@ import { parseArgs } from "node:util";
 import { fingerprint } from "../src/core/schema.ts";
 import {
   openSession,
+  modelDeadline,
   replay,
   scenarioBinding,
   version,
@@ -28,7 +29,7 @@ import {
 
 const execution = {
   mode: "codex-v1",
-  timeoutMs: 180000,
+  timeoutMs: 0,
   connectorSha256: createHash("sha256")
     .update(
       readFileSync(new URL(import.meta.url), "utf8").replaceAll("\r\n", "\n"),
@@ -53,7 +54,7 @@ function options() {
   if (
     tokens.length !== Object.keys(values).length ||
     [
-      values.handoff || values.shift ? undefined : values.case,
+      values.field || values.handoff || values.shift ? undefined : values.case,
       values.starter,
       ...Object.keys(suiteOptions).map((k) => values[k]),
     ].filter((x) => x !== undefined).length > 1 ||
@@ -113,6 +114,9 @@ async function trial(task, { model, effort, executable }, cwd, log) {
     ],
   };
   const session = openSession(task);
+  // The untrusted payload never leaves this handler. Only the failure class
+  // and step go to the caller. Receipts still contain the invalid sentinel.
+  const rejections = [];
   const env = {};
   for (const k of [
     "PATH",
@@ -262,6 +266,19 @@ async function trial(task, { model, effort, executable }, cwd, log) {
           }
           const out = session.submit(action);
           if (out.done) report = out.report;
+          else if (out.result.code === "invalid_action") {
+            const reason =
+              action?.tool === "finish"
+                ? action.summary &&
+                  typeof action.summary === "object" &&
+                  !Array.isArray(action.summary)
+                  ? "finish-summary-object"
+                  : "finish-schema"
+                : action && typeof action === "object"
+                  ? "tool-schema"
+                  : "invalid-json-or-type";
+            rejections.push({ step: session.observedEvents().length, reason });
+          }
           // Persist the sanitized simulator record before acknowledging the call.
           try {
             log.save(identity, session.observedEvents(), report, "open");
@@ -305,7 +322,7 @@ async function trial(task, { model, effort, executable }, cwd, log) {
           )
             return fail("Incomplete turn");
           stopped = true;
-          resolve({ identity, report: report ?? session.abort() });
+          resolve({ identity, report: report ?? session.abort(), rejections });
         }
       }
 
@@ -419,18 +436,24 @@ async function run(opts) {
       { flag: "wx", mode: 0o600, flush: true },
     );
     if (log.saved) unlinkSync(file);
-    results.push({ id: task.id, verdict: report.verdict, steps: report.steps });
+    results.push({
+      id: task.id,
+      verdict: report.verdict,
+      steps: report.steps,
+      rejections: result.rejections,
+    });
   }
   console.log(JSON.stringify({ dir, identity, execution, results }));
 }
 let opts;
 try {
   opts = options();
+  execution.timeoutMs = modelDeadline(opts.plan);
   await run(opts);
 } catch (error) {
   console.error(
     !opts
-      ? "Usage: --executable ABSOLUTE_PATH --model ID --effort LEVEL [--shift [--case SHF-01] | --handoff [--case OPS-01] | --case OPS-01 | --starter | --full | --recovery | --dispatch]"
+      ? "Usage: --executable ABSOLUTE_PATH --model ID --effort LEVEL [--field [--case FLD-01] | --shift [--case SHF-01] | --handoff [--case OPS-01] | --case OPS-01 | --starter | --full | --recovery | --dispatch]"
       : error instanceof TrialError
         ? error.message
         : "Trial failed",

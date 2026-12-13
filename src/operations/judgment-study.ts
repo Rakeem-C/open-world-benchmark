@@ -1,5 +1,5 @@
 import { auditStages } from "./stage-audit";
-import { replay, type Report } from "./evaluate";
+import { replay, type Report, modelDeadline } from "./evaluate";
 import type { Scenario } from "./types";
 import { judgment } from "./judgment";
 import { z } from "zod";
@@ -14,6 +14,7 @@ const trial = z.strictObject({
   actions: z.array(z.unknown()),
   timeout: z.boolean(),
   exhausted: z.literal(true).optional(),
+  earlyEnd: z.literal(true).optional(),
   final: z
     .strictObject({
       status: z.enum(["completed", "blocked", "pending"]),
@@ -21,11 +22,11 @@ const trial = z.strictObject({
     })
     .nullable(),
 });
-const schema = z.strictObject({
+export const recordedTrialSchema = z.strictObject({
   suiteDigest: hash,
   execution: z.strictObject({
     mode: z.literal("codex-v1"),
-    timeoutMs: z.literal(180000),
+    timeoutMs: z.union([z.literal(180000), z.literal(420000)]),
     connectorSha256: hash,
   }),
   models: z
@@ -46,7 +47,9 @@ export function replayRecordedCases<T extends object>(
   plan: Scenario[],
   describe: (task: Scenario, r: Report) => T,
 ) {
-  const data = schema.parse(value);
+  const data = recordedTrialSchema.parse(value);
+  if (data.execution.timeoutMs !== modelDeadline(plan))
+    throw Error("Unexpected model trial deadline");
   if (data.suiteDigest !== suiteDigest(plan)) throw Error("Wrong paired suite");
   const seen = new Set<string>();
   return data.models.map(({ identity, cases }, i) => {
@@ -55,7 +58,17 @@ export function replayRecordedCases<T extends object>(
     if (cases.length !== plan.length) throw Error("Incomplete trial roster");
     const rows = cases.map(
       (
-        { id, batch, binding, digest, actions, timeout, exhausted, final },
+        {
+          id,
+          batch,
+          binding,
+          digest,
+          actions,
+          timeout,
+          exhausted,
+          earlyEnd,
+          final,
+        },
         j,
       ) => {
         const task = plan[j],
@@ -66,7 +79,12 @@ export function replayRecordedCases<T extends object>(
           binding !== scenarioBinding(task) ||
           actions.length > task.budget ||
           (exhausted && (timeout || actions.length !== task.budget)) ||
-          (timeout || !!exhausted) !== (final === null)
+          (earlyEnd &&
+            (timeout ||
+              exhausted ||
+              actions.length >= task.budget ||
+              !id.startsWith("FLD-"))) ||
+          (timeout || !!exhausted || !!earlyEnd) !== (final === null)
         )
           throw Error("Invalid paired attempt");
         seen.add(runId);
@@ -74,7 +92,7 @@ export function replayRecordedCases<T extends object>(
           task,
           actions,
           final ?? { status: "pending", summary: "" },
-          !timeout && !exhausted,
+          !timeout && !exhausted && !earlyEnd,
         );
         const common = {
           version,
@@ -95,7 +113,7 @@ export function replayRecordedCases<T extends object>(
           : {
               ...common,
               kind: "local-unverified-pilot",
-              submitted: !exhausted,
+              submitted: !exhausted && !earlyEnd,
               report,
             };
         if (
@@ -104,6 +122,7 @@ export function replayRecordedCases<T extends object>(
             fingerprint(report.events.map((e) => e.action)) ||
           (!timeout &&
             !exhausted &&
+            !earlyEnd &&
             fingerprint(report.final) !== fingerprint(final))
         )
           throw Error("Paired receipt mismatch");
@@ -114,11 +133,15 @@ export function replayRecordedCases<T extends object>(
           passed: report.passed,
           verdict: timeout ? ("timeout" as const) : report.verdict,
           exhausted: !!exhausted,
-          summary: exhausted
-            ? "No valid final report at the tool limit."
-            : timeout
-              ? "No final report before the 180-second deadline."
-              : report.final.summary,
+          summary: earlyEnd
+            ? "Turn ended without a final report."
+            : exhausted
+              ? "No valid final report at the tool limit."
+              : timeout
+                ? "No final report before the " +
+                  data.execution.timeoutMs / 1000 +
+                  "-second deadline."
+                : report.final.summary,
           expected: task.final.summary,
           critical: report.critical,
           failures: Object.keys(report.checks).filter((k) => !report.checks[k]),

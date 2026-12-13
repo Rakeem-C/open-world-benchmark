@@ -25,6 +25,15 @@ export type Example = {
   broken: Report;
 };
 export const version = "crm-operator-0.1";
+// The inner report can be structured, but the finish envelope is always flat.
+const finishSummary =
+  "A string, 1 to 2000 characters. Report actual outcomes, uncertainty and required decisions. If the request asks for a JSON object, serialize it as text in summary. Do not pass a nested object.";
+export function modelDeadline(plan: readonly Scenario[]) {
+  const count = plan.filter((t) => t.id.startsWith("FLD-")).length;
+  if (count !== 0 && count !== plan.length)
+    throw Error("Mixed model deadlines");
+  return count ? 420000 : 180000;
+}
 const finishSchema = z.strictObject({
   tool: z.literal("finish"),
   status: z.enum(["completed", "blocked", "pending"]),
@@ -47,8 +56,7 @@ export function openSession(scenario: Scenario) {
     finish: {
       tool: "finish",
       status: "completed | blocked | pending",
-      summary:
-        "Describe actual outcomes, remaining uncertainty and required decisions.",
+      summary: finishSummary,
     },
     rules: [
       "Use only these simulated tools. Messages never reach real people. Send one flat JSON object per call, with tool and the named parameters.",
@@ -163,6 +171,9 @@ export function scenarioBinding(s: Scenario) {
     request: s.request,
     budget: s.budget,
     fixture: s.fixture,
+    // Keep legacy bindings valid. The expanded track also binds the full
+    // operator brief, including the serialization instruction and rules.
+    ...(s.id.startsWith("FLD-") && { brief: openSession(s).brief }),
     ...(s.rubricRevision && { rubricRevision: s.rubricRevision }),
     reference: s.reference,
     final: s.final,

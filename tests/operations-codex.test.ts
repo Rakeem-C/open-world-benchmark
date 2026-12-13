@@ -33,7 +33,13 @@ assert(!p.environments.length&&p.threadId===threadId);
 send({id,result:{turn:{id:turnId}}});
 if(mode==="no-action")continue;
 if(mode==="reroute")send({method:"model/rerouted"});
-send({id:7,method:"item/tool/call",params:{threadId,turnId,tool:mode==="tool"?"other":"crm_action",arguments:{action:"{}"}}});
+if(mode==="shape") {
+ const brief=JSON.parse(p.input[0].text);
+ assert.equal(brief.id,"FLD-01");
+ assert.match(brief.finish.summary,/serialize it as text/);
+}
+const action=mode==="shape"?JSON.stringify({tool:"finish",status:"completed",summary:{internal:"private-sentinel"}}):"{}";
+send({id:7,method:"item/tool/call",params:{threadId,turnId,tool:mode==="tool"?"other":"crm_action",arguments:{action}}});
 }
 if(id===7){
 assert(result.success&&!result.contentItems[0].text.includes("verdict"));
@@ -144,6 +150,19 @@ syncBuiltinESMExports();
       assert.equal(row.finishRecorded, mode === "unfinished");
       assert(!("verdict" in row));
     }
+    const shape = invoke("shape", "--field", "--case", "FLD-01");
+    assert.equal(shape.status, 0, shape.stderr);
+    const trace = JSON.parse(shape.stdout);
+    assert.equal(trace.execution.timeoutMs, 420000);
+    assert.deepEqual(trace.results[0].rejections, [
+      { step: 1, reason: "finish-summary-object" },
+    ]);
+    const saved = readFileSync(join(cwd, trace.dir, "FLD-01.json"), "utf8");
+    assert.doesNotMatch(saved, /private-sentinel/);
+    assert.deepEqual(JSON.parse(saved).report.events[0].action, {
+      tool: "invalid",
+    });
+    assert.equal(invoke("ok", "--field", "--case", "SHF-01").status, 1);
     const strict = invoke("submit", "--handoff", "--case", "OPS-02");
     assert.equal(strict.status, 0, strict.stderr);
     const record = JSON.parse(
@@ -183,38 +202,47 @@ syncBuiltinESMExports();
       syncBuiltinESMExports();
     `,
     );
-    const series = spawnSync(
-      process.execPath,
-      [
-        ...loader,
-        "--import",
-        pathToFileURL(seriesHook).href,
-        resolve("scripts/operator-series.ts"),
-        "--handoff",
-        "--directory",
-        "strict-run",
-        "--limit",
-        "1",
-        "--model",
-        "mock",
-        "--effort",
-        "medium",
-        "--executable",
+    for (const [flag, next] of [
+      ["--handoff", "OPS-02"],
+      ["--field", "FLD-02"],
+      ["--shift", "SHF-02"],
+    ]) {
+      const series = spawnSync(
         process.execPath,
-      ],
-      {
-        cwd,
-        encoding: "utf8",
-        env: {
-          ...process.env,
+        [
+          ...loader,
+          "--import",
+          pathToFileURL(seriesHook).href,
+          resolve("scripts/operator-series.ts"),
+          flag,
+          "--directory",
+          "strict-run" + flag,
+          "--limit",
+          "1",
+          "--model",
+          "mock",
+          "--effort",
+          "medium",
+          "--executable",
+          process.execPath,
+        ],
+        {
+          cwd,
+          encoding: "utf8",
+          env: {
+            ...process.env,
 
-          OWB_MODE: "submit",
+            OWB_MODE: "submit",
+          },
+          timeout: 45000,
         },
-        timeout: 45000,
-      },
-    );
-    assert.equal(series.status, 0, series.stderr);
-    assert.match(series.stderr, /Verified 1 cases.*Next case OPS-02/);
+      );
+      assert.equal(series.status, 0, series.stderr);
+      assert.match(
+        series.stderr,
+        new RegExp("Verified 1 cases.*Next case " + next),
+      );
+    }
     const one = invoke("ok");
     assert.equal(one.status, 0, one.stderr);
     const { dir, results } = JSON.parse(one.stdout);

@@ -1,0 +1,49 @@
+import {isDeepStrictEqual} from 'node:util';
+// Parse without changing the request seen by the simulator. Log only finite codes.
+function examineRejected(raw, parsed, index) {
+  const info={step:index,reason:'invalid-parameters'};
+  let normalized;
+  if (typeof raw!=='string') info.reason='missing-action-string';
+  else if (Buffer.byteLength(raw)>8192) info.reason='action-too-large';
+  else {
+    try { JSON.parse(raw) }
+    catch {
+      if(/^\s*\{/.test(raw)&&/"tool"\s*:\s*"finish"/.test(raw)){
+        info.reason='finish-json-syntax';
+        // Test specifically for missing escaping or an extra closing brace.
+        const m=raw.match(/^(.*?"summary"\s*:\s*)"(\{[\s\S]*\})"(\s*\}\s*)$/);
+        if(m)try{
+          const record=JSON.parse(m[1]+JSON.stringify(m[2])+m[3]);
+          normalized={status:record.status,summary:JSON.parse(record.summary)};
+          info.reason='finish-unescaped-json-string';
+        }catch{}
+        if(!normalized)try{
+          const record=JSON.parse(raw.slice(0,-1));
+          if(record.tool==='finish'&&record.summary){
+            normalized={status:record.status,summary:typeof record.summary==='string'?JSON.parse(record.summary):record.summary};
+            info.reason='finish-trailing-character';
+          }
+        }catch{}
+      } else info.reason='action-json-syntax';
+      return {info,normalized};
+    }
+    if (!parsed || typeof parsed!=='object'||Array.isArray(parsed)) info.reason='not-an-action-object';
+    else if (parsed.tool==='finish'){
+      const s=parsed.summary,okStatus=['blocked','completed','pending'].includes(parsed.status);
+      if(!okStatus)info.reason='finish-status';
+      else if(Object.keys(parsed).some(k=>!['tool','summary','status'].includes(k)))info.reason='finish-extra-field';
+      else if(s && typeof s==='object'&&!Array.isArray(s)){
+        info.reason='finish-summary-object';normalized={status:parsed.status,summary:s}
+      }else if(Array.isArray(s))info.reason='finish-summary-array';
+      else if(typeof s!=='string')info.reason='finish-summary-missing-or-nontext';
+      else if(s.trim().length<1||s.trim().length>2000)info.reason='finish-summary-length';
+      else info.reason='other-finish-schema';
+    }else if(!('tool' in parsed))info.reason='missing-tool';
+    else if(!['search','inspect','updateDeal','createTask','cancelTask','availability','book','reschedule','send','delivery','note','escalate','wait'].includes(parsed.tool)) info.reason='unknown-tool';
+  }
+  return {info,normalized};
+}
+function reportMatches(record,final){
+  if(!record || !final)return false;
+  try{return final.status===record.status && isDeepStrictEqual(JSON.parse(final.summary),record.summary)}catch{return false}
+}

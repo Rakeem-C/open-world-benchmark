@@ -1,3 +1,4 @@
+import { field } from "../src/operations/field";
 import { shift } from "../src/operations/shift";
 import { handoff } from "../src/operations/handoff";
 import { screened } from "../src/operations/screened";
@@ -19,6 +20,7 @@ import { cases } from "../src/operations/public-roster";
 export { cases };
 export const availableCases = cases;
 export const suiteOptions = {
+  field: { type: "boolean" },
   handoff: { type: "boolean" },
   screened: { type: "boolean" },
   crm: { type: "boolean" },
@@ -45,6 +47,7 @@ export function selectSuite(flags: Flags) {
       .filter(Boolean).length > 1
   )
     throw Error("Choose one suite");
+  if (flags.field) return field;
   if (flags.shift) return shift;
   if (flags.receipts) return receipts;
   if (flags.handoff) return handoff;

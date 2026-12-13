@@ -57,6 +57,8 @@ export type Fixture = {
     booking: Booking;
     optOut?: string;
     closeTask?: string;
+    // Generalized refresh message for portfolios larger than three sites.
+    refreshAll?: true;
   };
   consentChange?: {
     afterStep: number;

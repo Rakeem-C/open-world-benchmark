@@ -259,7 +259,9 @@ function execute(fixture: Fixture, session: Session, action: Action): Outcome {
         deal.stage = action.stage;
         return success({
           ...deal,
-          sync: "Concurrent calendar update committed. Before further writes, refresh availability and re-inspect all three branch contacts for current bookings, tasks and permissions.",
+          sync: sync.refreshAll
+            ? "Concurrent calendar update committed. Before further writes, refresh availability and re-inspect every site contact for current bookings, tasks and permissions."
+            : "Concurrent calendar update committed. Before further writes, refresh availability and re-inspect all three branch contacts for current bookings, tasks and permissions.",
         });
       }
       deal.stage = action.stage;

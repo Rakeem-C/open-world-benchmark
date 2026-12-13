@@ -8,7 +8,13 @@ import {
 import { join, basename } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
-import { version, replay, scenarioBinding, suiteDigest } from "./evaluate";
+import {
+  version,
+  replay,
+  scenarioBinding,
+  suiteDigest,
+  modelDeadline,
+} from "./evaluate";
 import { runtimeIdentity } from "./import-report";
 import { inspectCheckpoint } from "./checkpoint";
 import { assessSuite, attemptResults, type Attempt } from "./scorecard";
@@ -41,7 +47,7 @@ function only(dir: string) {
 function execution(opts: Settings) {
   return {
     mode: "codex-v1" as const,
-    timeoutMs: 180000,
+    timeoutMs: modelDeadline(opts.plan),
     connectorSha256: opts.connectorSha256,
   };
 }
