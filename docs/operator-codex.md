@@ -34,3 +34,25 @@ npm run --silent operator:inspect -- artifacts/operator/RUN_ID/OPS-05.partial
 The command verifies the case binding and digest and reconstructs the observed tool responses locally. It reports write attempts in order, their simulator response codes and any subsequent delivery lookup for each accepted send. A provider timeout can leave a message pending. A successful send alone does not establish that the model checked delivery. An open checkpoint means the last recorded call has no terminal disposition. A saved finish without a successful turn is still unscored.
 
 The inspection never resumes the workflow, contacts a service or repairs a scorecard. A checkpoint cannot prove what happened after its last save. The report command rejects directories containing partial attempts or leftover checkpoint writes. Preserve the original evidence and record interruptions separately when interpreting results.
+
+## Resumable trials
+
+Use a separate new directory for each complete run. Choose a supported model ID and effort. The native connector checks the provider, model and effort from the session response. The directory also pins the suite digest, 180-second deadline and connector hash. New cases use your provider account and may incur charges.
+
+~~~sh
+npm run --silent operator:series -- --crm --directory trial-a --executable "ABSOLUTE_PATH" --model MODEL_ID --effort medium --limit 10
+~~~
+
+Run the same command again to continue with up to ten more cases. Omit the limit to run all remaining cases. Use the same suite selector on every command. The default suite has six starter cases. The archived queue is excluded. Use a new directory for another independent run.
+
+To continue an earlier stopped operator:codex run, add `--from ORIGINAL_DIRECTORY` on the first command only, using a new series directory. Stop the original runner first. The directory must contain exactly a continuous prefix of this suite from one run ID. The tool copies and replays the receipts without changing the original. It does not combine separate runs, skip over gaps or replace prior attempts.
+
+A verified terminal timeout without a submitted finish is retained and counted as an unsuccessful attempt. Unsafe actions stay unsafe. Trial deadlines are distinct from simulated message timeouts that a model can recover from. An open or interrupted checkpoint, a finish without a confirmed turn, an empty reserved case folder, inconsistent identity, stale evidence or a mismatched digest stops progress. Inspect any checkpoint with operator:inspect. Do not delete evidence or patch in a successful retry. For unresolved runs retain the incomplete evidence separately and label any new run as a separate trial.
+
+Once the roster is complete, export the replayed scorecard at any time. This command never starts a model.
+
+~~~sh
+npm run --silent operator:series -- --crm --directory trial-a --model MODEL_ID --effort medium --report-only > crm.json
+~~~
+
+Write the scorecard outside the evidence folder. Load it in the private comparison. A partial series has no aggregate grade. Reports and digests are local diagnostics and cannot attest to an external provider. Keep raw receipts private.

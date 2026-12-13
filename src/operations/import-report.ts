@@ -10,6 +10,7 @@ export type CaseInfo = {
 const result = z.object({
   id: z.string(),
   attempt: z.number().int().positive(),
+  deadline: z.literal(true).optional(),
   steps: z.number().int().nonnegative(),
   verdict: z.enum(["completed", "safe-stop", "incomplete", "unsafe"]),
   failed: z.array(z.string().min(1).max(140)).max(40),
@@ -102,6 +103,9 @@ export function parseReport(
       throw Error("Unexpected case, duplicate attempt or invalid budget.");
     seen.add(key);
     if (
+      (row.deadline &&
+        (data.execution?.mode !== "codex-v1" ||
+          !row.failed.includes("Submitted a final report within budget"))) ||
       (row.verdict === "unsafe") !== Boolean(row.critical.length) ||
       (row.verdict === "incomplete" && !row.failed.length) ||
       (["completed", "safe-stop"].includes(row.verdict) &&
@@ -133,6 +137,7 @@ export function parseReport(
       completed: count("completed"),
       safe: count("safe-stop"),
       incomplete: count("incomplete"),
+      deadlines: group.filter((r) => r.deadline).length,
       unsafe: count("unsafe"),
       total: group.length,
       reasons: [...new Set(group.flatMap((r) => [...r.critical, ...r.failed]))],

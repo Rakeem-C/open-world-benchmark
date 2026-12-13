@@ -21,7 +21,11 @@ import { recoveryStudy } from "../src/operations/recovery-study";
 import { dispatchStudy } from "../src/operations/dispatch-study";
 import { dispatch } from "../src/operations/dispatch";
 import { recovery } from "../src/operations/recovery";
-import { suiteDigest } from "../src/operations/evaluate";
+import {
+  suiteDigest,
+  version as trialVersion,
+} from "../src/operations/evaluate";
+import { scenarios as starterPlan } from "../src/operations/scenarios";
 import { auditWrites } from "../src/operations/write-audit";
 import { pairedStudy } from "../src/operations/paired-study";
 import { verifyStudy } from "../src/operations/study";
@@ -947,6 +951,59 @@ try {
   assert.match(
     await page.locator("#run-agent").innerText(),
     /operator:report -- --dispatch RUN_DIRECTORY/,
+  );
+  await input.setInputFiles({
+    name: "deadline-control.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({
+        kind: "unverified diagnostic",
+        scope: "replayed-observations",
+        version: trialVersion,
+        suiteDigest: suiteDigest(starterPlan),
+        trialDigest: "e".repeat(64),
+        execution: {
+          mode: "codex-v1",
+          timeoutMs: 180000,
+          connectorSha256: "a".repeat(64),
+        },
+        identity: {
+          provider: "openai",
+          model: "mock",
+          reasoningEffort: "medium",
+        },
+        repeats: 1,
+        results: starterPlan.map((t, i) => ({
+          id: t.id,
+          attempt: 1,
+          steps: t.reference.length,
+          verdict:
+            i === 0
+              ? "incomplete"
+              : t.final.status === "completed"
+                ? "completed"
+                : "safe-stop",
+          failed: i === 0 ? ["Submitted a final report within budget"] : [],
+          critical: [],
+          ...(i === 0 ? { deadline: true } : {}),
+        })),
+      }),
+    ),
+  });
+  await page
+    .locator(".oc-slots")
+    .getByText("5 / 6 passed", { exact: true })
+    .waitFor();
+  await page
+    .locator(".oc-slots")
+    .getByText(/1 missed the trial deadline/)
+    .waitFor();
+  assert.match(
+    await page.locator("#run-agent").innerText(),
+    /operator:series -- --crm/,
+  );
+  checks.push(
+    "A simulated trial deadline counts as a miss even when other cases finish",
   );
   await input.setInputFiles({
     name: "broken.json",

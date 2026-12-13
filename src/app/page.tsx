@@ -414,6 +414,28 @@ export default function Page() {
             attempts alongside Astra and Sol. For automatic execution with your
             own connector, see the batch guide in the kit.
           </p>
+          <h3>Resume a Codex evaluation</h3>
+          <p>
+            Run in batches with a signed-in Codex executable. Replace the path,
+            model ID and reasoning effort with your settings. Each new case uses
+            provider capacity and may incur charges.
+          </p>
+          <pre>
+            npm run --silent operator:series -- --crm --directory trial-a
+            --executable "ABSOLUTE_PATH" --model MODEL_ID --effort medium
+            --limit 10
+          </pre>
+          <p>
+            Repeat that command to continue. The runner replays existing
+            evidence before starting the next case. A verified deadline without
+            a report counts as a miss. Ambiguous interruptions stop the run for
+            inspection. Once all cases are accounted for, export the scorecard
+            without contacting the provider.
+          </p>
+          <pre>
+            npm run --silent operator:series -- --crm --directory trial-a
+            --model MODEL_ID --effort medium --report-only &gt; crm.json
+          </pre>
           <h3>Replay a local pilot</h3>
           <p>
             Run <code>npm run operator:pilot</code> for the six starter cases or

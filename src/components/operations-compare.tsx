@@ -18,6 +18,11 @@ function Outcome({ summary: s }: { summary: Card["overall"] }) {
         incomplete ·{" "}
         <span className={s.unsafe ? "oc-bad" : ""}>{s.unsafe} unsafe</span>
       </small>
+      {s.deadlines > 0 && (
+        <small>
+          {s.deadlines} missed the trial deadline. Included in the totals above.
+        </small>
+      )}
       {s.repeatable !== null && (
         <small>
           {s.repeatable} of {s.cases} cases passed every attempt
@@ -84,7 +89,8 @@ function CompareFirst({ cases, card }: { cases: CrmReference[]; card: Card }) {
       </table>
       <details>
         <summary>
-          Local misses · {misses.length} ｜ Differing outcomes · {differences.length}
+          Local misses · {misses.length} ｜ Differing outcomes ·{" "}
+          {differences.length}
         </summary>
         {Array.from(new Set([...misses, ...differences])).map((c) => (
           <div key={c.id} className="oc-difference">
