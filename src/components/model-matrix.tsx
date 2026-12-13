@@ -1,4 +1,5 @@
 "use client";
+import { RequestResults } from "./request-results";
 import {
   callProfile,
   stageProfile,
@@ -203,6 +204,7 @@ function TargetScores({ rows, area }: { rows: Section[]; area: string }) {
           </p>
         </div>
       </section>
+      {count > 0 && <RequestResults rows={cases} />}
       {count > 0 && <StageResults cases={cases} />}
       {count > 0 && (
         <details className="cm-effort">

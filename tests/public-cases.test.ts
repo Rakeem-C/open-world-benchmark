@@ -135,3 +135,43 @@ test("public stage scores include every miss, separately retaining unsubmitted a
   );
   assert.equal(stageProfile(selectCases(all, 8, "").cases)[1].passed, 26);
 });
+
+import { requestGroups } from "../src/components/request-groups";
+test("matching requests need every variant and both outcomes, even after filtering", () => {
+  for (const [min, total, count, scores] of [
+    [0, 50, 12, [10, 11]],
+    [4, 42, 8, [7, 7]],
+    [8, 14, 3, [3, 2]],
+  ] as const) {
+    const g = requestGroups(
+      all.filter((c) => c.writes >= min),
+      2,
+    );
+    assert.equal(g.total, total);
+    assert.equal(g.groups.length, count);
+    assert.deepEqual(g.scores, scores);
+  }
+  const partial = requestGroups(
+    all.filter((r) => r.id !== "RNL-01"),
+    2,
+  );
+  assert.deepEqual(partial.scores, [9, 11]);
+  assert.equal(partial.groups.length, 11);
+  assert.equal(
+    requestGroups(
+      all.filter((c) => c.expected === "completed"),
+      2,
+    ).total,
+    0,
+  );
+  assert.throws(() => requestGroups([...all, all[0]], 2));
+  assert.throws(() => requestGroups(all, 3));
+  const constant = requestGroups(
+    all.map((c) => ({
+      ...c,
+      passes: [c.expected === "completed", c.expected === "safe-stop"],
+    })),
+    2,
+  );
+  assert.deepEqual(constant.scores, [0, 0]);
+});

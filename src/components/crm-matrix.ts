@@ -283,6 +283,8 @@ export function matchCases(rows: Row[][]) {
     return {
       id: target.id,
       title: task.title,
+      variants: plan.filter((other) => other.request === task.request).length,
+      requestGroup: plan.find((other) => other.request === task.request)!.id,
       calls,
       budget: task.budget,
       writes: target.count,

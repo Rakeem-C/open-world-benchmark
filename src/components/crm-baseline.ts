@@ -1,5 +1,7 @@
 import type { CaseInfo, parseReport } from "../operations/import-report";
 export type CrmReference = CaseInfo & {
+  requestGroup: string;
+  variants: number;
   writes: number;
   link: string;
   passes: boolean[];

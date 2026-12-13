@@ -65,6 +65,8 @@ export default function Page() {
         writes: c.writes,
         link: c.link,
         passes: c.passes,
+        requestGroup: c.requestGroup,
+        variants: c.variants,
       };
     }),
   };

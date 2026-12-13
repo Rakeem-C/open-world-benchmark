@@ -104,6 +104,12 @@ try {
     await decision.locator(".cm-joint").innerText(),
     "Both passed 99 · Astra only 3 · Sol only 4 · Neither 0",
   );
+  const flips = decision.locator(".cm-switch");
+  await flips.locator("summary").click();
+  assert.match(await flips.innerText(), /Astra 10\/12 · Sol 11\/12/);
+  assert.equal(await flips.locator(":scope > div").count(), 12);
+  assert.match(await flips.innerText(), /Sol missed RNL-01, RNL-02, RNL-06/);
+  await flips.locator("summary").click();
   const stages = decision.locator(".cm-stages");
   await stages.locator("summary").click();
   const stageScores = () => stages.locator("td").allTextContents();
@@ -1093,7 +1099,11 @@ try {
         "13/14",
         "14/14",
       ]);
-      await panel.locator("summary").click();
+      assert.match(
+        await panel.locator(".cm-switch summary").innerText(),
+        /Astra 3\/3 · Sol 2\/3/,
+      );
+      await panel.locator("summary").last().click();
       assert.equal(
         await panel.locator(".oc-difference").count(),
         deep.filter(

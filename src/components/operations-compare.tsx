@@ -1,4 +1,5 @@
 "use client";
+import { RequestResults } from "./request-results";
 import { firstComparison, type CrmReference } from "./crm-baseline";
 import { useState, useRef } from "react";
 import { parseReport, type CaseInfo } from "../operations/import-report";
@@ -43,7 +44,7 @@ function Outcome({ summary: s }: { summary: Card["overall"] }) {
 }
 function CompareFirst({ cases, card }: { cases: CrmReference[]; card: Card }) {
   const [minimum, setMinimum] = useState(0);
-  const { metrics, differences, misses } = firstComparison(
+  const { rows, metrics, differences, misses } = firstComparison(
     cases,
     card.first,
     minimum,
@@ -87,6 +88,10 @@ function CompareFirst({ cases, card }: { cases: CrmReference[]; card: Card }) {
           ))}
         </tbody>
       </table>
+      <RequestResults
+        local
+        rows={rows.map((r) => ({ ...r, passes: r.passed }))}
+      />
       <details>
         <summary>
           Local misses · {misses.length} ｜ Differing outcomes ·{" "}
