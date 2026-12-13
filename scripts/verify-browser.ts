@@ -138,6 +138,14 @@ try {
     "full",
   );
   const section = page.locator("#workflow-study");
+  const coverage = section.locator("#write-coverage");
+  assert.deepEqual(await coverage.locator(".write-bands b").allTextContents(),
+    ["6/6", "6/6", "5/5", "5/5", "28/28", "28/28", "11/11", "11/11"]);
+  await coverage.locator("summary").click();
+  assert.equal(await coverage.locator("a").count(), 11);
+  assert.equal(await coverage.locator("a").first().getAttribute("href"), "#trace-OPS-04-0");
+  await coverage.locator("summary").click();
+  checks.push("Reference write counts separate no-write cases from 11 multi-write cases with replay links");
   assert.equal(await section.locator("details.ws-group").count(), 7);
   assert.equal(await section.locator(".ws-case").count(), 50);
   const observed = await section

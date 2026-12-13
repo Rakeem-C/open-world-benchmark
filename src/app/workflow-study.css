@@ -311,3 +311,31 @@
     padding: 14px;
   }
 }
+
+.write-coverage {
+  border-block: 1px solid var(--ws-border);
+  margin-block: 24px;
+  padding-block: 20px;
+  scroll-margin-top: 96px;
+}
+.write-bands {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(205px,100%), 1fr));
+  gap: 10px;
+}
+.write-bands > div {
+  padding: 15px;
+  background: #f0f6f3;
+  border-radius: 10px;
+}
+.write-coverage small { display: block; color: #465d56; font-size: 12px; }
+.write-bands > div > div, .write-coverage details > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin-top: 9px;
+  font-size: 14px;
+}
+.write-coverage summary, .write-coverage a { color: #07664c; cursor: pointer; }
+.write-coverage summary { font-weight: 600; }
