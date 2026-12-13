@@ -277,7 +277,63 @@ try {
   await p.locator(".tx-method>summary").click();
   await fit(p);
   check("Three crews, protected visits and net gain in the explorer");
+  await p.locator(".tx-method>summary").click();
+  await p.getByRole("link", { name: "Compare tool use", exact: false }).click();
+  await expect(
+    p.getByRole("heading", { name: "Where did the extra calls go?" }),
+  ).toBeVisible();
+  await expect(p.locator(".ops-modes a").first()).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  const scope = p.getByRole("combobox", { name: "Workflow and round" });
+  await expect(scope).toBeEnabled();
+  const allowance = p.getByRole("slider", {
+    name: "Calls above each reference plan",
+  });
+  const counts = p.locator(".cu-numbers strong");
+  const totals = p.locator(".cu-match tbody tr").first().locator("td");
+  await expect(counts).toHaveText(["28", "30"]);
+  await expect(totals).toHaveText(["4,693", "4,824"]);
+  await expect(p.locator(".cu-match tbody tr").nth(2).locator("td")).toHaveText(
+    ["596", "737"],
+  );
+  await fit(p);
+  await p.screenshot({ path: join(output, "tool-use.png"), fullPage: true });
+  await allowance.press("ArrowRight");
+  await allowance.press("ArrowRight");
+  await expect(counts).toHaveText(["67", "36"]);
+  await expect(totals).toHaveText(["4,693", "4,824"]);
+  await control(p, "Show all");
+  await expect(counts).toHaveText(["76", "75"]);
+  await control(p, "Reset");
+  await expect(counts).toHaveText(["28", "30"]);
+  await p.locator(".cu-list summary").click();
+  const scopeRows = p.locator(".cu-list tbody tr");
+  await expect(scopeRows).toHaveCount(76);
+  await expect(scopeRows.filter({ hasText: "FLD-08" })).toContainText("Miss");
+  await scope.selectOption("Renewal desk");
+  await expect(totals).toHaveText(["607", "595"]);
+  await expect(scopeRows).toHaveCount(12);
+  await scope.selectOption("repeat");
+  await expect(counts).toHaveText(["15", "7"]);
+  await expect(totals).toHaveText(["1,054", "1,146"]);
+  await expect(scopeRows).toHaveCount(24);
+  await expect(
+    p.getByRole("link", { name: "JSON for FLD-08, run 3" }),
+  ).toHaveAttribute("href", "/workflows/replay/FLD-08-r3");
+  await scope.selectOption("repeat3");
+  await expect(scopeRows).toHaveCount(12);
+  await scopeRows
+    .first()
+    .getByRole("link", { name: "FLD-01", exact: true })
+    .click();
+  await expect(p.locator(".tx-code")).toContainText("FLD-01");
+  check(
+    "Case-adjusted call curve, matched successes, renewal calls and distinct repeat traces",
+  );
   for (const name of [
+    "crm-tool-use.csv",
     "crm-workflow-trials.csv",
     "crm-dispatch-rounds.csv",
     "crm-shift-diagnostics.json",
@@ -312,7 +368,9 @@ try {
       (m: { outcome: { passed: boolean } }) => m.outcome.passed,
     ),
   );
-  check("Both CSVs, downloadable evidence, kit, known replay and 404 response");
+  check(
+    "Three CSVs, downloadable evidence, kit, known replay and 404 response",
+  );
   const narrow = await browser.newPage({
     viewport: { width: 390, height: 844 },
     hasTouch: true,
@@ -352,6 +410,31 @@ try {
   check(
     "Mobile navigation, reports, expanded receipts and widths from 320 to 1440 pixels",
   );
+  await first(narrow, "/#completion-window");
+  await narrow
+    .locator("#completion-window")
+    .getByRole("link", { name: "Compare calls by workflow" })
+    .click();
+  await expect(narrow.locator(".cu-filter select")).toBeEnabled();
+  await narrow.locator(".cu-list summary").click();
+  await narrow.locator(".cu-filter select").selectOption("repeat2");
+  await expect(narrow.locator(".cu-numbers strong")).toHaveText(["6", "3"]);
+  for (const width of [320, 360, 390, 768, 1024]) {
+    await narrow.setViewportSize({ width, height: 844 });
+    await fit(narrow);
+  }
+  await narrow.setViewportSize({ width: 390, height: 844 });
+  await narrow.locator(".cu-filter select").selectOption("all");
+  await narrow.locator(".cu-list summary").click();
+  await narrow.evaluate(() =>
+    globalThis.scrollTo({ top: 0, behavior: "instant" }),
+  );
+  await expect(narrow.locator(".cu-filter select")).toBeInViewport();
+  await narrow.screenshot({
+    path: join(output, "mobile-calls.png"),
+    fullPage: true,
+  });
+  check("Call comparison link and expanded round table fit small screens");
   assert.deepEqual(errors, []);
   await writeFile(
     join(output, "workflow-browser.json"),

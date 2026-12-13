@@ -728,6 +728,7 @@ function Method({ overview: o }: { overview: Overview }) {
         local replay and have no independent provider signature.
       </p>
       <div className="tx-downloads">
+        <a href="/workflows/calls">Compare tool use →</a>
         {[
           "field-plan",
           "field-controls",
@@ -824,7 +825,10 @@ export function TrialExplorer({
       <div className="tx-heading">
         <div>
           <div className="fw-eyebrow">
-            Open World Bench <span>{cases.length} paired CRM cases</span>
+            Open World Bench{" "}
+            <span>
+              {cases.length} CRM cases in {cases.length / 2} pairs
+            </span>
           </div>
           <h1>Trial explorer</h1>
           <p>

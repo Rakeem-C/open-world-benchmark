@@ -41,6 +41,7 @@ $files+=@('src/operations/workflow-window.ts','src/operations/workflow-evidence.
 $files+=@('tests/desk-routing.test.ts','tests/region.test.ts','tests/region-routing.test.ts','tests/field.test.ts','tests/field-dispatch.test.ts')
 $files+=@('tests/field-leads.test.ts','tests/field-renewal.test.ts','tests/field-rollout.test.ts','tests/shift-interruptions.test.ts','tests/call-study.test.ts')
 $files+=@('tests/workflow-evidence.test.ts','tests/dispatch-repeats.test.ts')
+$files+=@('src/operations/usage-window.ts','src/operations/tool-profile.ts','tests/tool-profile.test.ts','public/crm-tool-use.csv')
 if(($files|Sort-Object -Unique).Count -ne $files.Count){throw 'Duplicate kit entry'}
 Add-Type -AssemblyName System.IO.Compression
 $public=New-Item -ItemType Directory -Path (Join-Path $root 'public') -Force

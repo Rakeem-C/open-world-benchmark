@@ -14,6 +14,8 @@ Start with the [comparison](https://open-world-benchmark.vercel.app/), the [case
 
 Each column counts complete first-attempt passes including justified stops. Both models ran at medium reasoning effort. Only one dispatch decision differed. The [follow-up](public/crm-dispatch-rounds.csv) tests consistency on the same cases. The [shift diagnostic](docs/field-operations.md#why-the-shift-runner-rejected-calls) separately examines the rejected finish calls. None of the follow-up attempts changes a primary score.
 
+[Compare the tool calls](https://open-world-benchmark.vercel.app/workflows/calls) made to achieve the same outcome. The [call breakdown](public/crm-tool-use.csv) separates first inspections, changed and unchanged reads, searches, writes and delivery checks in 200 runs. The [method](docs/field-operations.md#tool-use-at-comparable-outcomes) explains why some unchanged reads are essential.
+
 Install dependencies with `npm ci` and run `npm run --silent operator:verify-workflows` to replay all 296 new sessions locally. This command has no model dependency. [Run your own operator](docs/operator-codex.md#launch-and-verify-the-expanded-workflow-studies) for a separate test. The commercial terms, recipients and effects in these studies are synthetic.
 
 ## Try a workflow

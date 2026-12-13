@@ -231,6 +231,9 @@ export function WorkflowWindow({ series }: { series: Observation[][] }) {
           ? "These locally measured times include startup and concurrent work. They cannot predict production latency."
           : "Calls include reads, writes, waits and delivery checks. A valid finish is free."}
       </p>
+      <a className="fw-inline" href="/workflows/calls">
+        Compare calls by workflow <span aria-hidden="true">→</span>
+      </a>
     </section>
   );
 }

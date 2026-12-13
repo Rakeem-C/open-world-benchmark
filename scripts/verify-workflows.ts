@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { strict as assert } from "node:assert";
 import { createHash } from "node:crypto";
+import { usagePairs, usageCsv } from "../src/operations/tool-profile";
 import { callStudy } from "../src/operations/call-study";
 import { field } from "../src/operations/field";
 import { desk, region } from "../src/operations/desk";
@@ -56,6 +57,8 @@ try {
   const data = trialArtifacts(f, d, g, clocks);
   const repeats = dispatchRepeats(f, repeat2, repeat3);
   const study = callStudy(diagnostics);
+  const usage = usagePairs(f, d, g, repeat2, repeat3);
+  assert.equal(usageCsv(usage), file("tool-use.csv"));
   assert.equal(studiesCsv(data), file("workflow-trials.csv"));
   assert.equal(repeatsCsv(repeats), file("dispatch-rounds.csv"));
   const initial = new Set(
@@ -85,7 +88,7 @@ try {
   console.log(
     "Verified",
     records.size,
-    "separate recorded sessions and both CSV downloads.",
+    "separate recorded sessions and all three CSV downloads.",
   );
   for (const [i, m] of data.workflow.models.entries()) {
     const { provider, model, reasoningEffort } = m.identity;
