@@ -171,3 +171,9 @@ npm run --silent operator:report -- --judgment RUN_DIRECTORY
 ```
 
 Prepare the offline runtime as described in `docs/operator-batch.md` before running the batch. Use a separate output directory for each run. Report scripted controls separately from model results.
+
+## Repeated decisions
+
+Run `node --import tsx scripts/verify-repeats.ts` to replay 36 public judgment trials, verify the arithmetic of 36 private trials and print paired results. Each attempt counts once. Three rounds of two cases produce six attempts per workflow and model. A paired pass requires both outcomes. A workflow is consistent here only if all six attempts passed.
+
+The first public round remains in the main public task rates. The two further rounds ran concurrently in forward and reverse order, using fresh sessions with the original 180-second deadline. Timing can reflect service load. The cases were fixed, so a repeat measures consistency on the same inputs. Private CRM fixtures are withheld. Private totals depend on published summaries and cannot be independently replayed here.

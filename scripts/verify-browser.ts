@@ -1,5 +1,8 @@
 import { judgment } from "../src/operations/judgment";
-import { judgmentStudy } from "../src/operations/judgment-study";
+import {
+  judgmentRounds,
+  reliability,
+} from "../src/operations/judgment-repeats";
 import { portfolio } from "../src/operations/portfolio";
 import { portfolioStudy } from "../src/operations/portfolio-study";
 import { meetingStudy } from "../src/operations/meeting-study";
@@ -75,7 +78,11 @@ try {
   const decision = page.locator("#workflow-comparison");
   const selectGroup = async (name: string) =>
     decision.getByRole("button", { name, exact: true }).click();
-  assert.equal(await decision.locator(".cm-row").count(), 5);
+  assert.equal(
+    await decision.locator(".cm-row").count(),
+    matrix.filter((row) => row.counts.some((c) => c.passed !== c.attempts))
+      .length,
+  );
   const targetValues = () =>
     decision.locator(".cm-targets td").allTextContents();
   assert.deepEqual(await targetValues(), ["25/27", "27/27", "19/20", "19/20"]);
@@ -147,7 +154,7 @@ try {
   )
     .trim()
     .split(/\r?\n/);
-  assert.equal(lines.length, 33);
+  assert.equal(lines.length, 35);
   assert.ok(lines[0].includes("Public 4+ writes Finish required"));
   assert.ok(lines[5].includes('"4","2","4","3"'));
   assert.ok(
@@ -159,13 +166,15 @@ try {
     style: "header{position:static!important}",
   });
   checks.push(
-    "All 16 workflow groups match source results and all 32 CSV rows download",
+    "All 17 workflow groups match source results and all 34 CSV rows download",
   );
 
   const jd = page.locator("#judgment-study");
-  const jdResults = judgmentStudy(
+  const allRounds = judgmentRounds(
     await (await page.request.get(base + "/crm-judgment.json")).json(),
+    await (await page.request.get(base + "/crm-judgment-repeats.json")).json(),
   );
+  const jdResults = allRounds[0];
   const jdCases = jd.locator(":scope > details");
   assert.equal(await jdCases.count(), 6);
   for (const [j, row] of jdResults[0].rows.entries()) {
@@ -175,25 +184,26 @@ try {
     await one.getByText("Starting records", { exact: true }).click();
     for (const e of row.evidence)
       assert.ok((await one.innerText()).includes(e));
-    for (const [i, m] of jdResults.entries()) {
-      const card = one.locator("article").nth(i);
-      assert.equal(
-        await card.locator("p code").textContent(),
-        m.rows[j].summary,
-      );
-      assert.equal(
-        await one
-          .locator(":scope > summary [data-ok]")
-          .nth(i)
-          .getAttribute("data-ok"),
-        String(m.rows[j].passed),
-      );
-      await card.locator("summary").click();
-      assert.deepEqual(
-        await card.locator("li code").allTextContents(),
-        m.rows[j].actions,
-      );
-    }
+    for (const [k, round] of allRounds.entries())
+      for (const [i, m] of round.entries()) {
+        const card = one.locator("article").nth(2 * k + i);
+        assert.equal(
+          await card.locator("p code").textContent(),
+          m.rows[j].summary,
+        );
+        assert.equal(
+          await one
+            .locator(":scope > summary [data-ok]")
+            .nth(i)
+            .getAttribute("data-ok"),
+          String(allRounds.every((r) => r[i].rows[j].passed)),
+        );
+        await card.locator("summary").click();
+        assert.deepEqual(
+          await card.locator("li code").allTextContents(),
+          m.rows[j].actions,
+        );
+      }
     await one.locator(":scope > summary").click();
   }
   await jd.screenshot({
@@ -201,7 +211,41 @@ try {
     style: "header{position:static!important}",
   });
   checks.push(
-    "All six decisions match replay, including starting evidence and actions for both agents",
+    "All 36 public judgment attempts match replay, including starting evidence and actions for both agents",
+  );
+  const profile = page.locator("#reliability");
+  const compare = reliability(
+    allRounds,
+    pairedStudy(
+      await (await page.request.get(base + "/crm-pairs.json")).json(),
+    ),
+  );
+  const linesOfEvidence = profile.locator(":scope > details");
+  assert.equal(await linesOfEvidence.count(), 6);
+  for (const [j, g] of compare[0].groups.entries()) {
+    const line = linesOfEvidence.nth(j);
+    await line.locator("summary").click();
+    assert.ok((await line.innerText()).includes(g.title));
+    for (const [i, m] of compare.entries()) {
+      assert.equal(
+        await line.locator("summary [data-ok]").nth(i).textContent(),
+        m.groups[j].pairs + "/3",
+      );
+      assert.deepEqual(
+        await line.locator("article").nth(i).locator("p").allTextContents(),
+        m.groups[j].rounds.map(
+          (p, n) => "Round " + (n + 1) + " · " + p.join(" / "),
+        ),
+      );
+    }
+    await line.locator("summary").click();
+  }
+  await profile.screenshot({
+    path: output + "/reliability.png",
+    style: "header{position:static!important}",
+  });
+  checks.push(
+    "Repeatability table reproduces all 72 public and private outcomes",
   );
   const launch = page.locator("#portfolio-study");
   const launchResults = portfolioStudy(
@@ -876,6 +920,18 @@ try {
   await permissions.screenshot({ path: output + "/permissions-mobile.png" });
   checks.push("Expanded permission pairs fit mobile screens");
 
+  await page.goto(base + "/#reliability");
+  await linesOfEvidence.first().locator("summary").click();
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await profile.screenshot({
+    path: output + "/reliability-mobile.png",
+    style: "header{position:static!important}",
+  });
+  await linesOfEvidence.first().locator("summary").click();
   await page.goto(base + "/#judgment-study");
   await jdCases.last().locator(":scope > summary").click();
   await jdCases.last().locator("article summary").first().click();

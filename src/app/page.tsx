@@ -1,3 +1,4 @@
+import { ReliabilityPanel } from "../components/reliability-panel";
 import { judgment } from "../operations/judgment";
 import { JudgmentPanel } from "../components/judgment-panel";
 import { portfolio } from "../operations/portfolio";
@@ -59,8 +60,8 @@ export default function Page() {
           <a className="ops-run" href="#dispatch-study">
             View scheduling trials <span aria-hidden="true">↓</span>
           </a>
-          <a className="ops-run" href="#judgment-study">
-            Judgment trials <span aria-hidden="true">↓</span>
+          <a className="ops-run" href="#reliability">
+            Repeatability <span aria-hidden="true">↓</span>
           </a>
           <a className="ops-run" href="#portfolio-study">
             Plan a launch <span aria-hidden="true">↓</span>
@@ -80,6 +81,7 @@ export default function Page() {
         </div>
       </div>
       <ModelMatrix rows={matrix} />
+      <ReliabilityPanel />
       <JudgmentPanel />
       <PortfolioPanel
         models={portfolioResults}

@@ -18,6 +18,7 @@ $files+=@('src/operations/portfolio.ts','tests/portfolio-cli.test.ts')
 $files+=@('src/operations/portfolio-solver.ts','src/operations/portfolio-study.ts','scripts/verify-portfolio.ts','tests/portfolio.test.ts','tests/portfolio-study.test.ts','public/crm-portfolio.json')
 $files+=@('src/operations/judgment.ts','tests/judgment-cli.test.ts')
 $files+=@('src/operations/judgment-study.ts','tests/judgment-study.test.ts','scripts/verify-judgment.ts','tests/judgment.test.ts','public/crm-judgment.json')
+$files+=@('src/operations/judgment-repeats.ts','tests/judgment-repeats.test.ts','src/operations/paired-study.ts','public/crm-pairs.json','public/crm-judgment-repeats.json','scripts/verify-repeats.ts')
 Add-Type -AssemblyName System.IO.Compression
 $public=New-Item -ItemType Directory -Path (Join-Path $root 'public') -Force
 $target=Join-Path $public.FullName 'open-world-operator.zip'

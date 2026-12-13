@@ -1,5 +1,7 @@
+import { judgmentRounds, reliability } from "../operations/judgment-repeats";
+import additional from "../../public/crm-judgment-repeats.json";
 import { judgment } from "../operations/judgment";
-import { judgmentStudy } from "../operations/judgment-study";
+
 import judgmentData from "../../public/crm-judgment.json";
 import { portfolio } from "../operations/portfolio";
 import { portfolioStudy } from "../operations/portfolio-study";
@@ -60,10 +62,12 @@ import queueData from "../../public/crm-queue.json";
 import dispatchData from "../../public/crm-dispatch.json";
 import recoveryData from "../../public/crm-recovery.json";
 
-export const judgmentResults = judgmentStudy(judgmentData);
+export const rounds = judgmentRounds(judgmentData, additional);
+export const judgmentResults = rounds[0];
 export const portfolioResults = portfolioStudy(portfolioData);
 export const meetingResults = meetingStudy(meetingData);
 export const repeated = pairedStudy(privateData);
+export const consistencyResults = reliability(rounds, repeated);
 export const flexible = queueStudy(queueData);
 export const strict = dispatchStudy(dispatchData);
 export const recoveryResults = recoveryStudy(recoveryData);
@@ -172,7 +176,10 @@ function buildMatrix() {
       link,
       note,
       counts: rows.map(countOutcomes),
-      targets: source === "crm-pairs" ? null : rows.map(scoreTargets),
+      targets:
+        source === "crm-pairs" || source === "crm-judgment-repeats"
+          ? null
+          : rows.map(scoreTargets),
       source,
     });
   }
@@ -270,9 +277,18 @@ function buildMatrix() {
     "Sales & onboarding",
     "Public · 3 pairs × 2 versions",
     "judgment-study",
-    "Astra made the correct saved edits for the voided contract but timed out before reporting the hold. Verify the existing deal and reminder before retrying.",
+    "On the voided contract, Astra saved the correct edits in all three rounds. It timed out before reporting the hold in round one. Check the existing deal and reminder before retrying.",
     "crm-judgment",
     judgmentResults.map((m) => m.rows),
+  );
+  add(
+    "Judgment · additional trials",
+    "Sales & onboarding",
+    "Public · 6 cases × 2 more runs",
+    "judgment-study",
+    "Read all three attempts together to identify intermittent misses. Only the first round enters the public task rates.",
+    "crm-judgment-repeats",
+    judgmentResults.map((_, i) => rounds.slice(1).flatMap((r) => r[i].rows)),
   );
   for (const workflow of new Set(
     published.models[0].rows.map((r) => r.workflow),

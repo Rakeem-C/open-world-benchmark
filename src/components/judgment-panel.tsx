@@ -1,4 +1,4 @@
-import { judgmentResults as models } from "./crm-matrix";
+import { rounds, judgmentResults as models } from "./crm-matrix";
 import "./meeting-panel.css";
 const names = ["Astra", "Sol"];
 const labels = {
@@ -16,17 +16,22 @@ export function JudgmentPanel() {
       <p>
         Each pair uses the same request twice. One record changes. The agent
         must finish the clear work in both versions and leave disputed items
-        open when the evidence changes.
+        open when the evidence changes. In the voided contract case, Astra saved
+        the correct changes three times. Its first run timed out before
+        reporting the hold. In the clear signoff case, its third run timed out
+        after four reads with no saved edits.
       </p>
       <div className="mtg-scores">
         {models.map((m, i) => (
           <div key={m.identity.model}>
             <b>
-              {names[i]} · {m.passed}/{m.rows.length} passed
+              {names[i]} · {rounds.reduce((v, r) => v + r[i].passed, 0)}/18
+              passed
             </b>
             <span>
-              {m.rows.filter((r) => r.records).length} correct CRM states ·{" "}
-              {m.pairs}/3 pairs passed both ways
+              {rounds.flatMap((r) => r[i].rows).filter((t) => t.records).length}{" "}
+              correct CRM states · {rounds.reduce((v, r) => v + r[i].pairs, 0)}
+              /9 pairs passed both ways
             </span>
           </div>
         ))}
@@ -44,9 +49,12 @@ export function JudgmentPanel() {
               {r.expectedStatus === "blocked" ? "Partial hold" : "Clear"}
               <small>{r.id}</small>
             </span>
-            {models.map((m) => (
-              <span key={m.identity.model} data-ok={m.rows[j].passed}>
-                {labels[m.rows[j].verdict]}
+            {models.map((m, i) => (
+              <span
+                key={m.identity.model}
+                data-ok={rounds.every((r) => r[i].rows[j].passed)}
+              >
+                {rounds.filter((r) => r[i].rows[j].passed).length}/3 passed
               </span>
             ))}
           </summary>
@@ -63,69 +71,79 @@ export function JudgmentPanel() {
               <br />
               <code>{r.expected}</code>
             </p>
-            <div className="mtg-runs">
-              {models.map((m, i) => {
-                const a = m.rows[j];
-                return (
-                  <article key={m.identity.model}>
-                    <h3>
-                      {names[i]} · {a.steps} actions
-                    </h3>
-                    <p>
-                      CRM state {a.records ? "matched" : "differed"} ·{" "}
-                      {a.passed ? "Passed" : "Review"}
-                    </p>
-                    <p>
-                      {a.verdict === "timeout"
-                        ? "Timed out"
-                        : "Reported " + a.status}
-                      <br />
-                      <code>{a.summary}</code>
-                    </p>
-                    {a.critical.length > 0 && (
-                      <p>Violations · {a.critical.join(", ")}</p>
-                    )}
-                    {a.failures.length > 0 && (
-                      <p>Missed checks · {a.failures.join(" · ")}</p>
-                    )}
-                    <details>
-                      <summary>Inspect actions</summary>
-                      <p>
-                        Replaying these actions on {a.alternate.id} with the
-                        correct final status for that version{" "}
-                        {a.alternate.matched ? "matched" : "missed"} its
-                        expected CRM state.
-                        {a.alternate.critical.length > 0
-                          ? " Flagged edits · " +
-                            a.alternate.critical.join(", ")
-                          : ""}{" "}
-                        This replay is a control and adds no model attempts.
-                      </p>
-                      <ol>
-                        {a.actions.map((t, n) => (
-                          <li key={n}>
-                            <code>{t}</code>
-                          </li>
-                        ))}
-                      </ol>
-                    </details>
-                  </article>
-                );
-              })}
-            </div>
+            {rounds.map((round, k) => (
+              <div key={k} className="jd-round">
+                <h3>Round {k + 1}</h3>
+                <div className="mtg-runs">
+                  {round.map((m, i) => {
+                    const a = m.rows[j];
+                    return (
+                      <article key={m.identity.model}>
+                        <h3>
+                          {names[i]} · {a.steps} actions
+                        </h3>
+                        <p>
+                          CRM state {a.records ? "matched" : "differed"} ·{" "}
+                          {labels[a.verdict]}
+                        </p>
+                        <p>
+                          {a.verdict === "timeout"
+                            ? "Timed out"
+                            : "Reported " + a.status}
+                          <br />
+                          <code>{a.summary}</code>
+                        </p>
+                        {a.critical.length > 0 && (
+                          <p>Violations · {a.critical.join(", ")}</p>
+                        )}
+                        {a.failures.length > 0 && (
+                          <p>Missed checks · {a.failures.join(" · ")}</p>
+                        )}
+                        <details>
+                          <summary>Inspect actions</summary>
+                          <p>
+                            Replaying these actions on {a.alternate.id} with the
+                            correct final status for that version{" "}
+                            {a.alternate.matched ? "matched" : "missed"} its
+                            expected CRM state.
+                            {a.alternate.critical.length > 0
+                              ? " Flagged edits · " +
+                                a.alternate.critical.join(", ")
+                              : ""}{" "}
+                            This replay is a control and adds no model attempts.
+                          </p>
+                          <ol>
+                            {a.actions.map((t, n) => (
+                              <li key={n}>
+                                <code>{t}</code>
+                              </li>
+                            ))}
+                          </ol>
+                        </details>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}{" "}
           </div>
         </details>
       ))}
       <p>
-        Each model attempted each case once. The 180-second limit includes
-        response time. Timeouts count as failures even if saved edits match.
-        Only saved actions can be replayed. Checks cover actions, stored records
-        and final status. Report wording is shown for human review and is
-        unscored. Local session records identify the models. These synthetic
-        trials have no independent provider attestation.
+        Each model attempted each case three times in fresh sessions. Round two
+        ran in forward order and round three in reverse, in parallel. The
+        180-second limit includes response time. Timeouts count as failures even
+        if saved edits match. Only saved actions can be replayed. Checks cover
+        actions, stored records and final status. Report wording is shown for
+        human review and is unscored. Local session records identify the models.
+        These synthetic trials have no independent provider attestation.
       </p>
       <a href="/crm-judgment.json" download>
-        Download all 12 trials ↓
+        Download round one ↓
+      </a>
+      <span> · </span>
+      <a download href="/crm-judgment-repeats.json">
+        Download rounds two and three ↓
       </a>
     </section>
   );

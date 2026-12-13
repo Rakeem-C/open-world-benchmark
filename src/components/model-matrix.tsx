@@ -284,9 +284,11 @@ export function ModelMatrix({ rows }: { rows: Section[] }) {
       </div>
       <small className="cm-foot">
         Each row uses its own rules and sample size. The six handoff replays are
-        counted once in the public results. Private cases expose outcome
-        summaries only, so the required-outcome table excludes them. These
-        samples do not establish an overall winner.
+        counted once in the public results. Additional judgment trials appear
+        only in the breakdown so each public case has equal weight in the table
+        above. Private cases expose outcome summaries only, so the
+        required-outcome table excludes them. These samples do not establish an
+        overall winner.
       </small>
     </section>
   );

@@ -7,7 +7,7 @@ import {
 } from "../src/components/crm-matrix";
 
 test("workflow comparison accounts for each published attempt once and keeps repeat designs separate", () => {
-  assert.equal(matrix.length, 16);
+  assert.equal(matrix.length, 17);
   assert.equal(new Set(matrix.map((s) => s.name)).size, matrix.length);
   for (const i of [0, 1]) {
     const bySource: Record<string, number> = {};
@@ -29,6 +29,7 @@ test("workflow comparison accounts for each published attempt once and keeps rep
       "crm-meeting": 8,
       "crm-portfolio": 6,
       "crm-judgment": 6,
+      "crm-judgment-repeats": 12,
     });
   }
   const review = matrix.filter((s) =>
@@ -36,7 +37,7 @@ test("workflow comparison accounts for each published attempt once and keeps rep
   );
   assert.deepEqual(
     review
-      .filter((s) => s.source !== "crm-judgment")
+      .filter((s) => !s.source.startsWith("crm-judgment"))
       .map((s) => s.counts.map((c) => [c.passed, c.attempts])),
     [
       [
@@ -94,7 +95,7 @@ test("reference bands separate execution from stops and keep failed attempts in 
     const sum = { totals: [0, 0, 0, 0], extended: [0, 0, 0, 0] };
     for (const row of matrix) {
       const scores = row.targets?.[i];
-      if (row.source === "crm-pairs") {
+      if (row.source === "crm-pairs" || row.source === "crm-judgment-repeats") {
         assert.equal(row.targets, null);
         continue;
       }
