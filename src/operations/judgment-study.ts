@@ -12,6 +12,7 @@ const trial = z.strictObject({
   digest: hash,
   actions: z.array(z.unknown()),
   timeout: z.boolean(),
+  exhausted: z.literal(true).optional(),
   final: z
     .strictObject({
       status: z.enum(["completed", "blocked", "pending"]),
@@ -51,7 +52,10 @@ export function replaySixCases<T extends object>(
     if (identity.model !== ["gpt-6.2-astra", "gpt-6.2-sol"][i])
       throw Error("Model order");
     const rows = cases.map(
-      ({ id, batch, binding, digest, actions, timeout, final }, j) => {
+      (
+        { id, batch, binding, digest, actions, timeout, exhausted, final },
+        j,
+      ) => {
         const task = plan[j],
           runId = batch + "/" + id;
         if (
@@ -59,7 +63,8 @@ export function replaySixCases<T extends object>(
           seen.has(runId) ||
           binding !== scenarioBinding(task) ||
           actions.length > task.budget ||
-          timeout !== (final === null)
+          (exhausted && (timeout || actions.length !== task.budget)) ||
+          (timeout || !!exhausted) !== (final === null)
         )
           throw Error("Invalid paired attempt");
         seen.add(runId);
@@ -67,7 +72,7 @@ export function replaySixCases<T extends object>(
           task,
           actions,
           final ?? { status: "pending", summary: "" },
-          !timeout,
+          !timeout && !exhausted,
         );
         const common = {
           version,
@@ -88,14 +93,16 @@ export function replaySixCases<T extends object>(
           : {
               ...common,
               kind: "local-unverified-pilot",
-              submitted: true,
+              submitted: !exhausted,
               report,
             };
         if (
           fingerprint(source) !== digest ||
           fingerprint(actions) !==
             fingerprint(report.events.map((e) => e.action)) ||
-          (!timeout && fingerprint(report.final) !== fingerprint(final))
+          (!timeout &&
+            !exhausted &&
+            fingerprint(report.final) !== fingerprint(final))
         )
           throw Error("Paired receipt mismatch");
         return {
@@ -103,9 +110,12 @@ export function replaySixCases<T extends object>(
           steps: report.steps,
           passed: report.passed,
           verdict: timeout ? ("timeout" as const) : report.verdict,
-          summary: timeout
-            ? "No final report before the 180-second deadline."
-            : report.final.summary,
+          exhausted: !!exhausted,
+          summary: exhausted
+            ? "No valid final report at the tool limit."
+            : timeout
+              ? "No final report before the 180-second deadline."
+              : report.final.summary,
           expected: task.final.summary,
           critical: report.critical,
           failures: Object.keys(report.checks).filter((k) => !report.checks[k]),

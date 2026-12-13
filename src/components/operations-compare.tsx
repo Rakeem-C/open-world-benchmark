@@ -40,6 +40,7 @@ export function OperationsCompare({
   digest,
   starterDigest,
   resync,
+  renewal,
   cascade,
   judgment,
   portfolio,
@@ -54,6 +55,7 @@ export function OperationsCompare({
   digest: string;
   starterDigest?: string;
   resync: { digest: string; cases: CaseInfo[] };
+  renewal: { digest: string; cases: CaseInfo[] };
   cascade: { digest: string; cases: CaseInfo[] };
   judgment: { digest: string; cases: CaseInfo[] };
   portfolio: { digest: string; cases: CaseInfo[] };
@@ -100,6 +102,7 @@ export function OperationsCompare({
         meeting,
         portfolio,
         resync,
+        renewal,
         cascade,
         judgment,
       ].find((candidate) => candidate.digest === data?.suiteDigest);
@@ -163,6 +166,7 @@ export function OperationsCompare({
                 <small>
                   {slot.control && "Scripted control · "}
                   {slot.card.suiteDigest === resync.digest && "Rollouts · "}
+                  {slot.card.suiteDigest === renewal.digest && "Renewals · "}
                   {slot.card.suiteDigest === cascade.digest && "Kickoffs · "}
                   {slot.card.suiteDigest === judgment.digest && "Judgment · "}
                   {slot.card.suiteDigest === portfolio.digest && "Portfolio · "}

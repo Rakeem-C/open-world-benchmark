@@ -9,7 +9,7 @@ import {
 } from "../src/components/crm-matrix";
 
 test("workflow comparison accounts for each published attempt once and keeps repeat designs separate", () => {
-  assert.equal(matrix.length, 19);
+  assert.equal(matrix.length, 20);
   assert.equal(new Set(matrix.map((s) => s.name)).size, matrix.length);
   for (const i of [0, 1]) {
     const bySource: Record<string, number> = {};
@@ -33,6 +33,7 @@ test("workflow comparison accounts for each published attempt once and keeps rep
       "crm-judgment": 6,
       "crm-cascade": 6,
       "crm-resync": 6,
+      "crm-renewal": 6,
       "crm-judgment-repeats": 12,
     });
   }
@@ -55,6 +56,10 @@ test("workflow comparison accounts for each published attempt once and keeps rep
       [
         [5, 8],
         [8, 8],
+      ],
+      [
+        [6, 6],
+        [3, 6],
       ],
     ],
   );
@@ -92,8 +97,8 @@ test("a critical business failure is never reduced to a missed check or a format
 
 test("reference bands separate execution from stops and keep failed attempts in their assigned group", () => {
   for (const [i, expected] of [
-    [0, [58, 38, 29, 23]],
-    [1, [60, 40, 31, 24]],
+    [0, [62, 40, 33, 25]],
+    [1, [61, 42, 32, 26]],
   ] as const) {
     const sum = { totals: [0, 0, 0, 0], extended: [0, 0, 0, 0] };
     for (const row of matrix) {
@@ -120,8 +125,8 @@ test("reference bands separate execution from stops and keep failed attempts in 
         );
       }
     }
-    assert.deepEqual(sum.totals, [60, expected[0], 40, expected[1]]);
-    assert.deepEqual(sum.extended, [31, expected[2], 24, expected[3]]);
+    assert.deepEqual(sum.totals, [64, expected[0], 42, expected[1]]);
+    assert.deepEqual(sum.extended, [35, expected[2], 26, expected[3]]);
   }
   assert.throws(
     () => scoreTargets([{ verdict: "completed", id: "missing" }]),
@@ -142,7 +147,12 @@ test("review distinguishes missing records, missing reports and unavailable evid
         c.attempts - c.passed,
       );
   const all = matrix.flatMap((row) => row.failures);
-  assert.equal(all.length, 7);
+  assert.equal(all.length, 10);
+  assert.equal(
+    all.filter((f) => f.finding.includes("Call limit · Saved records matched"))
+      .length,
+    3,
+  );
   assert.match(
     all.find((f) => f.caseId === "JDG-04 · round 1")!.finding,
     /records matched/,
@@ -177,10 +187,7 @@ test("match by case and round, rejecting duplicates, reversed outcomes and gaps"
   const a = { id: "QUE-01", steps: 12, verdict: "completed" as const },
     b = { ...a, repeat: 2, verdict: "timeout" as const };
   for (const steps of [undefined, null, -1, 1.5, 999])
-    assert.throws(
-      () => matchCases([[a], [{ ...a, steps }]]),
-      /replay length/,
-    );
+    assert.throws(() => matchCases([[a], [{ ...a, steps }]]), /replay length/);
   const paired = matchCases([
     [a, b],
     [b, a],

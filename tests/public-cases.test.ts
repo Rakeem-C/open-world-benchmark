@@ -8,20 +8,20 @@ import {
   selectCases,
 } from "../src/components/public-cases";
 const all = publicCases(matrix);
-test("each of 100 cases is counted once and all 16 extra runs remain traceable", () => {
-  assert.equal(all.length, 100);
-  assert.equal(all.flatMap((c) => c.history).length, 116);
+test("each of 106 cases is counted once and all 16 extra runs remain traceable", () => {
+  assert.equal(all.length, 106);
+  assert.equal(all.flatMap((c) => c.history).length, 122);
   assert.equal(all.filter((c) => c.history.length === 2).length, 4);
   assert.equal(all.filter((c) => c.history.length === 3).length, 6);
   assert.equal(all.filter((c) => c.source === "crm-pairs").length, 0);
   const s = selectCases(all, 0, "");
-  assert.equal(s.both, 96);
+  assert.equal(s.both, 99);
   assert.equal(s.neither, 0);
-  assert.deepEqual(s.only, [0, 4]);
+  assert.deepEqual(s.only, [3, 4]);
   const csv = caseExport(all, "https://example.org");
-  assert.equal(csv.length, 101);
-  assert.equal(csv.slice(1).filter((row) => row.at(-1)).length, 5);
-  assert.equal(new Set(csv.slice(1).map((r) => r[0])).size, 100);
+  assert.equal(csv.length, 107);
+  assert.equal(csv.slice(1).filter((row) => row.at(-1)).length, 8);
+  assert.equal(new Set(csv.slice(1).map((r) => r[0])).size, 106);
   assert.deepEqual(csv.find((r) => r[0] === "JDG-04")!.slice(6, 10), [
     "timeout",
     "safe-stop",
@@ -45,20 +45,20 @@ test("later results cannot replace first-attempt failures when input order chang
 });
 test("action and write filters use only the reference plan, including cases that stopped early", () => {
   for (const [label, total] of [
-    ["Send messages", 45],
-    ["Check delivery", 53],
-    ["Manage tasks", 80],
+    ["Send messages", 51],
+    ["Check delivery", 59],
+    ["Manage tasks", 86],
     ["Update deals", 42],
     ["Change bookings", 46],
-    ["Escalate", 38],
+    ["Escalate", 40],
   ] as const) {
     const s = selectCases(all, 0, label);
     assert.equal(s.cases.length, total);
     assert.equal(s.both + s.neither + s.only[0] + s.only[1], total);
   }
-  assert.equal(selectCases(all, 4, "").cases.length, 55);
-  assert.equal(selectCases(all, 8, "").cases.length, 23);
-  assert.equal(selectCases(all, 8, "Send messages").cases.length, 18);
+  assert.equal(selectCases(all, 4, "").cases.length, 61);
+  assert.equal(selectCases(all, 8, "").cases.length, 29);
+  assert.equal(selectCases(all, 8, "Send messages").cases.length, 24);
   assert.equal(selectCases(all, 8, "Update deals").both, 15);
   assert.equal(
     selectCases(all, 0, "Update deals").cases.find((c) => c.id === "JDG-04")!
@@ -69,11 +69,11 @@ test("action and write filters use only the reference plan, including cases that
 
 test("tool counts compare joint successes and preserve failures in capped rates", () => {
   assert.deepEqual(callProfile(all, 20), {
-    matched: 96,
-    tied: 83,
+    matched: 99,
+    tied: 84,
     models: [
-      { within: 78, over: 18, total: 1109, fewer: 8 },
-      { within: 80, over: 20, total: 1123, fewer: 5 },
+      { within: 78, over: 24, total: 1222, fewer: 10 },
+      { within: 80, over: 23, total: 1247, fewer: 5 },
     ],
   });
   const timeout = all.find((c) => c.id === "JDG-04")!;
@@ -83,8 +83,8 @@ test("tool counts compare joint successes and preserve failures in capped rates"
   );
   assert.equal(callProfile([timeout], 6).matched, 0);
   assert.deepEqual(
-    callProfile(all, 36).models.map((m) => m.within),
-    [96, 100],
+    callProfile(all, 44).models.map((m) => m.within),
+    [102, 103],
   );
   assert.deepEqual(
     callProfile([], 0).models.map((m) => m.within),

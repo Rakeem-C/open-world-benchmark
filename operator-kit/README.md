@@ -191,3 +191,9 @@ Each case had one attempt per model in a fresh session with a 180-second deadlin
 Use `--resync` for six cases in which the first successful P30 win atomically commits an independent calendar update. Each pair shares the request and all starting CRM records. Only the resulting external booking, related teammate work or email withdrawal differs. Read the returned sync notice. Never repeat the win to refresh the calendar. The final summary is a JSON string whose object maps each branch to a UTC hour, hold or wait, plus the booked value. Key order and whitespace are ignored.
 
 Run `node --import tsx scripts/verify-resync.ts` to replay the twelve local receipts. Each model ran each case once, in fresh sessions with a 180-second deadline. Cases ran concurrently. Replaying unchanged actions on the opposite fixture tests whether the changed facts matter. It adds no model trials.
+
+## Renewal recovery
+
+Use `--renewal` for six simulated interrupted invoice batches. Reconcile eight receipts, enforce permission and group limits, then select the highest-value retries within twelve credits. The scripted control uses 35 of the available 44 CRM calls. A valid finish remains free after call 44. An extra non-finish action closes the session without executing that action or accepting a report.
+
+Run `node --import tsx scripts/verify-renewal.ts` to check the public trials. Each model received one fresh session per case with a 180-second deadline. Cases ran concurrently. The original outcomes include incomplete runs. A correct set of saved records alone cannot satisfy the reporting requirement. Treat the dollar total as invoice value covered by reminders, never as collected revenue.

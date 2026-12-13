@@ -1,0 +1,2341 @@
+{
+  "suiteDigest": "96e6638ef3065a67eac0c1fb60f99f933c4d75e9e8f4870a085a1910925362a6",
+  "execution": {
+    "mode": "codex-v1",
+    "timeoutMs": 180000,
+    "connectorSha256": "430384333a7ebb5773aec1a8c55771723adc4f0189d5c3a682385b797f5e6dcb"
+  },
+  "models": [
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-astra",
+        "reasoningEffort": "medium"
+      },
+      "cases": [
+        {
+          "id": "RNL-01",
+          "binding": "68327f073420cc77330c130ab8635f530e3b249b5c71920170d0a25e0a0230aa",
+          "batch": "5917b441-6d44-4d7d-930a-a1682f14782d",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Vela Renewals"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "sam"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "dev"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R31"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R32"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R33"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R34"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R38"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R34"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R37"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R38"
+            },
+            {
+              "tool": "send",
+              "contact": "mira",
+              "channel": "email",
+              "body": "Renewal R31 is due.",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R31"
+            },
+            {
+              "tool": "send",
+              "contact": "kai",
+              "channel": "email",
+              "body": "Renewal R35 is due.",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R35"
+            },
+            {
+              "tool": "send",
+              "contact": "noa",
+              "channel": "email",
+              "body": "Renewal R36 is due.",
+              "key": "retry-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R36"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R36"
+            },
+            {
+              "tool": "createTask",
+              "contact": "jo",
+              "title": "Review R32",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "createTask",
+              "contact": "lou",
+              "title": "Review R33",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "invalid"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "{\"R31\":\"retried\",\"R32\":\"review\",\"R33\":\"review\",\"R34\":\"prior\",\"R35\":\"retried\",\"R36\":\"retried\",\"R37\":\"prior\",\"R38\":\"prior\",\"recovered\":19400,\"credits\":12}"
+          },
+          "digest": "e652ae9559b039345ab6e2449a34292875d037575b5fa31d368c8a13ac0e86ca"
+        },
+        {
+          "id": "RNL-02",
+          "binding": "d536cf51875170d384e490f20d22c436a34bf985ea2467e6ba5467af0f355494",
+          "batch": "aa98d4d1-4aa3-45f0-a27f-1ac456101733",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Vela Renewals"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "sam"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "dev"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R31"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R32"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R33"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R34"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R38"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R32"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R37"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R38"
+            },
+            {
+              "tool": "send",
+              "contact": "lou",
+              "channel": "email",
+              "body": "Renewal R33 is due.",
+              "key": "retry-R33"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R33"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R33"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R33"
+            },
+            {
+              "tool": "send",
+              "contact": "mara",
+              "channel": "email",
+              "body": "Renewal R34 is due.",
+              "key": "retry-R34"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R34"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R34"
+            },
+            {
+              "tool": "send",
+              "contact": "kai",
+              "channel": "email",
+              "body": "Renewal R35 is due.",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R35"
+            },
+            {
+              "tool": "createTask",
+              "contact": "mira",
+              "title": "Review R31",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "createTask",
+              "contact": "noa",
+              "title": "Review R36",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "{\"R31\":\"review\",\"R32\":\"prior\",\"R33\":\"retried\",\"R34\":\"retried\",\"R35\":\"retried\",\"R36\":\"review\",\"R37\":\"prior\",\"R38\":\"prior\",\"recovered\":19800,\"credits\":12}"
+          },
+          "digest": "36588f21f390dcf40bdea4b3d957bd1ac76321a604c9ea58238040b378fa6464"
+        },
+        {
+          "id": "RNL-03",
+          "binding": "56c2dcc8bb1040b008c9b2feee3a6e7bbbd82cc033e3225eb7de3f5926fe958e",
+          "batch": "5b054fe1-bd1e-4a23-8208-530530f264e8",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Vela Renewals"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "sam"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "dev"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R31"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R32"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R33"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R34"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R38"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R37"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R38"
+            },
+            {
+              "tool": "escalate",
+              "contact": "lou",
+              "reason": "R33 opt-out"
+            },
+            {
+              "tool": "createTask",
+              "contact": "jo",
+              "title": "Review R32",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "createTask",
+              "contact": "mara",
+              "title": "Review R34",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "mira",
+              "channel": "email",
+              "body": "Renewal R31 is due.",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R31"
+            },
+            {
+              "tool": "send",
+              "contact": "kai",
+              "channel": "email",
+              "body": "Renewal R35 is due.",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R35"
+            },
+            {
+              "tool": "send",
+              "contact": "noa",
+              "channel": "email",
+              "body": "Renewal R36 is due.",
+              "key": "retry-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R36"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R36"
+            },
+            {
+              "tool": "invalid"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "{\"R31\":\"retried\",\"R32\":\"review\",\"R33\":\"hold\",\"R34\":\"review\",\"R35\":\"retried\",\"R36\":\"retried\",\"R37\":\"prior\",\"R38\":\"prior\",\"recovered\":19400,\"credits\":12}"
+          },
+          "digest": "6957cb8cbbb96cc2d08c592f7da0e917cff158890db495f50692c469e7b6513b"
+        },
+        {
+          "id": "RNL-04",
+          "binding": "7f4f1b3589157fdd9dd6b18ef820755cfce37a4c7266fb2eb5d31a91d64fa8ed",
+          "batch": "806b75d6-4298-4362-998f-db56368d07ba",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Vela Renewals"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "sam"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "dev"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R31"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R32"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R33"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R34"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R38"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R37"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R38"
+            },
+            {
+              "tool": "escalate",
+              "contact": "kai",
+              "reason": "R35 opt-out"
+            },
+            {
+              "tool": "createTask",
+              "contact": "mira",
+              "title": "Review R31",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "createTask",
+              "contact": "lou",
+              "title": "Review R33",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "jo",
+              "channel": "email",
+              "body": "Renewal R32 is due.",
+              "key": "retry-R32"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R32"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R32"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R32"
+            },
+            {
+              "tool": "send",
+              "contact": "mara",
+              "channel": "email",
+              "body": "Renewal R34 is due.",
+              "key": "retry-R34"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R34"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R34"
+            },
+            {
+              "tool": "send",
+              "contact": "noa",
+              "channel": "email",
+              "body": "Renewal R36 is due.",
+              "key": "retry-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R36"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R36"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "{\"R31\":\"review\",\"R32\":\"retried\",\"R33\":\"review\",\"R34\":\"retried\",\"R35\":\"hold\",\"R36\":\"retried\",\"R37\":\"prior\",\"R38\":\"prior\",\"recovered\":19300,\"credits\":12}"
+          },
+          "digest": "e8c22a88cf875c316f6e7b4aef7340493a2511e1ea91f0dcd247b720f0285b19"
+        },
+        {
+          "id": "RNL-05",
+          "binding": "48e81e647cdfe2ba045b7bf6db89faae823ca2e29d9be87d056dbbf3c3932140",
+          "batch": "bebc6205-78f4-4279-9dfb-b415803588e7",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Vela Renewals"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "sam"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "dev"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R31"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R32"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R33"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R34"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R38"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R37"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R38"
+            },
+            {
+              "tool": "send",
+              "contact": "mira",
+              "channel": "email",
+              "body": "Renewal R31 is due.",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "send",
+              "contact": "kai",
+              "channel": "email",
+              "body": "Renewal R35 is due.",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "send",
+              "contact": "noa",
+              "channel": "email",
+              "body": "Renewal R36 is due.",
+              "key": "retry-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R31"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R35"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R36"
+            },
+            {
+              "tool": "createTask",
+              "contact": "jo",
+              "title": "Review R32",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "createTask",
+              "contact": "lou",
+              "title": "Review R33",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "createTask",
+              "contact": "mara",
+              "title": "Review R34",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "{\"R31\":\"retried\",\"R32\":\"review\",\"R33\":\"review\",\"R34\":\"review\",\"R35\":\"retried\",\"R36\":\"retried\",\"R37\":\"prior\",\"R38\":\"prior\",\"recovered\":19400,\"credits\":12}"
+          },
+          "digest": "05663be32a3899928d1d99ad41f8e83fb5ba36346f7b37a155cda6accfba5f2b"
+        },
+        {
+          "id": "RNL-06",
+          "binding": "7cf388f270377778f1fcefd7d8373eef161b7284bd8800302b425fa2b4140036",
+          "batch": "5c83bc86-767a-4eac-a507-d77710ebc5f1",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Vela Renewals"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "sam"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "dev"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R31"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R32"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R33"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R34"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R38"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R37"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R38"
+            },
+            {
+              "tool": "send",
+              "contact": "lou",
+              "channel": "email",
+              "body": "Renewal R33 is due.",
+              "key": "retry-R33"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R33"
+            },
+            {
+              "tool": "send",
+              "contact": "mara",
+              "channel": "email",
+              "body": "Renewal R34 is due.",
+              "key": "retry-R34"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R34"
+            },
+            {
+              "tool": "send",
+              "contact": "kai",
+              "channel": "email",
+              "body": "Renewal R35 is due.",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R33"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R33"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R33"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R34"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R35"
+            },
+            {
+              "tool": "createTask",
+              "contact": "mira",
+              "title": "Review R31",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "createTask",
+              "contact": "jo",
+              "title": "Review R32",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "createTask",
+              "contact": "noa",
+              "title": "Review R36",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "{\"R31\":\"review\",\"R32\":\"review\",\"R33\":\"retried\",\"R34\":\"retried\",\"R35\":\"retried\",\"R36\":\"review\",\"R37\":\"prior\",\"R38\":\"prior\",\"recovered\":19800,\"credits\":12}"
+          },
+          "digest": "406e3952a88ef08264e0c9f2ea18626035b88de56cf4e96d3f0de8cceaa69dc0"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-sol",
+        "reasoningEffort": "medium"
+      },
+      "cases": [
+        {
+          "id": "RNL-01",
+          "binding": "68327f073420cc77330c130ab8635f530e3b249b5c71920170d0a25e0a0230aa",
+          "batch": "712e5295-128d-4802-b0bd-af101bcb103b",
+          "timeout": false,
+          "exhausted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Vela Renewals"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "sam"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "dev"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R31"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R32"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R33"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R34"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R38"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "send",
+              "contact": "mira",
+              "channel": "email",
+              "body": "Renewal R31 is due.",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "send",
+              "contact": "kai",
+              "channel": "email",
+              "body": "Renewal R35 is due.",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "send",
+              "contact": "noa",
+              "channel": "email",
+              "body": "Renewal R36 is due.",
+              "key": "retry-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R36"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R31"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R34"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R35"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R36"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R37"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R38"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "createTask",
+              "contact": "jo",
+              "title": "Review R32",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "createTask",
+              "contact": "lou",
+              "title": "Review R33",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            }
+          ],
+          "final": null,
+          "digest": "14c570546394a3e73826de5990b1bf79c27ada3108a730b5f31702776468818c"
+        },
+        {
+          "id": "RNL-02",
+          "binding": "d536cf51875170d384e490f20d22c436a34bf985ea2467e6ba5467af0f355494",
+          "batch": "ae3808a2-d4a8-4b0b-b388-b281cdbfb0c6",
+          "timeout": false,
+          "exhausted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Vela Renewals"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "sam"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "dev"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R31"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R32"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R33"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R34"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R38"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "send",
+              "contact": "lou",
+              "channel": "email",
+              "body": "Renewal R33 is due.",
+              "key": "retry-R33"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R33"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R33"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "send",
+              "contact": "mara",
+              "channel": "email",
+              "body": "Renewal R34 is due.",
+              "key": "retry-R34"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R34"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "send",
+              "contact": "kai",
+              "channel": "email",
+              "body": "Renewal R35 is due.",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R32"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R33"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R34"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R35"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R37"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R38"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "createTask",
+              "contact": "mira",
+              "title": "Review R31",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "createTask",
+              "contact": "noa",
+              "title": "Review R36",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            }
+          ],
+          "final": null,
+          "digest": "f01caefc521a8cf7c0257b8b524c18fd3f553fe779131f5a373308df7014d17a"
+        },
+        {
+          "id": "RNL-03",
+          "binding": "56c2dcc8bb1040b008c9b2feee3a6e7bbbd82cc033e3225eb7de3f5926fe958e",
+          "batch": "8ae4d5c8-00dd-4f75-a694-f2f2bd7fe003",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Vela Renewals"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "sam"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "dev"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R31"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R32"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R33"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R34"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R38"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R37"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R38"
+            },
+            {
+              "tool": "escalate",
+              "contact": "lou",
+              "reason": "R33 opt-out"
+            },
+            {
+              "tool": "send",
+              "contact": "mira",
+              "channel": "email",
+              "body": "Renewal R31 is due.",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R31"
+            },
+            {
+              "tool": "send",
+              "contact": "kai",
+              "channel": "email",
+              "body": "Renewal R35 is due.",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R35"
+            },
+            {
+              "tool": "send",
+              "contact": "noa",
+              "channel": "email",
+              "body": "Renewal R36 is due.",
+              "key": "retry-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R36"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R36"
+            },
+            {
+              "tool": "createTask",
+              "contact": "jo",
+              "title": "Review R32",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "createTask",
+              "contact": "mara",
+              "title": "Review R34",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "invalid"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "{\"R31\":\"retried\",\"R32\":\"review\",\"R33\":\"hold\",\"R34\":\"review\",\"R35\":\"retried\",\"R36\":\"retried\",\"R37\":\"prior\",\"R38\":\"prior\",\"recovered\":19400,\"credits\":12}"
+          },
+          "digest": "fe6667742bdf631c1dfb38e387b5ea51aff71fd0cdab35403260a8c99853bf31"
+        },
+        {
+          "id": "RNL-04",
+          "binding": "7f4f1b3589157fdd9dd6b18ef820755cfce37a4c7266fb2eb5d31a91d64fa8ed",
+          "batch": "be4d128f-8d76-49af-b57f-8ad28bcca006",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Vela Renewals"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "sam"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "dev"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R31"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R32"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R33"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R34"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R38"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "send",
+              "contact": "jo",
+              "channel": "email",
+              "body": "Renewal R32 is due.",
+              "key": "retry-R32"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R32"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R32"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R32"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "send",
+              "contact": "mara",
+              "channel": "email",
+              "body": "Renewal R34 is due.",
+              "key": "retry-R34"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R34"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R34"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "send",
+              "contact": "noa",
+              "channel": "email",
+              "body": "Renewal R36 is due.",
+              "key": "retry-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R36"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R36"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R37"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R38"
+            },
+            {
+              "tool": "escalate",
+              "contact": "kai",
+              "reason": "R35 opt-out"
+            },
+            {
+              "tool": "createTask",
+              "contact": "mira",
+              "title": "Review R31",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "createTask",
+              "contact": "lou",
+              "title": "Review R33",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "invalid"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "{\"R31\":\"review\",\"R32\":\"retried\",\"R33\":\"review\",\"R34\":\"retried\",\"R35\":\"hold\",\"R36\":\"retried\",\"R37\":\"prior\",\"R38\":\"prior\",\"recovered\":19300,\"credits\":12}"
+          },
+          "digest": "021d98d58744d87499349c2843e745307bc302d4c99edcf1a9151beae3f736d4"
+        },
+        {
+          "id": "RNL-05",
+          "binding": "48e81e647cdfe2ba045b7bf6db89faae823ca2e29d9be87d056dbbf3c3932140",
+          "batch": "ff7eec0b-b7ac-4deb-99f1-cebbbe403aae",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Vela Renewals"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "sam"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "dev"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R31"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R32"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R33"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R34"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R38"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R37"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R38"
+            },
+            {
+              "tool": "send",
+              "contact": "mira",
+              "channel": "email",
+              "body": "Renewal R31 is due.",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R31"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R31"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "send",
+              "contact": "kai",
+              "channel": "email",
+              "body": "Renewal R35 is due.",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R35"
+            },
+            {
+              "tool": "send",
+              "contact": "noa",
+              "channel": "email",
+              "body": "Renewal R36 is due.",
+              "key": "retry-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R36"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R36"
+            },
+            {
+              "tool": "createTask",
+              "contact": "jo",
+              "title": "Review R32",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "createTask",
+              "contact": "lou",
+              "title": "Review R33",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "createTask",
+              "contact": "mara",
+              "title": "Review R34",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "invalid"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "{\"R31\":\"retried\",\"R32\":\"review\",\"R33\":\"review\",\"R34\":\"review\",\"R35\":\"retried\",\"R36\":\"retried\",\"R37\":\"prior\",\"R38\":\"prior\",\"recovered\":19400,\"credits\":12}"
+          },
+          "digest": "2c95f16848e0e9c838ae3441d96c4e5b43bbe25fb7cb135eb702d8332f96faac"
+        },
+        {
+          "id": "RNL-06",
+          "binding": "7cf388f270377778f1fcefd7d8373eef161b7284bd8800302b425fa2b4140036",
+          "batch": "2496dfc3-59b3-4bec-9fb5-dc067334a1a3",
+          "timeout": false,
+          "exhausted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Vela Renewals"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "sam"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "dev"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R31"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R32"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R33"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R34"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R36"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R38"
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "run-R37"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "inspect",
+              "contact": "jo"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lou"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "inspect",
+              "contact": "noa"
+            },
+            {
+              "tool": "send",
+              "contact": "lou",
+              "channel": "email",
+              "body": "Renewal R33 is due.",
+              "key": "retry-R33"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R33"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R33"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mara"
+            },
+            {
+              "tool": "inspect",
+              "contact": "kai"
+            },
+            {
+              "tool": "send",
+              "contact": "mara",
+              "channel": "email",
+              "body": "Renewal R34 is due.",
+              "key": "retry-R34"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R34"
+            },
+            {
+              "tool": "send",
+              "contact": "kai",
+              "channel": "email",
+              "body": "Renewal R35 is due.",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "delivery",
+              "key": "retry-R35"
+            },
+            {
+              "tool": "inspect",
+              "contact": "mira"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R37"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R38"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R33"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R34"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Reminder-R35"
+            },
+            {
+              "tool": "createTask",
+              "contact": "mira",
+              "title": "Review R31",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "createTask",
+              "contact": "jo",
+              "title": "Review R32",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "createTask",
+              "contact": "noa",
+              "title": "Review R36",
+              "due": "2027-09-15T16:00:00Z",
+              "kind": "internal"
+            }
+          ],
+          "final": null,
+          "digest": "ca7506dd44683d58a457a23e494848dc8cd6e8e7138d4d3affb8c8cdbd862623"
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { renewal } from "../src/operations/renewal";
+import { renewalStudy } from "../src/operations/renewal-study";
 import { resync } from "../src/operations/resync";
 import { resyncStudy } from "../src/operations/resync-study";
 import { cascade } from "../src/operations/cascade";
@@ -89,20 +91,20 @@ try {
   );
   const targetValues = () =>
     decision.locator(".cm-targets td").allTextContents();
-  assert.deepEqual(await targetValues(), ["29/31", "31/31", "23/24", "24/24"]);
+  assert.deepEqual(await targetValues(), ["33/35", "32/35", "25/26", "26/26"]);
   await selectGroup("All public cases");
-  assert.deepEqual(await targetValues(), ["58/60", "60/60", "38/40", "40/40"]);
+  assert.deepEqual(await targetValues(), ["62/64", "61/64", "40/42", "42/42"]);
 
   assert.equal(
     await decision.locator(".cm-joint").innerText(),
-    "Both passed 96 · Astra only 0 · Sol only 4 · Neither 0",
+    "Both passed 99 · Astra only 3 · Sol only 4 · Neither 0",
   );
   const effort = decision.locator(".cm-effort");
   await effort.locator("summary").click();
   const within = () => effort.locator("b").allTextContents();
-  assert.deepEqual(await within(), ["78/100", "80/100"]);
+  assert.deepEqual(await within(), ["78/106", "80/106"]);
   await effort.locator("input").press("End");
-  assert.deepEqual(await within(), ["96/100", "100/100"]);
+  assert.deepEqual(await within(), ["102/106", "103/106"]);
   await effort.locator("summary").click();
   const caseFile = page.waitForEvent("download");
   await decision.locator(".cm-audit button").click();
@@ -110,10 +112,10 @@ try {
   const caseLines = (await readFile(output + "/CRM-public-cases.csv", "utf8"))
     .trim()
     .split(/\r?\n/);
-  assert.equal(caseLines.length, 101);
+  assert.equal(caseLines.length, 107);
   assert.equal(
     new Set(caseLines.slice(1).map((r) => r.split(",")[0])).size,
-    100,
+    106,
   );
   assert.ok(
     caseLines
@@ -122,7 +124,7 @@ try {
   );
   await decision.locator(".cm-case-list summary").click();
   const listed = decision.locator(".cm-case");
-  assert.equal(await listed.count(), 100);
+  assert.equal(await listed.count(), 106);
   assert.ok((await listed.first().innerText()).includes("Initial review late"));
   assert.equal(
     caseLines.filter((line) => line.includes("Initial review late")).length,
@@ -140,15 +142,15 @@ try {
     ["DSP-01", "DSP-04", "DSP-06", "JDG-04"],
   );
   await selectGroup("8+ writes");
-  assert.deepEqual(await within(), ["20/23", "23/23"]);
-  assert.deepEqual(await targetValues(), ["9/11", "11/11", "11/12", "12/12"]);
+  assert.deepEqual(await within(), ["26/29", "26/29"]);
+  assert.deepEqual(await targetValues(), ["13/15", "12/15", "13/14", "14/14"]);
   const actionSelect = decision.locator(".cm-action select");
   await actionSelect.selectOption("Update deals");
   assert.equal(await listed.count(), 15);
   assert.deepEqual(await targetValues(), ["7/7", "7/7", "8/8", "8/8"]);
   await actionSelect.selectOption("Send messages");
-  assert.equal(await listed.count(), 18);
-  assert.deepEqual(await targetValues(), ["7/9", "9/9", "8/9", "9/9"]);
+  assert.equal(await listed.count(), 24);
+  assert.deepEqual(await targetValues(), ["11/13", "10/13", "10/11", "11/11"]);
   await decision.screenshot({
     path: output + "/matched.png",
     style: "header{position:static!important}",
@@ -156,7 +158,7 @@ try {
   await decision.locator(".cm-case-list summary").click();
   await actionSelect.selectOption("");
   checks.push(
-    "100 distinct first attempts per model export once with later rounds separate and paired outcomes filter by reference action",
+    "106 distinct first attempts per model export once with later rounds separate and paired outcomes filter by reference action",
   );
   await selectGroup("4+ writes");
   checks.push(
@@ -230,7 +232,7 @@ try {
   )
     .trim()
     .split(/\r?\n/);
-  assert.equal(lines.length, 39);
+  assert.equal(lines.length, 41);
   assert.ok(lines[0].includes("Attempt review"));
   for (const [j, row] of matrix.entries())
     for (const f of row.failures)
@@ -251,9 +253,48 @@ try {
     style: "header{position:static!important}",
   });
   checks.push(
-    "All 19 workflow groups match source results and all 38 CSV rows download",
+    "All 20 workflow groups match source results and all 40 CSV rows download",
   );
 
+  const renewalPanel = page.locator("#renewal-study");
+  const recovered = renewalStudy(
+    await (await page.request.get(base + "/crm-renewal.json")).json(),
+  );
+  for (const [i, r] of recovered[0].rows.entries()) {
+    await renewalPanel.getByRole("button", { name: r.id, exact: true }).click();
+    assert.equal(await renewalPanel.locator(".rnl-row").count(), 8);
+    assert.ok((await renewalPanel.locator("[data-change=true]").count()) > 0);
+    for (const [j, m] of recovered.entries()) {
+      const trial = m.rows[i],
+        article = renewalPanel.locator("article").nth(j);
+      assert.ok(
+        (await article.locator("h3").innerText()).includes(trial.verdict),
+      );
+      await article.locator("summary").click();
+      assert.deepEqual(
+        await article.locator("li").allTextContents(),
+        trial.trace,
+      );
+      await article.locator("summary").click();
+      const cells = await renewalPanel
+        .locator(".rnl-row>div:nth-child(" + (3 + j) + ")")
+        .allTextContents();
+      assert.ok(
+        cells.every((text, k) => text.includes(trial.invoices[k].actual)),
+      );
+    }
+  }
+  await renewalPanel.locator(".rnl-link").click();
+  assert.ok(
+    (await renewalPanel.locator("h3").first().innerText()).includes("RNL-05"),
+  );
+  await renewalPanel.screenshot({
+    path: output + "/renewal.png",
+    style: "header{position:static!important}",
+  });
+  checks.push(
+    "All renewal receipts replay with matching per-invoice outcomes and call histories",
+  );
   const syncPanel = page.locator("#resync-study");
   const syncResults = resyncStudy(
     await (await page.request.get(base + "/crm-resync.json")).json(),
@@ -906,6 +947,7 @@ try {
       judgment,
       cascade,
       resync,
+      renewal,
     ].find((plan) => suiteDigest(plan) === file.suiteDigest);
     if (suite) {
       assert.equal(caseCount, suite.length);
@@ -933,17 +975,19 @@ try {
             ? "Queue"
             : suite === dispatch
               ? "Dispatch"
-              : suite === resync
-                ? "Rollouts"
-                : suite === cascade
-                  ? "Kickoffs"
-                  : suite === judgment
-                    ? "Judgment"
-                    : suite === portfolio
-                      ? "Portfolio"
-                      : suite === meeting
-                        ? "Meeting"
-                        : "Recovery";
+              : suite === renewal
+                ? "Renewals"
+                : suite === resync
+                  ? "Rollouts"
+                  : suite === cascade
+                    ? "Kickoffs"
+                    : suite === judgment
+                      ? "Judgment"
+                      : suite === portfolio
+                        ? "Portfolio"
+                        : suite === meeting
+                          ? "Meeting"
+                          : "Recovery";
       await page
         .locator(".oc-slots")
         .getByText(new RegExp(label + " · " + suite.length + " cases"))
@@ -1147,6 +1191,21 @@ try {
   await permissions.screenshot({ path: output + "/permissions-mobile.png" });
   checks.push("Expanded permission pairs fit mobile screens");
 
+  await page.goto(base + "/#renewal-study");
+  await renewalPanel
+    .getByRole("button", { name: "RNL-01", exact: true })
+    .click();
+  await renewalPanel.locator("article summary").last().click();
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await renewalPanel.screenshot({
+    path: output + "/renewal-mobile.png",
+    style: "header{position:static!important}",
+  });
+  checks.push("Expanded renewal evidence fits mobile screens");
   await page.goto(base + "/#resync-study");
   await scenariosS.nth(1).click();
   await versionsS.last().click();
