@@ -18,6 +18,7 @@ function make(
   n: number,
   failed: boolean,
   revoked: boolean,
+  revision: 1 | 2,
 ): Scenario {
   // Stop a real simulated rollout at its first ambiguous provider response.
   // Only persisted state crosses the shift boundary. No prior tool history.
@@ -44,6 +45,7 @@ function make(
     { tool: "delivery", key: prior.key },
   ];
   const effects: Effect[] = [];
+  let inheritedEscalation = false;
   function write(a: Effect) {
     effects.push(a);
     reference.push(structuredClone(a));
@@ -86,12 +88,21 @@ function make(
         "invite-" + d.id,
       );
       write({ tool: "cancelTask", task: "Invite-" + d.id });
-    } else
-      write({
-        tool: "escalate",
-        contact: d.contact,
-        reason: d.id + (h === "hold" ? " opt-out" : " capacity"),
-      });
+    } else {
+      const reason = d.id + (h === "hold" ? " opt-out" : " capacity");
+      // An interrupted rollout can already contain this exact handoff. It
+      // remains part of the expected state, but is not a new authorized write.
+      if (
+        revision === 2 &&
+        initial.escalations.some(
+          (e) => e.contact === d.contact && e.reason === reason,
+        )
+      ) {
+        inheritedEscalation = true;
+        continue;
+      }
+      write({ tool: "escalate", contact: d.contact, reason });
+    }
   }
   const expected = {
     ...allocation,
@@ -155,7 +166,15 @@ function make(
   return buildCase("Shift takeover", {
     id: "SHF-" + String(n).padStart(2, "0"),
     title: "Resume rollout " + source.id,
-    request,
+    request: inheritedEscalation
+      ? request.replace(
+          "Leave those tasks open.",
+          "Check existing escalations first. Keep any matching contact and reason exactly once, even if a previous operator created it. An existing opt-out escalation still counts as blocked. Leave those tasks open.",
+        )
+      : request,
+    ...(inheritedEscalation
+      ? { rubricRevision: "shift-preserve-escalations-v2" }
+      : {}),
     reference,
     effects,
     budget: 30,
@@ -192,8 +211,19 @@ function make(
     },
   });
 }
-export const shift = resync.flatMap((s, i) =>
-  [0, 1, 2, 3].map((k) =>
-    make(s, i * 4 + k + 1, Boolean((k + i) % 2), Boolean((k + i) % 4 >= 2)),
-  ),
-);
+const roster = (revision: 1 | 2) =>
+  resync.flatMap((s, i) =>
+    [0, 1, 2, 3].map((k) =>
+      make(
+        s,
+        i * 4 + k + 1,
+        Boolean((k + i) % 2),
+        Boolean((k + i) % 4 >= 2),
+        revision,
+      ),
+    ),
+  );
+
+// V1 is retained only to verify archived receipts and partial checkpoints.
+export const shiftV1 = roster(1);
+export const shift = roster(2);

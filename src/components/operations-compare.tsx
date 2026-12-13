@@ -166,6 +166,7 @@ export function OperationsCompare({
   version,
   digest,
   starterDigest,
+  previousShiftDigest,
   shift,
   resync,
   renewal,
@@ -188,6 +189,7 @@ export function OperationsCompare({
   version: string;
   digest: string;
   starterDigest?: string;
+  previousShiftDigest: string;
   shift: { digest: string; cases: CaseInfo[] };
   resync: { digest: string; cases: CaseInfo[] };
   renewal: { digest: string; cases: CaseInfo[] };
@@ -244,6 +246,10 @@ export function OperationsCompare({
           data.suiteDigest !== restart.digest)
       )
         throw Error("Invalid offline control.");
+      if (data?.suiteDigest === previousShiftDigest)
+        throw Error(
+          "This shift report uses a retired rule that required a duplicate escalation. Rerun SHF-13 through SHF-16 with the updated kit before comparing.",
+        );
       const suite = [
         ...comparable,
         restart,

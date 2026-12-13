@@ -1,0 +1,100 @@
+.takeover table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  margin-top: 16px;
+}
+.takeover th,
+.takeover td {
+  text-align: right;
+  border-bottom: 1px solid #d5e3da;
+  padding: 9px 4px;
+}
+.takeover th:first-child {
+  text-align: left;
+  width: 66%;
+}
+.takeover tbody th {
+  font-weight: 500;
+}
+.takeover .cas-switch button {
+  flex: 1 1 145px;
+}
+.takeover code {
+  font-size: 13px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.takeover li {
+  margin-bottom: 7px;
+}
+@media (max-width: 620px) {
+  .takeover table {
+    font-size: 13px;
+  }
+  .takeover th:first-child {
+    width: 55%;
+  }
+  .takeover .cas-switch button {
+    flex-basis: 42%;
+    padding: 9px;
+  }
+}
+
+.takeover .misses {
+  background: #fff4e1;
+  color: #663a07;
+  border-radius: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+}
+@media (max-width: 620px) {
+  .takeover .cas-switch {
+    flex-direction: row;
+  }
+}
+
+.takeover .inherited {
+  background: #eff8f3;
+  padding: 12px 16px;
+  border-left: 3px solid #117658;
+}
+
+.takeover table th {
+  font-size: 14px;
+}
+.takeover thead th {
+  font-weight: 700;
+}
+.takeover .branch-report {
+  margin: 10px 0;
+  display: grid;
+  gap: 5px;
+}
+.takeover .branch-report ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 0;
+  margin: 4px 0;
+  list-style: none;
+}
+.takeover .branch-report li {
+  background: white;
+  border: 1px solid #d5e3da;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 13px;
+}
+.takeover .expected-summary {
+  margin-top: 14px;
+}
+.takeover .expected-summary summary {
+  display: block;
+}
+.takeover article details {
+  margin-top: 6px;
+}

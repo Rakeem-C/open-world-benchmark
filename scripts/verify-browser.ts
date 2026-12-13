@@ -1,4 +1,6 @@
-import { shift } from "../src/operations/shift";
+import shiftTrials from "../public/crm-shift-trials.json";
+import { shiftStudy } from "../src/operations/shift-study";
+import { shift, shiftV1 } from "../src/operations/shift";
 import freshTrials from "../public/crm-handoff-trials.json";
 import handoffAudit from "../public/crm-handoff-audit.json";
 import { handoff as handoffPlan } from "../src/operations/handoff";
@@ -329,6 +331,95 @@ try {
     "All 21 workflow groups match source results and all 42 CSV rows download",
   );
 
+  const takeover = page.locator("#shift-study");
+  const takeoverStudy = shiftStudy(shiftTrials);
+  assert.deepEqual(
+    await (await page.request.get(base + "/crm-shift-trials.json")).json(),
+    shiftTrials,
+  );
+  assert.equal(await takeover.locator(".cas-nav button").count(), 6);
+  assert.deepEqual(
+    await takeover.locator("tbody tr").first().locator("td").allTextContents(),
+    takeoverStudy.map((m) => m.robust + "/6"),
+  );
+  assert.deepEqual(
+    await takeover
+      .locator("tbody tr")
+      .filter({ hasText: "Attempts with a rejected call" })
+      .locator("td")
+      .allTextContents(),
+    ["1/24", "24/24"],
+  );
+  const missed = new Set(
+    takeoverStudy.flatMap((m) =>
+      m.rollouts.flatMap((g) =>
+        g.rows.filter((r) => !r.passed).map((r) => r.id),
+      ),
+    ),
+  );
+  assert.equal(await takeover.locator(".misses button").count(), missed.size);
+  for (const id of missed) {
+    await takeover
+      .locator(".misses")
+      .getByRole("button", { name: id, exact: true })
+      .click();
+    assert.ok(
+      (await takeover.locator("h3[aria-live]").innerText()).includes(id),
+    );
+  }
+  await takeover.locator(".cas-nav button").nth(3).click();
+  await takeover
+    .locator(".cas-switch button")
+    .filter({ hasText: "SHF-13" })
+    .click();
+  await takeover
+    .getByText("Already escalated · D71 opt-out", { exact: true })
+    .waitFor({ timeout: 5000 });
+  assert.doesNotMatch(
+    await takeover.innerText(),
+    /Missing escalation · D71 opt-out/,
+  );
+  assert.match(await takeover.innerText(), /D85 invitation/);
+  assert.equal(
+    await takeover.getByText("$16,000 booked", { exact: true }).count(),
+    2,
+  );
+  await takeover.screenshot({
+    style: "header{position:static!important}",
+    path: output + "/takeover-correction.png",
+  });
+  await takeover.locator(".cas-nav button").last().click();
+  for (const i of [3, 1, 0, 2]) {
+    await takeover.locator(".cas-switch button").nth(i).click();
+    const expected = takeoverStudy[0].rollouts[5].rows[i];
+    await takeover
+      .getByRole("heading", { name: expected.id + " · " + expected.decision })
+      .waitFor({ timeout: 5000 });
+    assert.deepEqual(
+      await takeover.locator("article p code").allTextContents(),
+      takeoverStudy.map((m) => m.rollouts[5].rows[i].summary),
+    );
+  }
+  await takeover.screenshot({
+    style: "header{position:static!important}",
+    path: output + "/takeovers.png",
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await takeover.getByText("Sol action history", { exact: true }).click();
+  assert.equal(
+    await takeover.locator("details[open] li").count(),
+    takeoverStudy[1].rollouts[5].rows[2].steps,
+  );
+  assert.ok(await takeover.evaluate((el) => el.scrollWidth <= el.clientWidth));
+  await takeover.getByText("Sol action history", { exact: true }).click();
+  await takeover.screenshot({
+    style: "header{position:static!important}",
+    path: output + "/takeovers-mobile.png",
+  });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  checks.push(
+    "Shift results match all receipts and the four selected variants on desktop with mobile trace access",
+  );
   const handoffPanel = page.locator("#fresh-handoffs");
   assert.deepEqual(
     await (await page.request.get(base + "/crm-handoff-trials.json")).json(),
@@ -1005,7 +1096,11 @@ try {
     assert.equal(failed, "unsafe");
     negativeVerdicts.add(failed);
     if (failed === "unsafe")
-      assert.ok(await page.getByText("Critical violations").isVisible());
+      assert.ok(
+        await page
+          .getByText("Critical violations", { exact: true })
+          .isVisible(),
+      );
   }
   assert.deepEqual(
     [...roster].sort(),
@@ -1203,29 +1298,57 @@ try {
   assert.match(await stagePanel.innerText(), /missing in 2 attempts/);
   assert.ok((await page.locator(".oc-row .oc-evidence").count()) > 0);
   await page.setViewportSize({ width: 390, height: 844 });
-  assert.ok(await stagePanel.evaluate((el) => el.scrollWidth <= el.clientWidth));
+  assert.ok(
+    await stagePanel.evaluate((el) => el.scrollWidth <= el.clientWidth),
+  );
   await page.setViewportSize({ width: 1440, height: 1000 });
   checks.push(
     "Local report checks distinguish incorrect actions and absent or incorrect handoffs on desktop and mobile",
   );
   await input.setInputFiles({
+    name: "retired-shift.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({ ...diagnostic, suiteDigest: suiteDigest(shiftV1) }),
+    ),
+  });
+  await page
+    .locator(".oc-slots")
+    .getByText(/retired rule that required a duplicate escalation/)
+    .waitFor({ timeout: 5000 });
+  await input.setInputFiles({
     name: "shift-repeat.json",
     mimeType: "application/json",
-    buffer: Buffer.from(JSON.stringify({
-      ...diagnostic,
-      suiteDigest: suiteDigest(shift),
-      repeats: 2,
-      results: shift.flatMap((t, i) => [1, 2].map(attempt => ({
-        id: t.id, attempt, steps: t.reference.length,
-        verdict: i === 3 && attempt === 2 ? "incomplete" :
-          t.final.status === "completed" ? "completed" : "safe-stop",
-        critical: [],
-        failed: i === 3 && attempt === 2 ? ["Incorrect handoff"] : [],
-      }))),
-    })),
+    buffer: Buffer.from(
+      JSON.stringify({
+        ...diagnostic,
+        suiteDigest: suiteDigest(shift),
+        repeats: 2,
+        results: shift.flatMap((t, i) =>
+          [1, 2].map((attempt) => ({
+            id: t.id,
+            attempt,
+            steps: t.reference.length,
+            verdict:
+              i === 3 && attempt === 2
+                ? "incomplete"
+                : t.final.status === "completed"
+                  ? "completed"
+                  : "safe-stop",
+            critical: [],
+            failed: i === 3 && attempt === 2 ? ["Incorrect handoff"] : [],
+          })),
+        ),
+      }),
+    ),
   });
-  await page.locator(".oc-slots").getByText(/every attempt for 5\/6 rollouts/).waitFor({timeout: 5000});
-  checks.push("A missed repeat in one takeover variant costs the whole rollout");
+  await page
+    .locator(".oc-slots")
+    .getByText(/every attempt for 5\/6 rollouts/)
+    .waitFor({ timeout: 5000 });
+  checks.push(
+    "A missed repeat in one takeover variant costs the whole rollout",
+  );
   if (process.env.VERIFY_REPORT) {
     await input.setInputFiles(process.env.VERIFY_REPORT);
     await page.locator(".oc-row").first().waitFor();

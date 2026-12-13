@@ -98,3 +98,11 @@ Only the full verdict uses both parts together. These checks add no model calls.
 Use `--shift` for pilot, batch, series and report commands. For one interactive case run `npm run --silent operator -- --shift SHF-01`. Compare two shift reports in the website's local comparison panel. Do not pool these scores with the 112 published trials.
 
 Each of six simulated Oriel rollouts stops at the first invitation timeout. Only the saved state passes to the next operator. Four combinations of eventual delivery and current permission test when to retry, escalate or close a reminder. The operator must also finish the other branches and report the final allocation. Each variant allows 30 tool calls plus finish. Report both individual passes and how many rollouts passed every variant on every repeat. These are related variations on six situations, not 24 independent samples. Reference replays validate the grader and do not measure any model.
+
+#### Reproducing the shift study
+
+Run `node --import tsx --test tests/shift.test.ts tests/shift-study.test.ts` after installing dependencies. These tests replay the published action sequences in `public/crm-shift-trials.json`, check the receipts and independently exercise changes to permission and delivery. Receipt hashes demonstrate consistency with the published simulator. They do not authenticate a provider or show that real customers received mail.
+
+In SHF-13 through SHF-16, a previous operator already escalated the D71 opt-out. The first grading rule mistakenly required another identical escalation. The current rule preserves the existing escalation, rejects a duplicate and still requires a blocked finish. In SHF-13 it also requires a new D85 escalation. The archived generator is retained for audit only. The other 20 case bindings and the 112-case CRM suite stay unchanged.
+
+To upgrade an earlier local study, preserve the old receipts. In a separate directory, combine the 20 unchanged receipts with four new ones from the same model, effort and execution settings. Run `npm run --silent operator:report -- --shift RUN_DIRECTORY` to replay all 24. Avoid comparing scores from the retired rule to the corrected study.

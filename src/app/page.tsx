@@ -1,4 +1,7 @@
-import { shift } from "../operations/shift";
+import { ShiftPanel } from "../components/shift-panel";
+import { shiftStudy } from "../operations/shift-study";
+import shiftTrials from "../../public/crm-shift-trials.json";
+import { shift, shiftV1 } from "../operations/shift";
 import { HandoffPanel } from "../components/handoff-panel";
 import { handoffStudy } from "../operations/handoff-study";
 import handoffTrials from "../../public/crm-handoff-trials.json";
@@ -109,6 +112,9 @@ export default function Page() {
           <a className="ops-run" href="#workflow-study">
             View model trials <span aria-hidden="true">↓</span>
           </a>
+          <a className="ops-run" href="#shift-study">
+            Shift takeovers <span aria-hidden="true">↓</span>
+          </a>
           <a className="ops-run" href="#dispatch-study">
             View scheduling trials <span aria-hidden="true">↓</span>
           </a>
@@ -148,6 +154,17 @@ export default function Page() {
         </div>
       </div>
       <ModelMatrix rows={matrix} />
+      <ShiftPanel
+        models={shiftStudy(shiftTrials)}
+        interruptedDeals={Object.fromEntries(
+          shift.map(({ id, fixture: { initial } }) => [
+            id,
+            initial.deals.find(
+              (d) => d.contact === initial.messages[0].contact,
+            )!.id,
+          ]),
+        )}
+      />
       <HandoffPanel models={handoffStudy(handoffTrials)} />
       <ReceiptPanel models={receiptResults} />
       <RenewalPanel models={renewalResults} />
@@ -188,6 +205,7 @@ export default function Page() {
         version={version}
         digest={suiteDigest(scenarios)}
         starterDigest={suiteDigest()}
+        previousShiftDigest={suiteDigest(shiftV1)}
         shift={{
           digest: suiteDigest(shift),
           cases: shift.map((s) => ({
