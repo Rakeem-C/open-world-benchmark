@@ -261,7 +261,10 @@ try {
     await (await page.request.get(base + "/crm-renewal.json")).json(),
   );
   for (const [i, r] of recovered[0].rows.entries()) {
-    await renewalPanel.getByRole("button", { name: r.id, exact: true }).click();
+    await renewalPanel
+      .locator(".cas-nav")
+      .getByRole("button", { name: r.id, exact: true })
+      .click();
     assert.equal(await renewalPanel.locator(".rnl-row").count(), 8);
     assert.ok((await renewalPanel.locator("[data-change=true]").count()) > 0);
     for (const [j, m] of recovered.entries()) {
@@ -1193,6 +1196,7 @@ try {
 
   await page.goto(base + "/#renewal-study");
   await renewalPanel
+    .locator(".cas-nav")
     .getByRole("button", { name: "RNL-01", exact: true })
     .click();
   await renewalPanel.locator("article summary").last().click();
