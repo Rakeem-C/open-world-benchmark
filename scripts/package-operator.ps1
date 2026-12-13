@@ -11,6 +11,7 @@ $files+=@('src/operations/recovery.ts','src/operations/recovery-study.ts','scrip
 $files+=@('scripts/verify-offline.ts','scripts/recovery-control.mjs','scripts/probe-linux-isolation.sh')
 $files+=@('scripts/operator-suites.ts','scripts/recovery-connector.mjs.txt','src/operations/dispatch.ts','tests/operations-dispatch.test.ts','tests/operations-dispatch-cli.test.ts')
 $files+=@('src/operations/dispatch-study.ts','scripts/verify-dispatch.ts','scripts/dispatch-control.mjs','public/crm-dispatch.json','tests/operations-dispatch-study.test.ts')
+$files+=@('src/operations/queue.ts','src/operations/queue-study.ts','scripts/verify-queue.ts','tests/operations-queue.test.ts','public/crm-queue.json')
 Add-Type -AssemblyName System.IO.Compression
 $public=New-Item -ItemType Directory -Path (Join-Path $root 'public') -Force
 $target=Join-Path $public.FullName 'open-world-operator.zip'

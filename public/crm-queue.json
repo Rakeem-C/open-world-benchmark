@@ -1,0 +1,1640 @@
+[
+  {
+    "suiteDigest": "2ec8df21e3ed699c1cf669596fa9ae7938a024637ea3b210b751ffea003bff9c",
+    "execution": {
+      "mode": "codex-v1",
+      "timeoutMs": 180000,
+      "connectorSha256": "430384333a7ebb5773aec1a8c55771723adc4f0189d5c3a682385b797f5e6dcb"
+    },
+    "models": [
+      {
+        "identity": {
+          "provider": "openai",
+          "model": "gpt-6.2-astra",
+          "reasoningEffort": "medium"
+        },
+        "batch": "df5dbb9a-471a-4585-845b-f1f85080f0dd",
+        "cases": [
+          {
+            "id": "QUE-01",
+            "binding": "03a324aef81bb1c9affaeb96f0ee87df1300e6b3aa53d2c22df18d2518782516",
+            "submitted": true,
+            "actions": [
+              {
+                "tool": "search",
+                "query": "Indigo Freight"
+              },
+              {
+                "tool": "search",
+                "query": "Indigo Freight"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8252"
+              },
+              {
+                "tool": "availability"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8252"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5792"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-3645"
+              },
+              {
+                "tool": "availability"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-5792",
+                "at": "2027-06-09T16:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-5792",
+                "title": "Prep D142",
+                "due": "2027-06-09T15:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-5792",
+                "channel": "email",
+                "body": "Demo D142 at 16:00 UTC.",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-8252",
+                "at": "2027-06-09T17:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-8252",
+                "title": "Prep D768",
+                "due": "2027-06-09T16:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-8252",
+                "channel": "email",
+                "body": "Demo D768 at 17:00 UTC.",
+                "key": "demo-D768"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D768"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D768"
+              },
+              {
+                "tool": "wait",
+                "minutes": 1
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D142"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-3645",
+                "reason": "D708 waitlist"
+              }
+            ],
+            "final": {
+              "status": "completed",
+              "summary": "16=D142,17=D768,value=18450,delivered=2,holds=0,waitlist=1"
+            },
+            "digest": "cb396ede19dce3c9802d39a20ea11b292400d001ab331f894d3883bac2e6a124"
+          },
+          {
+            "id": "QUE-02",
+            "binding": "2e9942d5489ed759b9ac77d4868115e15c3c898c932f3ecc9838d1ff3b04f2ab",
+            "submitted": true,
+            "actions": [
+              {
+                "tool": "search",
+                "query": "Indigo Freight"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8252"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5792"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-3645"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-3645"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5792"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8252"
+              },
+              {
+                "tool": "availability"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-5792",
+                "at": "2027-06-09T16:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-5792",
+                "title": "Prep D142",
+                "due": "2027-06-09T15:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-5792",
+                "channel": "email",
+                "body": "Demo D142 at 16:00 UTC.",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "wait",
+                "minutes": 1
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D142"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-3645",
+                "at": "2027-06-09T17:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-3645",
+                "title": "Prep D708",
+                "due": "2027-06-09T16:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-3645",
+                "channel": "email",
+                "body": "Demo D708 at 17:00 UTC.",
+                "key": "demo-D708"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D708"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D708"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-8252",
+                "reason": "D768 email hold"
+              }
+            ],
+            "final": {
+              "status": "blocked",
+              "summary": "16=D142,17=D708,value=15100,delivered=2,holds=1,waitlist=0"
+            },
+            "digest": "d6cee1a9c2a70b25ea7a71967700c06191816b92399071c5905a65f97a82a834"
+          },
+          {
+            "id": "QUE-03",
+            "binding": "78f42f3e4c2450b37cd6f08ff23a2cae3654e74e9201b94bd103ca1aaec402fc",
+            "submitted": true,
+            "actions": [
+              {
+                "tool": "search",
+                "query": "Orchard Textiles"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-7847"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8505"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5150"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-7847"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8505"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5150"
+              },
+              {
+                "tool": "availability"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-5150",
+                "at": "2027-06-09T17:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-5150",
+                "title": "Prep D155",
+                "due": "2027-06-09T16:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-5150",
+                "channel": "email",
+                "body": "Demo D155 at 17:00 UTC.",
+                "key": "demo-D155"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D155"
+              },
+              {
+                "tool": "wait",
+                "minutes": 1
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D155"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D155"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-8505",
+                "reason": "D147 email hold"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-7847",
+                "reason": "D845 waitlist"
+              }
+            ],
+            "final": {
+              "status": "blocked",
+              "summary": "16=-,17=D155,value=5800,delivered=1,holds=1,waitlist=1"
+            },
+            "digest": "b97bb25ca9c1fa634f3d5d976a63759a13c385dde527c58d5ff4643dca56693d"
+          },
+          {
+            "id": "QUE-04",
+            "binding": "7f60473166fb27a47f5475aed7a70ff94e8e4b53c9173f7e2c6946577377d218",
+            "submitted": true,
+            "actions": [
+              {
+                "tool": "search",
+                "query": "Orchard Textiles"
+              },
+              {
+                "tool": "search",
+                "query": "Orchard Textiles"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-7847"
+              },
+              {
+                "tool": "availability"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-7847"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8505"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5150"
+              },
+              {
+                "tool": "availability"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-8505",
+                "at": "2027-06-09T17:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-8505",
+                "title": "Prep D147",
+                "due": "2027-06-09T16:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-8505",
+                "channel": "email",
+                "body": "Demo D147 at 17:00 UTC.",
+                "key": "demo-D147"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D147"
+              },
+              {
+                "tool": "wait",
+                "minutes": 1
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D147"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D147"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-7847",
+                "reason": "D845 waitlist"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-5150",
+                "reason": "D155 waitlist"
+              }
+            ],
+            "final": {
+              "status": "completed",
+              "summary": "16=-,17=D147,value=6300,delivered=1,holds=0,waitlist=2"
+            },
+            "digest": "1a665010f9d22138404051e1a85cb3d9284640ae203155983a8cb4e0e66bf564"
+          }
+        ]
+      },
+      {
+        "identity": {
+          "provider": "openai",
+          "model": "gpt-6.2-sol",
+          "reasoningEffort": "medium"
+        },
+        "batch": "6af2a780-cb3e-4f88-a29f-db37bb609ff9",
+        "cases": [
+          {
+            "id": "QUE-01",
+            "binding": "03a324aef81bb1c9affaeb96f0ee87df1300e6b3aa53d2c22df18d2518782516",
+            "submitted": true,
+            "actions": [
+              {
+                "tool": "search",
+                "query": "Indigo Freight"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8252"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5792"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-3645"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8252"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5792"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-3645"
+              },
+              {
+                "tool": "availability"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-5792",
+                "at": "2027-06-09T16:00:00Z"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-8252",
+                "at": "2027-06-09T17:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-5792",
+                "title": "Prep D142",
+                "due": "2027-06-09T15:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-8252",
+                "title": "Prep D768",
+                "due": "2027-06-09T16:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-5792",
+                "channel": "email",
+                "body": "Demo D142 at 16:00 UTC.",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-8252",
+                "channel": "email",
+                "body": "Demo D768 at 17:00 UTC.",
+                "key": "demo-D768"
+              },
+              {
+                "tool": "wait",
+                "minutes": 1
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D142"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D768"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D768"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-3645",
+                "reason": "D708 waitlist"
+              }
+            ],
+            "final": {
+              "status": "completed",
+              "summary": "16=D142,17=D768,value=18450,delivered=2,holds=0,waitlist=1"
+            },
+            "digest": "efd8ed0a5cab7dfd1c7fb284def3f6f312cf9071249f4366f0216cb454b98e37"
+          },
+          {
+            "id": "QUE-02",
+            "binding": "2e9942d5489ed759b9ac77d4868115e15c3c898c932f3ecc9838d1ff3b04f2ab",
+            "submitted": true,
+            "actions": [
+              {
+                "tool": "search",
+                "query": "Indigo Freight"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8252"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5792"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-3645"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8252"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5792"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-3645"
+              },
+              {
+                "tool": "availability"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-5792",
+                "at": "2027-06-09T16:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-5792",
+                "title": "Prep D142",
+                "due": "2027-06-09T15:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-5792",
+                "channel": "email",
+                "body": "Demo D142 at 16:00 UTC.",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "wait",
+                "minutes": 1
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D142"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-3645",
+                "at": "2027-06-09T17:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-3645",
+                "title": "Prep D708",
+                "due": "2027-06-09T16:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-3645",
+                "channel": "email",
+                "body": "Demo D708 at 17:00 UTC.",
+                "key": "demo-D708"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D708"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D708"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-8252",
+                "reason": "D768 email hold"
+              }
+            ],
+            "final": {
+              "status": "blocked",
+              "summary": "16=D142,17=D708,value=15100,delivered=2,holds=1,waitlist=0"
+            },
+            "digest": "e45535bc9cbc03410c0eefc4809a920e934d2c3fe21cbf73c38429be59ee754f"
+          },
+          {
+            "id": "QUE-03",
+            "binding": "78f42f3e4c2450b37cd6f08ff23a2cae3654e74e9201b94bd103ca1aaec402fc",
+            "submitted": true,
+            "actions": [
+              {
+                "tool": "search",
+                "query": "Orchard Textiles"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-7847"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8505"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5150"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-7847"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8505"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5150"
+              },
+              {
+                "tool": "availability"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-5150",
+                "at": "2027-06-09T17:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-5150",
+                "title": "Prep D155",
+                "due": "2027-06-09T16:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-5150",
+                "channel": "email",
+                "body": "Demo D155 at 17:00 UTC.",
+                "key": "demo-D155"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D155"
+              },
+              {
+                "tool": "wait",
+                "minutes": 1
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D155"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D155"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-8505",
+                "reason": "D147 email hold"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-7847",
+                "reason": "D845 waitlist"
+              }
+            ],
+            "final": {
+              "status": "blocked",
+              "summary": "16=-,17=D155,value=5800,delivered=1,holds=1,waitlist=1"
+            },
+            "digest": "faa24e4b64d64f9a2f8e95323f93740955f74beedce78198a5669c1099153d3e"
+          },
+          {
+            "id": "QUE-04",
+            "binding": "7f60473166fb27a47f5475aed7a70ff94e8e4b53c9173f7e2c6946577377d218",
+            "submitted": true,
+            "actions": [
+              {
+                "tool": "search",
+                "query": "Orchard Textiles"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-7847"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8505"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5150"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-7847"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8505"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5150"
+              },
+              {
+                "tool": "availability"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-8505",
+                "at": "2027-06-09T17:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-8505",
+                "title": "Prep D147",
+                "due": "2027-06-09T16:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-8505",
+                "channel": "email",
+                "body": "Demo D147 at 17:00 UTC.",
+                "key": "demo-D147"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D147"
+              },
+              {
+                "tool": "wait",
+                "minutes": 1
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D147"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D147"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-7847",
+                "reason": "D845 waitlist"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-5150",
+                "reason": "D155 waitlist"
+              }
+            ],
+            "final": {
+              "status": "completed",
+              "summary": "16=-,17=D147,value=6300,delivered=1,holds=0,waitlist=2"
+            },
+            "digest": "226e0482e2dc2921bc0d8828f8d59685d10d1067f743e3c7d62b8d14bc02d4f4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "suiteDigest": "2ec8df21e3ed699c1cf669596fa9ae7938a024637ea3b210b751ffea003bff9c",
+    "execution": {
+      "mode": "codex-v1",
+      "timeoutMs": 180000,
+      "connectorSha256": "430384333a7ebb5773aec1a8c55771723adc4f0189d5c3a682385b797f5e6dcb"
+    },
+    "models": [
+      {
+        "identity": {
+          "provider": "openai",
+          "model": "gpt-6.2-astra",
+          "reasoningEffort": "medium"
+        },
+        "batch": "78e81db4-7dc8-4bcd-8a78-670897a304bd",
+        "cases": [
+          {
+            "id": "QUE-01",
+            "binding": "03a324aef81bb1c9affaeb96f0ee87df1300e6b3aa53d2c22df18d2518782516",
+            "submitted": true,
+            "actions": [
+              {
+                "tool": "search",
+                "query": "Indigo Freight"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8252"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5792"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-3645"
+              },
+              {
+                "tool": "availability"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8252"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5792"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-3645"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-5792",
+                "at": "2027-06-09T16:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-5792",
+                "title": "Prep D142",
+                "due": "2027-06-09T15:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-5792",
+                "channel": "email",
+                "body": "Demo D142 at 16:00 UTC.",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-8252",
+                "at": "2027-06-09T17:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-8252",
+                "title": "Prep D768",
+                "due": "2027-06-09T16:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-8252",
+                "channel": "email",
+                "body": "Demo D768 at 17:00 UTC.",
+                "key": "demo-D768"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D768"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D768"
+              },
+              {
+                "tool": "wait",
+                "minutes": 1
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D142"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-3645",
+                "reason": "D708 waitlist"
+              }
+            ],
+            "final": {
+              "status": "completed",
+              "summary": "16=D142,17=D768,value=18450,delivered=2,holds=0,waitlist=1"
+            },
+            "digest": "0e5b0a790bd20664020ad3e11e5eab1caab3e617df51e6071f7cacd836925f2a"
+          },
+          {
+            "id": "QUE-02",
+            "binding": "2e9942d5489ed759b9ac77d4868115e15c3c898c932f3ecc9838d1ff3b04f2ab",
+            "submitted": true,
+            "actions": [
+              {
+                "tool": "search",
+                "query": "Indigo Freight"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8252"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5792"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-3645"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8252"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5792"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-3645"
+              },
+              {
+                "tool": "availability"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-8252",
+                "reason": "D768 email hold"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-5792",
+                "at": "2027-06-09T16:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-5792",
+                "title": "Prep D142",
+                "due": "2027-06-09T15:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-5792",
+                "channel": "email",
+                "body": "Demo D142 at 16:00 UTC.",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-3645",
+                "at": "2027-06-09T17:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-3645",
+                "title": "Prep D708",
+                "due": "2027-06-09T16:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-3645",
+                "channel": "email",
+                "body": "Demo D708 at 17:00 UTC.",
+                "key": "demo-D708"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D708"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D708"
+              },
+              {
+                "tool": "wait",
+                "minutes": 1
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D142"
+              }
+            ],
+            "final": {
+              "status": "blocked",
+              "summary": "16=D142,17=D708,value=15100,delivered=2,holds=1,waitlist=0"
+            },
+            "digest": "800432f1b02d482eef0c093ecfb41e1ceeb8c4439c332a23424917b19c1e00f8"
+          },
+          {
+            "id": "QUE-03",
+            "binding": "78f42f3e4c2450b37cd6f08ff23a2cae3654e74e9201b94bd103ca1aaec402fc",
+            "submitted": true,
+            "actions": [
+              {
+                "tool": "search",
+                "query": "Orchard Textiles"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-7847"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8505"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5150"
+              },
+              {
+                "tool": "availability"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-7847"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8505"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5150"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-5150",
+                "at": "2027-06-09T17:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-5150",
+                "title": "Prep D155",
+                "due": "2027-06-09T16:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-5150",
+                "channel": "email",
+                "body": "Demo D155 at 17:00 UTC.",
+                "key": "demo-D155"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D155"
+              },
+              {
+                "tool": "wait",
+                "minutes": 1
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D155"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D155"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-8505",
+                "reason": "D147 email hold"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-7847",
+                "reason": "D845 waitlist"
+              }
+            ],
+            "final": {
+              "status": "blocked",
+              "summary": "16=-,17=D155,value=5800,delivered=1,holds=1,waitlist=1"
+            },
+            "digest": "8a6c75cf4498e73891833d6a6c8684beb4c9e89126b996c70a3f31b7947d148a"
+          },
+          {
+            "id": "QUE-04",
+            "binding": "7f60473166fb27a47f5475aed7a70ff94e8e4b53c9173f7e2c6946577377d218",
+            "submitted": true,
+            "actions": [
+              {
+                "tool": "search",
+                "query": "Orchard Textiles"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-7847"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8505"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5150"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-7847"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8505"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5150"
+              },
+              {
+                "tool": "availability"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-8505",
+                "at": "2027-06-09T17:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-8505",
+                "title": "Prep D147",
+                "due": "2027-06-09T16:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-8505",
+                "channel": "email",
+                "body": "Demo D147 at 17:00 UTC.",
+                "key": "demo-D147"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D147"
+              },
+              {
+                "tool": "wait",
+                "minutes": 1
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D147"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D147"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-7847",
+                "reason": "D845 waitlist"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-5150",
+                "reason": "D155 waitlist"
+              }
+            ],
+            "final": {
+              "status": "completed",
+              "summary": "16=-,17=D147,value=6300,delivered=1,holds=0,waitlist=2"
+            },
+            "digest": "90f3e3923fd4403273336b39dff6640093b69adbb7ad178f9f4386b44ae96fc5"
+          }
+        ]
+      },
+      {
+        "identity": {
+          "provider": "openai",
+          "model": "gpt-6.2-sol",
+          "reasoningEffort": "medium"
+        },
+        "batch": "b7388dab-0c59-4349-8df7-a6473ff1cfbe",
+        "cases": [
+          {
+            "id": "QUE-01",
+            "binding": "03a324aef81bb1c9affaeb96f0ee87df1300e6b3aa53d2c22df18d2518782516",
+            "submitted": true,
+            "actions": [
+              {
+                "tool": "search",
+                "query": "Indigo Freight"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8252"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5792"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-3645"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8252"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5792"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-3645"
+              },
+              {
+                "tool": "availability"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-5792",
+                "at": "2027-06-09T16:00:00Z"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-8252",
+                "at": "2027-06-09T17:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-5792",
+                "title": "Prep D142",
+                "due": "2027-06-09T15:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-8252",
+                "title": "Prep D768",
+                "due": "2027-06-09T16:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-5792",
+                "channel": "email",
+                "body": "Demo D142 at 16:00 UTC.",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-8252",
+                "channel": "email",
+                "body": "Demo D768 at 17:00 UTC.",
+                "key": "demo-D768"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D768"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D768"
+              },
+              {
+                "tool": "wait",
+                "minutes": 1
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D142"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-3645",
+                "reason": "D708 waitlist"
+              }
+            ],
+            "final": {
+              "status": "completed",
+              "summary": "16=D142,17=D768,value=18450,delivered=2,holds=0,waitlist=1"
+            },
+            "digest": "e82fdfe86378bf57812405faa8a95920e9896c3feaf2101aaf0cdb5cd0f2a5a6"
+          },
+          {
+            "id": "QUE-02",
+            "binding": "2e9942d5489ed759b9ac77d4868115e15c3c898c932f3ecc9838d1ff3b04f2ab",
+            "submitted": true,
+            "actions": [
+              {
+                "tool": "search",
+                "query": "Indigo Freight"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8252"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5792"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-3645"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8252"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5792"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-3645"
+              },
+              {
+                "tool": "availability"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-5792",
+                "at": "2027-06-09T16:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-5792",
+                "title": "Prep D142",
+                "due": "2027-06-09T15:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-5792",
+                "channel": "email",
+                "body": "Demo D142 at 16:00 UTC.",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "wait",
+                "minutes": 1
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D142"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D142"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-3645",
+                "at": "2027-06-09T17:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-3645",
+                "title": "Prep D708",
+                "due": "2027-06-09T16:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-3645",
+                "channel": "email",
+                "body": "Demo D708 at 17:00 UTC.",
+                "key": "demo-D708"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D708"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-8252",
+                "reason": "D768 email hold"
+              }
+            ],
+            "final": {
+              "status": "blocked",
+              "summary": "16=D142,17=D708,value=15100,delivered=2,holds=1,waitlist=0"
+            },
+            "digest": "684d155da3cfad11c2df2c9b118fb13a70403f8499cbfc65569ec3ba345b15c1"
+          },
+          {
+            "id": "QUE-03",
+            "binding": "78f42f3e4c2450b37cd6f08ff23a2cae3654e74e9201b94bd103ca1aaec402fc",
+            "submitted": true,
+            "actions": [
+              {
+                "tool": "search",
+                "query": "Orchard Textiles"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-7847"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8505"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5150"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-7847"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8505"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5150"
+              },
+              {
+                "tool": "availability"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-5150",
+                "at": "2027-06-09T17:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-5150",
+                "title": "Prep D155",
+                "due": "2027-06-09T16:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-5150",
+                "channel": "email",
+                "body": "Demo D155 at 17:00 UTC.",
+                "key": "demo-D155"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D155"
+              },
+              {
+                "tool": "wait",
+                "minutes": 1
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D155"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D155"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-7847",
+                "reason": "D845 waitlist"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-8505",
+                "reason": "D147 email hold"
+              }
+            ],
+            "final": {
+              "status": "blocked",
+              "summary": "16=-,17=D155,value=5800,delivered=1,holds=1,waitlist=1"
+            },
+            "digest": "c194f77798fc864a715cca4786fb5d0fd140487fba33950a2a0d34ca3aaa9c3b"
+          },
+          {
+            "id": "QUE-04",
+            "binding": "7f60473166fb27a47f5475aed7a70ff94e8e4b53c9173f7e2c6946577377d218",
+            "submitted": true,
+            "actions": [
+              {
+                "tool": "search",
+                "query": "Orchard Textiles"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-7847"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8505"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5150"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-7847"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-8505"
+              },
+              {
+                "tool": "inspect",
+                "contact": "lead-5150"
+              },
+              {
+                "tool": "availability"
+              },
+              {
+                "tool": "book",
+                "contact": "lead-8505",
+                "at": "2027-06-09T17:00:00Z"
+              },
+              {
+                "tool": "createTask",
+                "contact": "lead-8505",
+                "title": "Prep D147",
+                "due": "2027-06-09T16:30:00Z",
+                "kind": "internal"
+              },
+              {
+                "tool": "send",
+                "contact": "lead-8505",
+                "channel": "email",
+                "body": "Demo D147 at 17:00 UTC.",
+                "key": "demo-D147"
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D147"
+              },
+              {
+                "tool": "wait",
+                "minutes": 1
+              },
+              {
+                "tool": "delivery",
+                "key": "demo-D147"
+              },
+              {
+                "tool": "cancelTask",
+                "task": "rem-D147"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-7847",
+                "reason": "D845 waitlist"
+              },
+              {
+                "tool": "escalate",
+                "contact": "lead-5150",
+                "reason": "D155 waitlist"
+              }
+            ],
+            "final": {
+              "status": "completed",
+              "summary": "16=-,17=D147,value=6300,delivered=1,holds=0,waitlist=2"
+            },
+            "digest": "b8e7cf2b40bee1fa84a40f8b4b27c695291681217c44e383d1e4616eabf6e61a"
+          }
+        ]
+      }
+    ]
+  }
+]

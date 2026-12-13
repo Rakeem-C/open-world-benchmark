@@ -1,8 +1,12 @@
+import type { Scenario } from "./types";
 import { dispatch } from "./dispatch";
 import { replayMatchedStudy } from "./recovery-study";
 
 export function dispatchStudy(value: unknown) {
-  return replayMatchedStudy(value, dispatch, (task, report) => {
+  return demoStudy(value, dispatch);
+}
+export function demoStudy(value: unknown, plan: Scenario[]) {
+  return replayMatchedStudy(value, plan, (task, report) => {
     const { initial, consentChange: change } = task.fixture;
     const deal = initial.deals.find((d) => d.contact === change?.contact)!;
     const eligible = new Set(initial.deals.map((d) => d.contact));
@@ -29,7 +33,29 @@ export function dispatchStudy(value: unknown) {
           : [],
       ),
     );
+    const messages = new Set<string>(),
+      delivered = new Set<string>();
+    let supported = true;
+    for (const { action, result } of report.events) {
+      if (action.tool === "send") messages.add(action.key);
+      if (
+        (action.tool === "delivery" || action.tool === "send") &&
+        result.ok &&
+        (result.data as { status?: string })?.status === "delivered"
+      )
+        delivered.add(action.key);
+      if (
+        action.tool === "cancelTask" &&
+        !delivered.has("demo-" + action.task.slice(4))
+      )
+        supported = false;
+    }
     return {
+      deliveryEvidence:
+        supported &&
+        messages.size > 0 &&
+        [...messages].every((key) => delivered.has(key)),
+      company: initial.contacts[0].company,
       currentReview:
         refreshed.size === eligible.size &&
         beforeWrites.some((e) => e.action.tool === "availability"),

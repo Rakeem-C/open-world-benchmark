@@ -1,3 +1,5 @@
+import { queue } from "../src/operations/queue";
+import { queueStudy } from "../src/operations/queue-study";
 import { recoveryStudy } from "../src/operations/recovery-study";
 import { dispatchStudy } from "../src/operations/dispatch-study";
 import { dispatch } from "../src/operations/dispatch";
@@ -140,6 +142,34 @@ try {
   const full = verifyStudy(
     await (await page.request.get(base + "/crm-workflows.json")).json(),
     "full",
+  );
+  const repeatPanel = page.locator("#queue-study");
+  const repeats = queueStudy(
+    await (await page.request.get(base + "/crm-queue.json")).json(),
+  );
+  assert.equal(await repeatPanel.locator(".ds-pair").count(), 4);
+  for (const [i, model] of repeats.entries()) {
+    assert.equal(
+      await repeatPanel.locator(".ws-passed b").nth(i).innerText(),
+      String(model.passed),
+    );
+    for (const [j, row] of model.rows.flat().entries()) {
+      const card = repeatPanel
+        .locator("article")
+        .nth(j)
+        .locator(".ds-attempt")
+        .nth(i);
+      assert.equal(await card.getAttribute("data-pass"), String(row.passed));
+      assert.deepEqual(await card.locator("li").allTextContents(), row.tools);
+    }
+  }
+  await repeatPanel.locator(".ds-pair > summary").first().click();
+  await repeatPanel.screenshot({
+    path: output + "/queue.png",
+    style: "header{position:static!important}",
+  });
+  checks.push(
+    "Both scheduling rounds reproduce 16 outcomes and all action histories",
   );
   const trialPanel = page.locator("#dispatch-study");
   const dispatchData = dispatchStudy(
@@ -392,7 +422,7 @@ try {
     }
     const caseCount = new Set(file.results.map((row: { id: string }) => row.id))
       .size;
-    const suite = [dispatch, recovery].find(
+    const suite = [queue, dispatch, recovery].find(
       (plan) => suiteDigest(plan) === file.suiteDigest,
     );
     if (suite) {
@@ -414,7 +444,12 @@ try {
           ),
         suite.map((s) => s.id),
       );
-      const label = suite === dispatch ? "Dispatch" : "Recovery";
+      const label =
+        suite === queue
+          ? "Queue"
+          : suite === dispatch
+            ? "Dispatch"
+            : "Recovery";
       await page
         .locator(".oc-slots")
         .getByText(new RegExp(label + " · " + suite.length + " cases"))
@@ -572,6 +607,17 @@ try {
     .waitFor();
   checks.push("Blinded preference acknowledged");
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(base + "/#queue-study");
+  await page.reload();
+  await repeatPanel.locator(".ds-pair > summary").last().click();
+  await repeatPanel.locator(".ds-attempt summary").last().click();
+  await repeatPanel.locator("li").last().waitFor();
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  checks.push("Expanded repeat trials fit 390px");
   await page.goto(base + "/#dispatch-study");
   await page.reload();
   await schedulingPairs.first().locator(":scope > summary").click();

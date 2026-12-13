@@ -1,3 +1,4 @@
+import { queue } from "./queue";
 import { dispatch } from "./dispatch";
 import { recovery } from "./recovery";
 import { z } from "zod";
@@ -28,7 +29,7 @@ const schema = z.strictObject({
 });
 export function inspectCheckpoint(value: unknown) {
   const { digest, ...data } = schema.parse(value);
-  const task = [...scenarios, ...recovery, ...dispatch].find(
+  const task = [...scenarios, ...recovery, ...dispatch, ...queue].find(
     (s) => s.id === data.id,
   );
   if (

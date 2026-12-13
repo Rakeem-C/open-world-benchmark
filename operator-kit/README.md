@@ -121,3 +121,9 @@ npm run operator:batch -- --dispatch --connector scripts/dispatch-control.mjs --
 ```
 
 The deterministic control uses only simulated tool responses, sends escalations first and processes the later slot first. Its results measure runner behavior. Keep them separate from model scores. The included recovery records use the earlier connector preserved in scripts/recovery-connector.mjs.txt. Both study verifiers check their own collection version. Local replay cannot independently authenticate the model provider.
+
+## Repeat the scheduling queue with a flexible review order
+
+Use `npm run operator:verify-queue` to replay two rounds per model. Select `--queue` on the pilot, batch, Codex or report command to run this suite. Use a fresh directory per round and supply both directories to the report command to check repeated cases. A single interactive case starts with `npm run operator -- QUE-01`.
+
+Four synthetic cases use fixed seeds 73241 and 39128 to vary customer details and values. Each pair differs only in one updated permission. Calls one to four may be used freely. After the sync, all three permissions and the calendar must be checked before any write. The original dispatch suite retains its four-call initial review. Brief wording and records also differ, so the comparison cannot establish what caused a score difference.

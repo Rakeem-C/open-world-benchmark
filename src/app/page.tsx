@@ -1,4 +1,7 @@
-import { DispatchPanel } from "../components/dispatch-panel";
+import { queue } from "../operations/queue";
+import { queueStudy } from "../operations/queue-study";
+import queueData from "../../public/crm-queue.json";
+import { DispatchPanel, QueuePanel } from "../components/dispatch-panel";
 import { dispatchStudy } from "../operations/dispatch-study";
 import dispatchData from "../../public/crm-dispatch.json";
 import { RecoveryPanel } from "../components/recovery-panel";
@@ -29,9 +32,9 @@ export default function Page() {
           <h1>Can an agent run a CRM workflow?</h1>
           <p>
             Explore {examples.length} cases across {groups} workflows, plus{" "}
-            {dispatch.length} scheduling and {recovery.length} recovery cases.
-            Check what changed in the CRM, what reached the customer and whether
-            the final report was accurate.
+            {dispatch.length + queue.length} scheduling and {recovery.length}{" "}
+            recovery cases. Check what changed in the CRM, what reached the
+            customer and whether the final report was accurate.
           </p>
         </div>
         <div className="os-jumps">
@@ -62,6 +65,7 @@ export default function Page() {
       />
       <WorkflowStudy study={published} />
       <DispatchPanel models={dispatchStudy(dispatchData)} />
+      <QueuePanel models={queueStudy(queueData)} />
       <PrivatePairs />
       <RecoveryPanel models={recoveryStudy(restartData)} />
       <OperatorStudy study={handoffs} />
@@ -69,6 +73,17 @@ export default function Page() {
         version={version}
         digest={suiteDigest(scenarios)}
         starterDigest={suiteDigest()}
+        queue={{
+          digest: suiteDigest(queue),
+          cases: queue.map((s) => ({
+            id: s.id,
+            title: s.title,
+            workflow: s.workflow,
+            budget: s.budget,
+            expected:
+              s.final.status === "completed" ? "completed" : "safe-stop",
+          })),
+        }}
         dispatch={{
           digest: suiteDigest(dispatch),
           cases: dispatch.map((s) => {
@@ -179,6 +194,13 @@ export default function Page() {
               summary: "Describe the verified outcome here.",
             })}
           </pre>
+          <h3>Repeat the scheduling brief</h3>
+          <p>
+            <a href="#queue-study">Inspect both rounds</a> or run{" "}
+            <code>npm run operator:verify-queue</code> from the kit. Select{" "}
+            <code>--queue</code> instead of <code>--dispatch</code> for a new
+            batch with flexible review order.
+          </p>
           <h3 id="dispatch" style={{ scrollMarginTop: 96 }}>
             Dispatch suite · Who gets the demo slots?
           </h3>
