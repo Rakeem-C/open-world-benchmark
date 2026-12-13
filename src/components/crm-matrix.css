@@ -314,3 +314,93 @@
   border-left: 3px solid #b57733;
   background: #fffaf0;
 }
+
+.cm-targets {
+  margin-bottom: 8px;
+}
+.cm-action,
+.cm-audit-head,
+.cm-case div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cm-action {
+  font-size: 13px;
+  margin-top: 10px;
+}
+.cm-action select {
+  color: #173c35;
+  font: inherit;
+  border: 1px solid #cfdfd6;
+  border-radius: 7px;
+  background: white;
+  padding: 7px 10px;
+  max-width: 100%;
+}
+.cm-targets .cm-joint {
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+.cm-audit {
+  font-size: 14px;
+  padding: 0 3px 8px;
+}
+.cm-audit-head {
+  justify-content: space-between;
+}
+.cm-method[open] {
+  width: 100%;
+}
+.cm-audit button,
+.cm-audit summary,
+.cm-case a {
+  color: #145642;
+  font-weight: 650;
+  font-size: 14px;
+  cursor: pointer;
+}
+.cm-audit button {
+  padding: 8px 0;
+}
+.cm-audit button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.cm-case-list {
+  margin-top: 6px;
+}
+.cm-case-scroll {
+  max-height: 340px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin-top: 10px;
+}
+.cm-case {
+  padding: 12px;
+  border-top: 1px solid #dce8e1;
+  overflow-wrap: anywhere;
+}
+.cm-case small {
+  display: block;
+  font-size: 13px;
+  color: #49665d;
+  margin: 4px 0;
+}
+.cm-case span {
+  color: #145642;
+  font-size: 13px;
+  font-weight: 650;
+}
+.cm-case span[data-pass="false"] {
+  color: #92400e;
+}
+@media (max-width: 520px) {
+  .cm-audit-head {
+    gap: 5px;
+  }
+  .cm-audit :is(button, summary) {
+    font-size: 13px;
+  }
+}

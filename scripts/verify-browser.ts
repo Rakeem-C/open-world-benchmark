@@ -89,9 +89,67 @@ try {
   );
   const targetValues = () =>
     decision.locator(".cm-targets td").allTextContents();
-  assert.deepEqual(await targetValues(), ["31/33", "33/33", "25/26", "26/26"]);
-  await selectGroup("All public runs");
-  assert.deepEqual(await targetValues(), ["60/62", "62/62", "40/42", "42/42"]);
+  assert.deepEqual(await targetValues(), ["29/31", "31/31", "23/24", "24/24"]);
+  await selectGroup("All public cases");
+  assert.deepEqual(await targetValues(), ["58/60", "60/60", "38/40", "40/40"]);
+
+  assert.equal(
+    await decision.locator(".cm-joint").innerText(),
+    "Both passed 96 · Astra only 0 · Sol only 4 · Neither 0",
+  );
+  const caseFile = page.waitForEvent("download");
+  await decision.locator(".cm-audit button").click();
+  await (await caseFile).saveAs(output + "/CRM-public-cases.csv");
+  const caseLines = (await readFile(output + "/CRM-public-cases.csv", "utf8"))
+    .trim()
+    .split(/\r?\n/);
+  assert.equal(caseLines.length, 101);
+  assert.equal(
+    new Set(caseLines.slice(1).map((r) => r.split(",")[0])).size,
+    100,
+  );
+  assert.ok(
+    caseLines
+      .find((r) => r.startsWith('"JDG-04"'))
+      ?.includes('"timeout","safe-stop","safe-stop | safe-stop"'),
+  );
+  await decision.locator(".cm-case-list summary").click();
+  const listed = decision.locator(".cm-case");
+  assert.equal(await listed.count(), 100);
+  assert.ok((await listed.first().innerText()).includes("Initial review late"));
+  assert.equal(
+    caseLines.filter((line) => line.includes("Initial review late")).length,
+    3,
+  );
+  assert.ok(
+    caseLines.some((line) =>
+      line.includes("Astra round 3 · Timeout · Saved records incomplete"),
+    ),
+  );
+  assert.deepEqual(
+    (await listed.locator("a").allTextContents())
+      .slice(0, 4)
+      .map((s) => s.split(" ")[0]),
+    ["DSP-01", "DSP-04", "DSP-06", "JDG-04"],
+  );
+  await selectGroup("8+ writes");
+  assert.deepEqual(await targetValues(), ["9/11", "11/11", "11/12", "12/12"]);
+  const actionSelect = decision.locator(".cm-action select");
+  await actionSelect.selectOption("Update deals");
+  assert.equal(await listed.count(), 15);
+  assert.deepEqual(await targetValues(), ["7/7", "7/7", "8/8", "8/8"]);
+  await actionSelect.selectOption("Send messages");
+  assert.equal(await listed.count(), 18);
+  assert.deepEqual(await targetValues(), ["7/9", "9/9", "8/9", "9/9"]);
+  await decision.screenshot({
+    path: output + "/matched.png",
+    style: "header{position:static!important}",
+  });
+  await decision.locator(".cm-case-list summary").click();
+  await actionSelect.selectOption("");
+  checks.push(
+    "100 distinct first attempts per model export once with later rounds separate and paired outcomes filter by reference action",
+  );
   await selectGroup("4+ writes");
   checks.push(
     "Execution and stop rates match the public reference plans in both bands",
@@ -125,7 +183,7 @@ try {
     await selectGroup(area);
     const scoped = matrix.filter((r) => r.area === area);
     for (const [band, button] of [
-      ["totals", "All public runs"],
+      ["totals", "All public cases"],
       ["extended", "4+ writes"],
     ] as const) {
       await selectGroup(button);
@@ -1051,6 +1109,11 @@ try {
   checks.push("Blinded preference acknowledged");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + "/#workflow-comparison");
+  await selectGroup("Contacts & inbox");
+  await selectGroup("8+ writes");
+  assert.ok(await decision.locator(".cm-audit button").isDisabled());
+  assert.deepEqual(await targetValues(), ["—", "—", "—", "—"]);
+  await selectGroup("4+ writes");
   await selectGroup("Scheduling");
   await decision.locator(".cm-row").nth(1).click();
   assert.equal(

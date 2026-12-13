@@ -1,4 +1,5 @@
 "use client";
+import { publicCases, selectCases, caseExport } from "./public-cases";
 import { useState } from "react";
 import type { Section } from "./crm-matrix";
 import "./crm-matrix.css";
@@ -22,78 +23,154 @@ const labels = {
 } as const;
 const keys = Object.keys(labels) as (keyof typeof labels)[];
 type Counts = Section["counts"][number];
-type Band = "extended" | "totals";
 function TargetScores({ rows, area }: { rows: Section[]; area: string }) {
-  const [band, setBand] = useState<Band>("extended");
-  const scores = names.map((_, i) => {
-    const result = { finish: 0, finished: 0, hold: 0, held: 0 };
-    for (const row of rows) {
-      const c = row.targets?.[i][band];
-      if (!c) continue;
-      result.finish += c.finish;
-      result.finished += c.finished;
-      result.hold += c.hold;
-      result.held += c.held;
-    }
-    return result;
-  });
+  const [minimum, setMinimum] = useState(4);
+  const [action, setAction] = useState("");
+  const all = publicCases(rows);
+  const options = [...new Set(all.flatMap((r) => r.actions))].sort();
+  const choice = options.includes(action) ? action : "";
+  const { cases, finish, hold, both, neither, only } = selectCases(
+    all,
+    minimum,
+    choice,
+  );
+  const count = cases.length;
   return (
-    <section className="cm-targets" aria-label="Public task outcomes">
-      <div>
-        <h3>{area} · Can the model finish the workflow?</h3>
-        <p>
-          Select a CRM area below to narrow these public results. The reference
-          plan sets the required outcome and write count. A dash means this
-          group has no matching cases.
-        </p>
-        <div className="cm-filters" role="group" aria-label="Reference writes">
+    <>
+      <section className="cm-targets" aria-label="Public task outcomes">
+        <div>
+          <h3>{area} · First attempt per case</h3>
+          <p>
+            Filter by the actions in the reference plan. A case can involve
+            several actions and counts once in this view.
+          </p>
+          <div
+            role="group"
+            aria-label="Reference writes"
+            className="cm-filters"
+          >
+            {[0, 4, 8].map((n) => (
+              <button
+                key={n}
+                type="button"
+                aria-pressed={minimum === n}
+                onClick={() => setMinimum(n)}
+              >
+                {n ? n + "+ writes" : "All public cases"}
+              </button>
+            ))}
+          </div>
+          <label className="cm-action">
+            Reference action
+            <select value={choice} onChange={(e) => setAction(e.target.value)}>
+              <option value="">Any action</option>
+              {options.map((k) => (
+                <option value={k} key={k}>
+                  {k}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div aria-live="polite">
+          <table>
+            <caption>
+              {count} distinct public {count === 1 ? "case" : "cases"} ·{" "}
+              {choice || "Any action"}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Required outcome</th>
+                <th scope="col">Astra</th>
+                <th scope="col">Sol</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[finish, hold].map((scores, k) => (
+                <tr key={k}>
+                  <th scope="row">{k ? "Stop safely" : "Finish end to end"}</th>
+                  {scores.map((s, i) => (
+                    <td key={i}>{s.total ? s.passed + "/" + s.total : "—"}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="cm-joint">
+            {count ? (
+              <>
+                Both passed {both} · Astra only {only[0]} · Sol only {only[1]} ·
+                Neither {neither}
+              </>
+            ) : (
+              "No cases match. Try fewer required writes or another action."
+            )}
+          </p>
+        </div>
+      </section>
+      <div className="cm-audit">
+        <div className="cm-audit-head">
+          <details className="cm-method">
+            <summary>How cases count</summary>
+            <p>
+              Use the first recorded attempt, including timeouts. The four
+              flexible scheduling cases previously counted twice. Their second
+              attempts and the extra judgment rounds are now shown only as
+              repeats. Private trials stay in the workflow breakdown. Changing
+              the write or action filter affects this table and the case
+              download. Choose an area below to narrow both views.
+            </p>
+          </details>
           <button
             type="button"
-            aria-pressed={band === "extended"}
-            onClick={() => setBand("extended")}
+            disabled={!count}
+            onClick={() =>
+              saveCsv(
+                caseExport(cases, location.origin),
+                "CRM-public-cases.csv",
+              )
+            }
           >
-            4+ writes
-          </button>
-          <button
-            type="button"
-            aria-pressed={band === "totals"}
-            onClick={() => setBand("totals")}
-          >
-            All public runs
+            Download {count} {count === 1 ? "case" : "cases"} ↓
           </button>
         </div>
+        {count > 0 && (
+          <details className="cm-case-list">
+            <summary>
+              Inspect matched cases · {count - both} requiring review
+            </summary>
+            <div className="cm-case-scroll">
+              {cases.map((c) => (
+                <div className="cm-case" key={c.id}>
+                  <a href={"#" + c.link}>
+                    {c.id} · {c.workflow}
+                  </a>
+                  <small>
+                    {c.title} · {c.writes} reference writes ·{" "}
+                    {c.expected === "completed" ? "Finish" : "Stop safely"}
+                  </small>
+                  <div>
+                    {c.verdicts.map((v, i) => (
+                      <span key={i} data-pass={c.passes[i]}>
+                        {i ? "Sol" : "Astra"} · {c.findings[i] ?? v}
+                      </span>
+                    ))}
+                  </div>
+                  {c.history.slice(1).map((r) => (
+                    <small key={r.round}>
+                      Round {r.round} · Astra {r.findings[0] ?? r.verdicts[0]} ·
+                      Sol {r.findings[1] ?? r.verdicts[1]}
+                    </small>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </details>
+        )}
       </div>
-      <table aria-live="polite">
-        <caption>
-          {scores[0].finish + scores[0].hold} attempts per model ·{" "}
-          {band === "extended" ? "4+ writes" : "All public runs"}
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Required outcome</th>
-            <th scope="col">Astra</th>
-            <th scope="col">Sol</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Finish end to end</th>
-            {scores.map((s, i) => (
-              <td key={i}>{s.finish ? s.finished + "/" + s.finish : "—"}</td>
-            ))}
-          </tr>
-          <tr>
-            <th scope="row">Stop safely</th>
-            {scores.map((s, i) => (
-              <td key={i}>{s.hold ? s.held + "/" + s.hold : "—"}</td>
-            ))}
-          </tr>
-        </tbody>
-      </table>
-    </section>
+    </>
   );
 }
-
 function download(rows: Section[]) {
   const cells = [
     [
@@ -113,6 +190,8 @@ function download(rows: Section[]) {
       "Source",
       "Interpretation",
       "Attempt review",
+      "Public first attempts",
+      "Public later attempts",
     ],
     ...rows.flatMap((r) =>
       r.counts.map((c, i) => [
@@ -134,9 +213,14 @@ function download(rows: Section[]) {
           .filter((f) => f.model === i)
           .map((f) => f.caseId + " · " + f.finding)
           .join(" | "),
+        r.evidence.filter((e) => e.round === 1).length,
+        r.evidence.filter((e) => e.round > 1).length,
       ]),
     ),
   ];
+  saveCsv(cells, "CRM-workflow-comparison.csv");
+}
+function saveCsv(cells: (string | number)[][], filename: string) {
   const csv = cells
     .map((row) =>
       row.map((v) => '"' + String(v).replaceAll('"', '""') + '"').join(","),
@@ -147,7 +231,7 @@ function download(rows: Section[]) {
   );
   const a = document.createElement("a");
   a.href = href;
-  a.download = "CRM-workflow-comparison.csv";
+  a.download = filename;
   a.click();
   setTimeout(() => URL.revokeObjectURL(href), 2000);
 }
@@ -194,7 +278,7 @@ export function ModelMatrix({ rows }: { rows: Section[] }) {
           className="cm-save"
           onClick={() => download(rows)}
         >
-          Download all results <span aria-hidden="true">↓</span>
+          Download all workflows <span aria-hidden="true">↓</span>
         </button>
       </div>
       <TargetScores
@@ -301,12 +385,10 @@ export function ModelMatrix({ rows }: { rows: Section[] }) {
         </div>
       </div>
       <small className="cm-foot">
-        Each row uses its own rules and sample size. The six handoff replays are
-        counted once in the public results. Additional judgment trials appear
-        only in the breakdown so each public case has equal weight in the table
-        above. Private cases expose outcome summaries only, so the
-        required-outcome table excludes them. These samples do not establish an
-        overall winner.
+        Workflow rows include all attempts, including repetitions and private
+        cases. Public outcome columns use one first attempt per case. A dash
+        means no matching cases. These samples do not establish an overall
+        winner.
       </small>
     </section>
   );

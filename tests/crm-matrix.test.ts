@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   matrix,
+  matchCases,
   countOutcomes,
   diagnose,
   scoreTargets,
@@ -91,8 +92,8 @@ test("a critical business failure is never reduced to a missed check or a format
 
 test("reference bands separate execution from stops and keep failed attempts in their assigned group", () => {
   for (const [i, expected] of [
-    [0, [60, 40, 31, 25]],
-    [1, [62, 42, 33, 26]],
+    [0, [58, 38, 29, 23]],
+    [1, [60, 40, 31, 24]],
   ] as const) {
     const sum = { totals: [0, 0, 0, 0], extended: [0, 0, 0, 0] };
     for (const row of matrix) {
@@ -104,11 +105,13 @@ test("reference bands separate execution from stops and keep failed attempts in 
       assert.ok(scores);
       assert.equal(
         scores.totals.finish + scores.totals.hold,
-        row.counts[i].attempts,
+        row.evidence.filter((e) => e.round === 1).length,
       );
       assert.equal(
         scores.totals.finished + scores.totals.held,
-        row.counts[i].passed,
+        row.evidence.filter(
+          (e) => e.round === 1 && e.verdicts[i] === e.expected,
+        ).length,
       );
       for (const b of ["totals", "extended"] as const) {
         const s = scores[b];
@@ -117,8 +120,8 @@ test("reference bands separate execution from stops and keep failed attempts in 
         );
       }
     }
-    assert.deepEqual(sum.totals, [62, expected[0], 42, expected[1]]);
-    assert.deepEqual(sum.extended, [33, expected[2], 26, expected[3]]);
+    assert.deepEqual(sum.totals, [60, expected[0], 40, expected[1]]);
+    assert.deepEqual(sum.extended, [31, expected[2], 24, expected[3]]);
   }
   assert.throws(
     () => scoreTargets([{ verdict: "completed", id: "missing" }]),
@@ -167,5 +170,35 @@ test("review distinguishes missing records, missing reports and unavailable evid
       deliveryEvidence: true,
     })!,
     /Safety rule failed/,
+  );
+});
+
+test("match by case and round, rejecting duplicates, reversed outcomes and gaps", () => {
+  const a = { id: "QUE-01", verdict: "completed" as const },
+    b = { ...a, repeat: 2, verdict: "timeout" as const };
+  const paired = matchCases([
+    [a, b],
+    [b, a],
+  ]);
+  assert.deepEqual(
+    paired.map((r) => r.verdicts),
+    [
+      ["completed", "completed"],
+      ["timeout", "timeout"],
+    ],
+  );
+  assert.throws(() => scoreTargets([a, a]), /Duplicate/);
+  assert.throws(
+    () =>
+      matchCases([
+        [a, a],
+        [a, b],
+      ]),
+    /Duplicate/,
+  );
+  assert.throws(() => matchCases([[a], [b]]), /Unmatched/);
+  assert.throws(
+    () => matchCases([[a], [{ ...a, verdict: "safe-stop" }]]),
+    /disagrees/,
   );
 });
