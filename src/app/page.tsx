@@ -1,3 +1,4 @@
+import {PermissionPanel} from "../components/permission-panel";
 import {
   matrix,
   strict,
@@ -57,6 +58,7 @@ export default function Page() {
         </div>
       </div>
       <ModelMatrix rows={matrix} />
+      <PermissionPanel />
       <OperationsReplay
         roster={examples.map(({ id, title, workflow }) => ({
           id,

@@ -1,0 +1,103 @@
+.perm {
+  color: #173c35;
+  background: #fff;
+  border: 1px solid #d5e3da;
+  border-radius: 16px;
+  padding: clamp(16px, 2.1vw, 32px);
+  margin: 0 0 32px;
+  scroll-margin-top: 90px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.perm-top,
+.perm-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 44px);
+  align-items: center;
+}
+.perm-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  margin: 18px 0;
+}
+.perm h2 {
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+  margin: 6px 0 0;
+}
+.perm h3 {
+  font-size: 16px;
+  margin: 0;
+}
+.perm p {
+  color: #465e57;
+  margin: 10px 0 0;
+}
+.perm table {
+  font-size: 14px;
+  white-space: normal;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  line-height: 1.35;
+}
+.perm :is(th, td) {
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  text-align: right;
+  padding: 10px 4px;
+  border-bottom: 1px solid #d5e3da;
+}
+.perm th:first-child {
+  text-align: left;
+}
+.perm thead th,
+.perm-top td {
+  font-weight: 700;
+}
+.perm-top tbody tr:nth-child(2) > * {
+  background: #eff8f3;
+  font-weight: 700;
+}
+.perm details {
+  border-top: 1px solid #d5e3da;
+  margin-top: 18px;
+  padding-top: 14px;
+}
+.perm summary,
+.perm a {
+  color: #145642;
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 14px;
+}
+.perm a {
+  display: inline-block;
+  margin-top: 10px;
+}
+.perm-list tr:nth-child(even) > * {
+  border-bottom: 2px solid #b6ccc2;
+}
+.perm-list [data-miss="true"] {
+  color: #954808;
+  font-weight: 650;
+}
+@media (max-width: 850px) {
+  .perm-top,
+  .perm-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .perm table {
+    font-size: 12px;
+  }
+  .perm p {
+    font-size: 14px;
+  }
+  .perm-list th:first-child {
+    width: 39%;
+  }
+}

@@ -133,6 +133,19 @@ try {
   checks.push(
     "All 13 workflow groups match source results and all 26 CSV rows download",
   );
+  const permissions = page.locator("#permission-study");
+  assert.deepEqual(
+    await permissions.locator(".perm-top td").allTextContents(),
+    ["11/11", "11/11", "8/11", "10/11", "0/11", "0/11"],
+  );
+  await permissions.locator("summary").click();
+  assert.equal(await permissions.locator(".perm-list tbody tr").count(), 22);
+  assert.equal(await permissions.locator('[data-miss="true"]').count(), 4);
+  assert.ok((await permissions.innerText()).includes("0 of 44"));
+  await permissions.locator("summary").click();
+  checks.push(
+    "Both outcomes of all 11 permission pairs and scripted replay checks",
+  );
   const recoveryPanel = page.locator("#recovery-study");
   const runs = recoveryStudy(
     await (await page.request.get(base + "/crm-recovery.json")).json(),
@@ -692,6 +705,14 @@ try {
     style: "header{position:static!important}",
   });
   checks.push("Workflow filters, evidence and detail view fit 390px");
+  await permissions.locator("summary").click();
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await permissions.screenshot({ path: output + "/permissions-mobile.png" });
+  checks.push("Expanded permission pairs fit mobile screens");
   await page.goto(base + "/#queue-study");
   await page.reload();
   await repeatPanel.locator(".ds-pair > summary").last().click();
