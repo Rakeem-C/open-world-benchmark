@@ -223,3 +223,80 @@
 .pp-group[id] {
   scroll-margin-top: 100px;
 }
+
+.cm-targets {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(16px, 3vw, 44px);
+  background: #f1f8f5;
+  padding: clamp(14px, 2vw, 24px);
+  border-radius: 12px;
+  align-items: center;
+  margin: 16px 0 22px;
+}
+.cm-targets h3 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.025em;
+}
+.cm-targets p {
+  font-size: 14px;
+  margin: 6px 0 12px;
+}
+.cm-targets table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.cm-targets caption {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 650;
+  color: #397063;
+  padding-bottom: 6px;
+}
+.cm-targets :is(th, td) {
+  padding: 10px 3px;
+  text-align: right;
+  border-bottom: 1px solid #cfdfd6;
+}
+.cm-targets th:first-child {
+  text-align: left;
+}
+.cm-targets tbody th {
+  font-weight: 500;
+}
+.cm-targets td {
+  font-size: 17px;
+  font-weight: 700;
+}
+@media (max-width: 850px) {
+  .cm-targets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .cm-targets table,
+  .cm-targets caption {
+    font-size: 12px;
+  }
+  .cm-targets td {
+    font-size: 14px;
+  }
+}
+
+.cm-targets table {
+  white-space: normal;
+  min-width: 0;
+}
+.cm-targets th {
+  font-size: inherit;
+  color: inherit;
+  background: transparent;
+}
+.cm-targets thead th {
+  font-weight: 650;
+}
+.cm-targets tbody tr:last-child th {
+  border-bottom: 0;
+}

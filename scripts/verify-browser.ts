@@ -70,6 +70,15 @@ try {
   const selectGroup = async (name: string) =>
     decision.getByRole("button", { name, exact: true }).click();
   assert.equal(await decision.locator(".cm-row").count(), 4);
+  const targetValues = () =>
+    decision.locator(".cm-targets td").allTextContents();
+  assert.deepEqual(await targetValues(), ["16/18", "18/18", "14/15", "14/15"]);
+  await selectGroup("All public runs");
+  assert.deepEqual(await targetValues(), ["43/45", "45/45", "26/27", "26/27"]);
+  await selectGroup("4+ writes");
+  checks.push(
+    "Execution and stop rates match the public reference plans in both bands",
+  );
   await selectGroup("All workflows");
   const choices = decision.locator(".cm-row");
   assert.equal(await choices.count(), matrix.length);
@@ -111,6 +120,8 @@ try {
     .trim()
     .split(/\r?\n/);
   assert.equal(lines.length, 27);
+  assert.ok(lines[0].includes("Public 4+ writes Finish required"));
+  assert.ok(lines[5].includes('"4","2","4","3"'));
   assert.ok(
     lines[1].includes("Renewal and invoicing") &&
       lines[1].includes("GPT-6.2 Astra"),

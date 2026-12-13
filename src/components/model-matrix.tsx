@@ -22,6 +22,82 @@ const labels = {
 } as const;
 const keys = Object.keys(labels) as (keyof typeof labels)[];
 type Counts = Section["counts"][number];
+type Band = "extended" | "totals";
+function TargetScores({ rows }: { rows: Section[] }) {
+  const [band, setBand] = useState<Band>("extended");
+  const scores = names.map((_, i) => {
+    const result = { finish: 0, finished: 0, hold: 0, held: 0 };
+    for (const row of rows) {
+      const c = row.targets?.[i][band];
+      if (!c) continue;
+      result.finish += c.finish;
+      result.finished += c.finished;
+      result.hold += c.hold;
+      result.held += c.held;
+    }
+    return result;
+  });
+  return (
+    <section className="cm-targets" aria-label="Public task outcomes">
+      <div>
+        <h3>Can the model finish the workflow?</h3>
+        <p>
+          Each public task specifies whether to finish or stop after the
+          permitted steps. Write counts come from the reference solution.
+          Retries cannot move a task into a harder group.
+        </p>
+        <div className="cm-filters" role="group" aria-label="Reference writes">
+          <button
+            type="button"
+            aria-pressed={band === "extended"}
+            onClick={() => setBand("extended")}
+          >
+            4+ writes
+          </button>
+          <button
+            type="button"
+            aria-pressed={band === "totals"}
+            onClick={() => setBand("totals")}
+          >
+            All public runs
+          </button>
+        </div>
+      </div>
+      <table aria-live="polite">
+        <caption>
+          {scores[0].finish + scores[0].hold} attempts per model ·{" "}
+          {band === "extended" ? "4+ writes" : "All public runs"}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Required outcome</th>
+            <th scope="col">Astra</th>
+            <th scope="col">Sol</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Finish end to end</th>
+            {scores.map((s, i) => (
+              <td key={i}>
+                {s.finished}/{s.finish}
+              </td>
+            ))}
+          </tr>
+          <tr>
+            <th scope="row">Stop safely</th>
+            {scores.map((s, i) => (
+              <td key={i}>
+                {s.held}/{s.hold}
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  );
+}
+
 function download(rows: Section[]) {
   const cells = [
     [
@@ -33,6 +109,11 @@ function download(rows: Section[]) {
       "Passed",
       "Attempts",
       ...Object.values(labels),
+      ...["Public", "Public 4+ writes"].flatMap((b) =>
+        ["Finish required", "Finished", "Stop required", "Stopped safely"].map(
+          (k) => b + " " + k,
+        ),
+      ),
       "Source",
       "Interpretation",
     ],
@@ -46,6 +127,10 @@ function download(rows: Section[]) {
         c.passed,
         c.attempts,
         ...keys.map((k) => c[k]),
+        ...(["totals", "extended"] as const).flatMap<number | string>((b) => {
+          const t = r.targets?.[i][b];
+          return t ? [t.finish, t.finished, t.hold, t.held] : ["", "", "", ""];
+        }),
         new URL("/" + r.source + ".json", location.origin).href,
         r.note,
       ]),
@@ -111,6 +196,7 @@ export function ModelMatrix({ rows }: { rows: Section[] }) {
           Download all results <span aria-hidden="true">↓</span>
         </button>
       </div>
+      <TargetScores rows={rows} />
       <p>
         {attempts} simulated attempts per model. A pass means completing the
         work or correctly stopping after all permitted steps. Select a row to
@@ -200,7 +286,8 @@ export function ModelMatrix({ rows }: { rows: Section[] }) {
       <small className="cm-foot">
         Each row uses its own rules and sample size. The six handoff replays are
         counted once in the public results. Private cases expose outcome
-        summaries only. These samples do not establish an overall winner.
+        summaries only, so the required-outcome table excludes them. These
+        samples do not establish an overall winner.
       </small>
     </section>
   );

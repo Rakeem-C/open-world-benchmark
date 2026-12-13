@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { matrix, countOutcomes } from "../src/components/crm-matrix";
+import {
+  matrix,
+  countOutcomes,
+  scoreTargets,
+} from "../src/components/crm-matrix";
 
 test("workflow comparison accounts for each published attempt once and keeps repeat designs separate", () => {
   assert.equal(matrix.length, 13);
@@ -71,4 +75,46 @@ test("a critical business failure is never reduced to a missed check or a format
   assert.equal(result.exportOnly, 0);
   assert.equal(result.timeout, 1);
   assert.throws(() => countOutcomes([]));
+});
+
+test("reference bands separate execution from stops and keep failed attempts in their assigned group", () => {
+  for (const [i, expected] of [
+    [0, [43, 26, 16, 14]],
+    [1, [45, 26, 18, 14]],
+  ] as const) {
+    const sum = { totals: [0, 0, 0, 0], extended: [0, 0, 0, 0] };
+    for (const row of matrix) {
+      const scores = row.targets?.[i];
+      if (row.source === "crm-pairs") {
+        assert.equal(row.targets, null);
+        continue;
+      }
+      assert.ok(scores);
+      assert.equal(
+        scores.totals.finish + scores.totals.hold,
+        row.counts[i].attempts,
+      );
+      assert.equal(
+        scores.totals.finished + scores.totals.held,
+        row.counts[i].passed,
+      );
+      for (const b of ["totals", "extended"] as const) {
+        const s = scores[b];
+        [s.finish, s.finished, s.hold, s.held].forEach(
+          (v, j) => (sum[b][j] += v),
+        );
+      }
+    }
+    assert.deepEqual(sum.totals, [45, expected[0], 27, expected[1]]);
+    assert.deepEqual(sum.extended, [18, expected[2], 15, expected[3]]);
+  }
+  assert.throws(
+    () => scoreTargets([{ verdict: "completed", id: "missing" }]),
+    /Missing public/,
+  );
+  assert.deepEqual(
+    scoreTargets([{ verdict: "timeout", id: "DSP-01" }]).extended.finish +
+      scoreTargets([{ verdict: "timeout", id: "DSP-01" }]).extended.hold,
+    1,
+  );
 });
