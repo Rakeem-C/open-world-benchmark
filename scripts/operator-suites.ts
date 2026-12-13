@@ -1,3 +1,4 @@
+import { judgment } from "../src/operations/judgment";
 import { portfolio } from "../src/operations/portfolio";
 import { meeting } from "../src/operations/meeting";
 import { queue } from "../src/operations/queue";
@@ -14,8 +15,10 @@ export const cases = [
   ...queue,
   ...meeting,
   ...portfolio,
+  ...judgment,
 ];
 export const suiteOptions = {
+  judgment: { type: "boolean" },
   portfolio: { type: "boolean" },
   meeting: { type: "boolean" },
   queue: { type: "boolean" },
@@ -32,6 +35,7 @@ export function selectSuite(flags: Flags) {
       .filter(Boolean).length > 1
   )
     throw Error("Choose one suite");
+  if (flags.judgment) return judgment;
   if (flags.portfolio) return portfolio;
   if (flags.meeting) return meeting;
   if (flags.queue) return queue;

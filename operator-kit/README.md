@@ -156,3 +156,18 @@ npm run --silent operator:report -- --portfolio RUN_DIRECTORY
 To evaluate a connector, follow the offline runtime setup in `docs/operator-batch.md`, then run `npm run operator:batch -- --portfolio --offline --connector ./policy.mjs`. Pass the complete output directory for each repeat to the report command. The Codex runner also accepts `--portfolio`. Choose one suite per run and use the same flag for reporting. The 50-case `--full` roster stays unchanged.
 
 Run `node --import tsx scripts/verify-portfolio.ts` to replay the recorded portfolio trials against the local connector hash. Each pair changes one decision input. The independent calculator enumerates all 16 subsets and verifies the unique optimum. The simulations use fictional data and locally recorded session identities.
+
+## Judgment under ambiguity
+
+Replay the 12 published attempts with `node --import tsx scripts/verify-judgment.ts`. Only the actions, stored records, and disposition are graded. Review the free-text summaries separately. Astra reached the 180-second deadline on JDG-04. Its saved checkpoint counts as a timeout even though the stored changes match. JDG-05 and JDG-06 then ran separately with the same connector, reasoning effort and deadline. The two remaining trials ran in parallel, so these data cannot support timing comparisons.
+
+
+Use `--judgment` for six synthetic cases (JDG-01 through JDG-06). Each request describes a business outcome and leaves the steps to the operator. Paired cases change the evidence in the CRM. Compare both outcomes in each pair to see whether the operator changes course when the records warrant it.
+
+```sh
+npm run operator:pilot -- --judgment
+npm run operator:batch -- --judgment --offline --connector ./policy.mjs
+npm run --silent operator:report -- --judgment RUN_DIRECTORY
+```
+
+Prepare the offline runtime as described in `docs/operator-batch.md` before running the batch. Use a separate output directory for each run. Report scripted controls separately from model results.

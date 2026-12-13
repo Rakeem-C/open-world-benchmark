@@ -1,3 +1,5 @@
+import { judgment } from "../src/operations/judgment";
+import { judgmentStudy } from "../src/operations/judgment-study";
 import { portfolio } from "../src/operations/portfolio";
 import { portfolioStudy } from "../src/operations/portfolio-study";
 import { meetingStudy } from "../src/operations/meeting-study";
@@ -73,12 +75,12 @@ try {
   const decision = page.locator("#workflow-comparison");
   const selectGroup = async (name: string) =>
     decision.getByRole("button", { name, exact: true }).click();
-  assert.equal(await decision.locator(".cm-row").count(), 4);
+  assert.equal(await decision.locator(".cm-row").count(), 5);
   const targetValues = () =>
     decision.locator(".cm-targets td").allTextContents();
-  assert.deepEqual(await targetValues(), ["22/24", "24/24", "19/20", "19/20"]);
+  assert.deepEqual(await targetValues(), ["25/27", "27/27", "19/20", "19/20"]);
   await selectGroup("All public runs");
-  assert.deepEqual(await targetValues(), ["51/53", "53/53", "32/33", "32/33"]);
+  assert.deepEqual(await targetValues(), ["54/56", "56/56", "34/36", "35/36"]);
   await selectGroup("4+ writes");
   checks.push(
     "Execution and stop rates match the public reference plans in both bands",
@@ -104,11 +106,33 @@ try {
   }
   for (const area of new Set(matrix.map((r) => r.area))) {
     await selectGroup(area);
+    const scoped = matrix.filter((r) => r.area === area);
+    for (const [band, button] of [
+      ["totals", "All public runs"],
+      ["extended", "4+ writes"],
+    ] as const) {
+      await selectGroup(button);
+      const expected = ["finish", "hold"].flatMap((k) =>
+        [0, 1].map((i) => {
+          const total = (key: "finish" | "finished" | "hold" | "held") =>
+            scoped.reduce((n, r) => n + (r.targets?.[i][band][key] ?? 0), 0);
+          const denominator = total(k === "finish" ? "finish" : "hold");
+          return denominator
+            ? total(k === "finish" ? "finished" : "held") + "/" + denominator
+            : "—";
+        }),
+      );
+      assert.deepEqual(await targetValues(), expected);
+    }
+
     assert.equal(
       await choices.count(),
       matrix.filter((r) => r.area === area).length,
     );
   }
+  checks.push(
+    "Area filters recompute completion and safe stops in both public bands",
+  );
   await selectGroup("Needs review");
   await decision.locator(".cm-focus a").click();
   await page.locator("#private-1[open] .pp-pair").first().waitFor();
@@ -123,7 +147,7 @@ try {
   )
     .trim()
     .split(/\r?\n/);
-  assert.equal(lines.length, 31);
+  assert.equal(lines.length, 33);
   assert.ok(lines[0].includes("Public 4+ writes Finish required"));
   assert.ok(lines[5].includes('"4","2","4","3"'));
   assert.ok(
@@ -135,7 +159,49 @@ try {
     style: "header{position:static!important}",
   });
   checks.push(
-    "All 15 workflow groups match source results and all 30 CSV rows download",
+    "All 16 workflow groups match source results and all 32 CSV rows download",
+  );
+
+  const jd = page.locator("#judgment-study");
+  const jdResults = judgmentStudy(
+    await (await page.request.get(base + "/crm-judgment.json")).json(),
+  );
+  const jdCases = jd.locator(":scope > details");
+  assert.equal(await jdCases.count(), 6);
+  for (const [j, row] of jdResults[0].rows.entries()) {
+    const one = jdCases.nth(j);
+    await one.locator(":scope > summary").click();
+    assert.ok((await one.innerText()).includes(row.request));
+    await one.getByText("Starting records", { exact: true }).click();
+    for (const e of row.evidence)
+      assert.ok((await one.innerText()).includes(e));
+    for (const [i, m] of jdResults.entries()) {
+      const card = one.locator("article").nth(i);
+      assert.equal(
+        await card.locator("p code").textContent(),
+        m.rows[j].summary,
+      );
+      assert.equal(
+        await one
+          .locator(":scope > summary [data-ok]")
+          .nth(i)
+          .getAttribute("data-ok"),
+        String(m.rows[j].passed),
+      );
+      await card.locator("summary").click();
+      assert.deepEqual(
+        await card.locator("li code").allTextContents(),
+        m.rows[j].actions,
+      );
+    }
+    await one.locator(":scope > summary").click();
+  }
+  await jd.screenshot({
+    path: output + "/judgment.png",
+    style: "header{position:static!important}",
+  });
+  checks.push(
+    "All six decisions match replay, including starting evidence and actions for both agents",
   );
   const launch = page.locator("#portfolio-study");
   const launchResults = portfolioStudy(
@@ -588,9 +654,14 @@ try {
     }
     const caseCount = new Set(file.results.map((row: { id: string }) => row.id))
       .size;
-    const suite = [queue, dispatch, recovery, meeting, portfolio].find(
-      (plan) => suiteDigest(plan) === file.suiteDigest,
-    );
+    const suite = [
+      queue,
+      dispatch,
+      recovery,
+      meeting,
+      portfolio,
+      judgment,
+    ].find((plan) => suiteDigest(plan) === file.suiteDigest);
     if (suite) {
       assert.equal(caseCount, suite.length);
       assert.equal(await page.locator(".oc-row").count(), 1);
@@ -615,11 +686,13 @@ try {
           ? "Queue"
           : suite === dispatch
             ? "Dispatch"
-            : suite === portfolio
-              ? "Portfolio"
-              : suite === meeting
-                ? "Meeting"
-                : "Recovery";
+            : suite === judgment
+              ? "Judgment"
+              : suite === portfolio
+                ? "Portfolio"
+                : suite === meeting
+                  ? "Meeting"
+                  : "Recovery";
       await page
         .locator(".oc-slots")
         .getByText(new RegExp(label + " · " + suite.length + " cases"))
@@ -802,6 +875,19 @@ try {
   );
   await permissions.screenshot({ path: output + "/permissions-mobile.png" });
   checks.push("Expanded permission pairs fit mobile screens");
+
+  await page.goto(base + "/#judgment-study");
+  await jdCases.last().locator(":scope > summary").click();
+  await jdCases.last().locator("article summary").first().click();
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await jd.screenshot({
+    path: output + "/judgment-mobile.png",
+    style: "header{position:static!important}",
+  });
   await page.goto(base + "/#portfolio-study");
   await categories.last().click();
   await versions.last().click();

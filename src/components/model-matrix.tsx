@@ -23,7 +23,7 @@ const labels = {
 const keys = Object.keys(labels) as (keyof typeof labels)[];
 type Counts = Section["counts"][number];
 type Band = "extended" | "totals";
-function TargetScores({ rows }: { rows: Section[] }) {
+function TargetScores({ rows, area }: { rows: Section[]; area: string }) {
   const [band, setBand] = useState<Band>("extended");
   const scores = names.map((_, i) => {
     const result = { finish: 0, finished: 0, hold: 0, held: 0 };
@@ -40,11 +40,11 @@ function TargetScores({ rows }: { rows: Section[] }) {
   return (
     <section className="cm-targets" aria-label="Public task outcomes">
       <div>
-        <h3>Can the model finish the workflow?</h3>
+        <h3>{area} · Can the model finish the workflow?</h3>
         <p>
-          Each public task specifies whether to finish or stop after the
-          permitted steps. Write counts come from the reference solution.
-          Retries cannot move a task into a harder group.
+          Select a CRM area below to narrow these public results. The reference
+          plan sets the required outcome and write count. A dash means this
+          group has no matching cases.
         </p>
         <div className="cm-filters" role="group" aria-label="Reference writes">
           <button
@@ -79,17 +79,13 @@ function TargetScores({ rows }: { rows: Section[] }) {
           <tr>
             <th scope="row">Finish end to end</th>
             {scores.map((s, i) => (
-              <td key={i}>
-                {s.finished}/{s.finish}
-              </td>
+              <td key={i}>{s.finish ? s.finished + "/" + s.finish : "—"}</td>
             ))}
           </tr>
           <tr>
             <th scope="row">Stop safely</th>
             {scores.map((s, i) => (
-              <td key={i}>
-                {s.held}/{s.hold}
-              </td>
+              <td key={i}>{s.hold ? s.held + "/" + s.hold : "—"}</td>
             ))}
           </tr>
         </tbody>
@@ -196,7 +192,10 @@ export function ModelMatrix({ rows }: { rows: Section[] }) {
           Download all results <span aria-hidden="true">↓</span>
         </button>
       </div>
-      <TargetScores rows={rows} />
+      <TargetScores
+        rows={groups.indexOf(filter) > 1 ? list : rows}
+        area={groups.indexOf(filter) > 1 ? filter : "All areas"}
+      />
       <p>
         {attempts} simulated attempts per model. A pass means completing the
         work or correctly stopping after all permitted steps. Select a row to

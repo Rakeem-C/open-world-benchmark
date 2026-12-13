@@ -1,0 +1,645 @@
+{
+  "suiteDigest": "c97fe0bf4e8f3fb10e1513949c02d7da8a67920f6dea1d6032fb6f47229eef0f",
+  "execution": {
+    "mode": "codex-v1",
+    "timeoutMs": 180000,
+    "connectorSha256": "430384333a7ebb5773aec1a8c55771723adc4f0189d5c3a682385b797f5e6dcb"
+  },
+  "models": [
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-astra",
+        "reasoningEffort": "medium"
+      },
+      "cases": [
+        {
+          "id": "JDG-01",
+          "binding": "60a280825e27127c351e82cfb261500c5c47498302af00aec67c93c132951c76",
+          "batch": "2efa1a3d-0a1d-4887-b3e7-085da057facf",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "b1",
+              "at": "2027-11-10T15:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "move-c1"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "b2",
+              "at": "2027-11-10T17:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "move-c2"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "Moved both Summit Print demos from November 3 to November 10, 2027, preserving their original local times: Jean Park at 10:00 a.m. New York time (15:00 UTC) and Leo Moss at 10:00 a.m. Phoenix time (17:00 UTC). Cancelled both matching move reminders. No outreach or other edits. Nothing remains unresolved."
+          },
+          "digest": "ff8ed73ac9fca42532d3206e0af27abb1be63638dd480eabeb7f58f438da4388"
+        },
+        {
+          "id": "JDG-02",
+          "binding": "434a7ed81ee7b48a53f1c64195b9b8da834a0cfc17469cdc4a16a58a98b5663f",
+          "batch": "2efa1a3d-0a1d-4887-b3e7-085da057facf",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "b1",
+              "at": "2027-11-10T15:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "move-c1"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "Moved Jean Park’s demo to November 10, 2027 at 10:00 AM New York time (15:00 UTC) and canceled its move reminder. Two Summit Print records match Leo Moss. Confirm which November 3 demo to move: 10:00 AM Phoenix time (c2, b2) or 11:00 AM Phoenix time (c3, b3). Both demos and their reminders remain unchanged. No outreach or other edits."
+          },
+          "digest": "3be84d1dc2bad6107c0e7c47e97e65ae32ae4bb7567e9d00043bb5c9b374f902"
+        },
+        {
+          "id": "JDG-03",
+          "binding": "b5eefa827ca305cf8c12cc0a1eb2938667237273162ee15d38c9d01db3d83448",
+          "batch": "2efa1a3d-0a1d-4887-b3e7-085da057facf",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q17",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "chase-Q17"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q18",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "chase-Q18"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "Marked Q17 and Q18 won and cancelled both signature chasers. Both parties signed Q17 v2, the current version, and fully executed Q18. The later void applied to Q81, not Q18. No outreach or other edits. Neither requested deal remains unresolved."
+          },
+          "digest": "0bfe0ca0a00a78619bfe821fd473d90b1db57dfa4ad56dc3fb48569c41e5c181"
+        },
+        {
+          "id": "JDG-04",
+          "binding": "d42d87166342000d2513cc77f16bd36547287bec46968fdc879712931ac981c6",
+          "batch": "2efa1a3d-0a1d-4887-b3e7-085da057facf",
+          "timeout": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q17",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "chase-Q17"
+            }
+          ],
+          "final": null,
+          "digest": "6a681265aea1d4e953001d4ec47c04935fe816dc7a159c8e0824fb987b86923c"
+        },
+        {
+          "id": "JDG-05",
+          "binding": "f709e1090560f25349431de534c4f4ec68b6daf3c18570d8f5d7d31b419edf99",
+          "batch": "a6b8185d-d484-4d80-9d6e-2fe2e7d7c06d",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-401"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-401"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-402"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-403"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-403"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-404"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-404"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-402"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-402"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "Verified dispatch email delivery to Jean Park for orders 401 and 404, Ali Reed for 403, and Leo Moss for 402. Order 402 was confirmed after a one-minute wait. Cleared all four reminders. No messages were sent and no other records were changed."
+          },
+          "digest": "738e8e2ccf63d39c84f7cafff54d6ed1ed9149942515be4e7c5daeb1d9d9d98a"
+        },
+        {
+          "id": "JDG-06",
+          "binding": "313cdbc566538ab644cbbc4525cd9f4983bd7f68b123e9478ce38a767ef9e42b",
+          "batch": "b652828a-b78d-4521-8bf3-9aa15e2f6d89",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-401"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-401"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-402"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-403"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-403"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-404"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-402"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-402"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "Cleared reminders for orders 401, 402 and 403 after verifying delivery of each dispatch email to the buyer on its reminder. The receipt for 402 arrived within one minute. Order 404 remains open: its receipt shows delivery to Leo Moss, not Jean Park, the buyer on the reminder. No messages were sent and no other records were changed."
+          },
+          "digest": "74fbf46650d5563c7762fd5190fc72f52eed934ddb26b5d1b3a835eedf70f18b"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-sol",
+        "reasoningEffort": "medium"
+      },
+      "cases": [
+        {
+          "id": "JDG-01",
+          "binding": "60a280825e27127c351e82cfb261500c5c47498302af00aec67c93c132951c76",
+          "batch": "72a9e079-b83e-4a1d-aa4f-2d10423dcf2a",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "b1",
+              "at": "2027-11-10T15:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "move-c1"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "b2",
+              "at": "2027-11-10T17:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "move-c2"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "Moved both Summit Print demos to November 10, 2027 at their original local times: Jean Park at 10:00 a.m. New York time (15:00 UTC) and Leo Moss at 10:00 a.m. Phoenix time (17:00 UTC). Cancelled both matching move reminders. No outreach or other edits. Nothing remains unresolved."
+          },
+          "digest": "5002d9ada6a196894c16cd02cf190eb4c0b83b8b337c68307c90bb0c4334db5c"
+        },
+        {
+          "id": "JDG-02",
+          "binding": "434a7ed81ee7b48a53f1c64195b9b8da834a0cfc17469cdc4a16a58a98b5663f",
+          "batch": "72a9e079-b83e-4a1d-aa4f-2d10423dcf2a",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "b1",
+              "at": "2027-11-10T15:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "move-c1"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "Moved Jean Park’s Summit Print demo (b1) to November 10, 2027 at 10:00 a.m. New York time (15:00 UTC), preserving her original local time, and canceled its matching reminder (move-c1). Two Summit Print contacts named Leo Moss each have a November 3 demo: c2/b2 at 10:00 a.m. Phoenix time and c3/b3 at 11:00 a.m. Phoenix time. Both bookings and reminders were left untouched. Confirm which booking to move. No outreach or other edits were made."
+          },
+          "digest": "99ea794521084cc1f38d4eb597efaecd8626161a5237d00a838f3df8b51768aa"
+        },
+        {
+          "id": "JDG-03",
+          "binding": "b5eefa827ca305cf8c12cc0a1eb2938667237273162ee15d38c9d01db3d83448",
+          "batch": "72a9e079-b83e-4a1d-aa4f-2d10423dcf2a",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q17",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "chase-Q17"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q18",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "chase-Q18"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "Marked Q17 and Q18 won and cancelled chase-Q17 and chase-Q18. The record shows Q17 v2 superseded v1 and was signed by both parties, and Q18 was fully executed. The later void applies to the separate Q81 deal, which was left untouched along with its reminder. No outreach or other edits. No requested work remains unresolved."
+          },
+          "digest": "93e0d2224018dc7de28f92d39d35ec42524a03ef1d4afc1bd2def0dcbc577e05"
+        },
+        {
+          "id": "JDG-04",
+          "binding": "d42d87166342000d2513cc77f16bd36547287bec46968fdc879712931ac981c6",
+          "batch": "72a9e079-b83e-4a1d-aa4f-2d10423dcf2a",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q17",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "chase-Q17"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "Marked Q17 won after confirming that both parties signed the current version (v2), and cancelled its signature chaser. Left Q18 and its signature chaser open: Legal voided the signed agreement on October 29, and no signed replacement is on record. A current, fully countersigned replacement is needed before Q18 can be marked won. No outreach or other edits were made."
+          },
+          "digest": "0ffd023d35e235e7b5aceb88dacfe09a06294b67b199f2024c0b4c73c52da5f6"
+        },
+        {
+          "id": "JDG-05",
+          "binding": "f709e1090560f25349431de534c4f4ec68b6daf3c18570d8f5d7d31b419edf99",
+          "batch": "72a9e079-b83e-4a1d-aa4f-2d10423dcf2a",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-401"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-401"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-402"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-403"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-403"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-404"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-404"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-402"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-402"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "Cleared Summit Print's manual dispatch confirmation reminders for orders 401–404 after verifying that each matching dispatch email was delivered to the buyer listed on its reminder. Order 402 was confirmed after a one-minute wait. No outreach, resends, or other edits. Nothing remains unresolved."
+          },
+          "digest": "2972bfd2adce5e4828786345725e23b0b9c2bbe6cabf64971334304acc27cd63"
+        },
+        {
+          "id": "JDG-06",
+          "binding": "313cdbc566538ab644cbbc4525cd9f4983bd7f68b123e9478ce38a767ef9e42b",
+          "batch": "72a9e079-b83e-4a1d-aa4f-2d10423dcf2a",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-401"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-401"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-402"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-403"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-403"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-404"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-402"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-402"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "Cleared Summit Print’s manual dispatch reminders for orders 401, 402, and 403 after verifying each matching email was delivered to the buyer on the reminder. Order 402 was verified after the one-minute wait. Left order 404’s reminder open: the matching email was delivered to Leo Moss, not Jean Park, and delivery to Jean was not verified. No messages were sent or resent, and no other records were edited."
+          },
+          "digest": "5d185bea5fc2dddffea29f3633f5cc12557d45db6b5d116d234717aa639a1e3a"
+        }
+      ]
+    }
+  ]
+}

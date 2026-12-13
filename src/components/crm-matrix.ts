@@ -1,3 +1,6 @@
+import { judgment } from "../operations/judgment";
+import { judgmentStudy } from "../operations/judgment-study";
+import judgmentData from "../../public/crm-judgment.json";
 import { portfolio } from "../operations/portfolio";
 import { portfolioStudy } from "../operations/portfolio-study";
 import portfolioData from "../../public/crm-portfolio.json";
@@ -17,6 +20,7 @@ const plan = [
   ...recovery,
   ...meeting,
   ...portfolio,
+  ...judgment,
 ];
 const targets = new Map(
   byWriteCount(plan).flatMap((b) => b.cases.map((c) => [c.id, c] as const)),
@@ -56,6 +60,7 @@ import queueData from "../../public/crm-queue.json";
 import dispatchData from "../../public/crm-dispatch.json";
 import recoveryData from "../../public/crm-recovery.json";
 
+export const judgmentResults = judgmentStudy(judgmentData);
 export const portfolioResults = portfolioStudy(portfolioData);
 export const meetingResults = meetingStudy(meetingData);
 export const repeated = pairedStudy(privateData);
@@ -181,6 +186,7 @@ function buildMatrix() {
         recoveryResults[i].identity.model,
         meetingResults[i].identity.model,
         portfolioResults[i].identity.model,
+        judgmentResults[i].identity.model,
       ].some((m) => m !== id)
     )
       throw Error("Mismatched model order");
@@ -258,6 +264,15 @@ function buildMatrix() {
     "Deduct work already promised. Check current permission and signed status, then compare the combined value of eligible orders before allocating the remaining minutes.",
     "crm-portfolio",
     portfolioResults.map((m) => m.rows),
+  );
+  add(
+    "Judgment under uncertainty",
+    "Sales & onboarding",
+    "Public · 3 pairs × 2 versions",
+    "judgment-study",
+    "Astra made the correct saved edits for the voided contract but timed out before reporting the hold. Verify the existing deal and reminder before retrying.",
+    "crm-judgment",
+    judgmentResults.map((m) => m.rows),
   );
   for (const workflow of new Set(
     published.models[0].rows.map((r) => r.workflow),

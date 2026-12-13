@@ -7,7 +7,7 @@ import {
 } from "../src/components/crm-matrix";
 
 test("workflow comparison accounts for each published attempt once and keeps repeat designs separate", () => {
-  assert.equal(matrix.length, 15);
+  assert.equal(matrix.length, 16);
   assert.equal(new Set(matrix.map((s) => s.name)).size, matrix.length);
   for (const i of [0, 1]) {
     const bySource: Record<string, number> = {};
@@ -28,13 +28,16 @@ test("workflow comparison accounts for each published attempt once and keeps rep
       "crm-recovery": 6,
       "crm-meeting": 8,
       "crm-portfolio": 6,
+      "crm-judgment": 6,
     });
   }
   const review = matrix.filter((s) =>
     s.counts.some((c) => c.attempts !== c.passed),
   );
   assert.deepEqual(
-    review.map((s) => s.counts.map((c) => [c.passed, c.attempts])),
+    review
+      .filter((s) => s.source !== "crm-judgment")
+      .map((s) => s.counts.map((c) => [c.passed, c.attempts])),
     [
       [
         [5, 6],
@@ -53,6 +56,10 @@ test("workflow comparison accounts for each published attempt once and keeps rep
         [7, 8],
       ],
     ],
+  );
+  assert.equal(
+    review.find((s) => s.source === "crm-judgment")!.counts[0].timeout,
+    1,
   );
   assert.equal(review[0].counts[0].timeout, 1);
   assert.equal(review[1].counts[1].exportOnly, 1);
@@ -81,8 +88,8 @@ test("a critical business failure is never reduced to a missed check or a format
 
 test("reference bands separate execution from stops and keep failed attempts in their assigned group", () => {
   for (const [i, expected] of [
-    [0, [51, 32, 22, 19]],
-    [1, [53, 32, 24, 19]],
+    [0, [54, 34, 25, 19]],
+    [1, [56, 35, 27, 19]],
   ] as const) {
     const sum = { totals: [0, 0, 0, 0], extended: [0, 0, 0, 0] };
     for (const row of matrix) {
@@ -107,8 +114,8 @@ test("reference bands separate execution from stops and keep failed attempts in 
         );
       }
     }
-    assert.deepEqual(sum.totals, [53, expected[0], 33, expected[1]]);
-    assert.deepEqual(sum.extended, [24, expected[2], 20, expected[3]]);
+    assert.deepEqual(sum.totals, [56, expected[0], 36, expected[1]]);
+    assert.deepEqual(sum.extended, [27, expected[2], 20, expected[3]]);
   }
   assert.throws(
     () => scoreTargets([{ verdict: "completed", id: "missing" }]),

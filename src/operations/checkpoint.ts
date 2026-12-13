@@ -1,3 +1,4 @@
+import { judgment } from "./judgment";
 import { portfolio } from "./portfolio";
 import { meeting } from "./meeting";
 import { queue } from "./queue";
@@ -38,6 +39,7 @@ export function inspectCheckpoint(value: unknown) {
     ...queue,
     ...meeting,
     ...portfolio,
+    ...judgment,
   ].find((s) => s.id === data.id);
   if (
     !task ||

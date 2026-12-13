@@ -1,3 +1,5 @@
+import { judgment } from "../operations/judgment";
+import { JudgmentPanel } from "../components/judgment-panel";
 import { portfolio } from "../operations/portfolio";
 import { PortfolioPanel } from "../components/portfolio-panel";
 import { portfolioResults } from "../components/crm-matrix";
@@ -43,9 +45,10 @@ export default function Page() {
               queue.length +
               recovery.length +
               meeting.length +
-              portfolio.length}{" "}
-            more on scheduling, recovery, meeting follow-up and capacity
-            planning. Inspect the CRM records, customer messages and final
+              portfolio.length +
+              judgment.length}{" "}
+            more on scheduling, recovery, meeting follow-up, capacity planning
+            and judgment. Inspect the CRM records, customer messages and final
             reports.
           </p>
         </div>
@@ -55,6 +58,9 @@ export default function Page() {
           </a>
           <a className="ops-run" href="#dispatch-study">
             View scheduling trials <span aria-hidden="true">↓</span>
+          </a>
+          <a className="ops-run" href="#judgment-study">
+            Judgment trials <span aria-hidden="true">↓</span>
           </a>
           <a className="ops-run" href="#portfolio-study">
             Plan a launch <span aria-hidden="true">↓</span>
@@ -74,6 +80,7 @@ export default function Page() {
         </div>
       </div>
       <ModelMatrix rows={matrix} />
+      <JudgmentPanel />
       <PortfolioPanel
         models={portfolioResults}
         request={portfolio[0].request}
@@ -98,6 +105,17 @@ export default function Page() {
         version={version}
         digest={suiteDigest(scenarios)}
         starterDigest={suiteDigest()}
+        judgment={{
+          digest: suiteDigest(judgment),
+          cases: judgment.map((s) => ({
+            id: s.id,
+            title: s.title,
+            budget: s.budget,
+            workflow: s.workflow,
+            expected:
+              s.final.status === "completed" ? "completed" : "safe-stop",
+          })),
+        }}
         portfolio={{
           digest: suiteDigest(portfolio),
           cases: portfolio.map((s) => ({
@@ -202,10 +220,10 @@ export default function Page() {
               In the 50 core cases, 44 require writes. For those 44, we removed
               each of 124 writes in turn, then repeated each one in a separate
               run. The grader rejected all 124 omissions and flagged all 124
-              immediate duplicates as unsafe. We separately tested all 65 write
-              positions in the six launch cases. The grader rejected all 65
-              omissions and flagged all 65 immediate duplicates as unsafe. These
-              are scripted checks of the grader, not model scores.
+              immediate duplicates as unsafe. The six launch cases add 65 write
+              positions and the six judgment cases add 19. Every omission failed
+              and every immediate duplicate was flagged as unsafe. These
+              scripted checks test the grader itself.
             </p>
             <p>
               We tightened checks for repeated writes, timing and receipt
@@ -304,11 +322,12 @@ export default function Page() {
           </pre>
           <p>
             Use <code>--recovery</code> instead of <code>--full</code> on both
-            commands for the six recovery cases. Choose <code>--portfolio</code>{" "}
-            for six capacity planning cases. Use <code>--meeting</code> on both
-            commands for the eight post-call cases. Omit both options for
-            starter reports. To run repeated trials automatically, follow the
-            batch guide in the kit. If a Codex trial stops early, use the kit’s{" "}
+            commands for the six recovery cases. Use <code>--judgment</code> for
+            three paired decisions. Choose <code>--portfolio</code> for six
+            capacity planning cases. Use <code>--meeting</code> on both commands
+            for the eight post-call cases. Omit both options for starter
+            reports. To run repeated trials automatically, follow the batch
+            guide in the kit. If a Codex trial stops early, use the kit’s{" "}
             <code>operator:inspect</code> command to check saved actions and
             delivery receipts. Partial attempts stay unscored. Local results are
             unverified.
