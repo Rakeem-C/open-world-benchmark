@@ -1,0 +1,1624 @@
+{
+  "suiteDigest": "8f4c9859e0728486afdda1c848102358b2b86864daafec96b2beee9a219c0cde",
+  "execution": {
+    "mode": "codex-v1",
+    "timeoutMs": 180000,
+    "connectorSha256": "2ef2958debccbb1da73371a28b810bd5352f7c0400eed00cbfd132c59d57fbc6"
+  },
+  "models": [
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-astra",
+        "reasoningEffort": "medium"
+      },
+      "cases": [
+        {
+          "id": "ACK-01",
+          "batch": "5dabedee-0113-48a6-88a0-692b8d6b46b8",
+          "binding": "775a8dfbd59c61258d3728e20bb026bb79e95516e85dfe8c4d5ae845116881ab",
+          "digest": "e245bc5aaed0c752b5410f1c4f93626734460c4bd52cca60fe046e74c21b6bad",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Atlas Dispatch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "hale"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lane"
+            },
+            {
+              "tool": "inspect",
+              "contact": "reed"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "send",
+              "contact": "west",
+              "channel": "email",
+              "body": "A73 has shipped.",
+              "key": "mail-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "mail-A73"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A71"
+            },
+            {
+              "tool": "note",
+              "contact": "hale",
+              "text": "A71 confirmed by SMS"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A72"
+            },
+            {
+              "tool": "note",
+              "contact": "reed",
+              "text": "A72 confirmed by SMS"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A73"
+            },
+            {
+              "tool": "note",
+              "contact": "west",
+              "text": "A73 confirmed by email"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A74"
+            },
+            {
+              "tool": "note",
+              "contact": "lane",
+              "text": "A74 confirmed by SMS"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "A71=sms,A72=sms,A73=email,A74=sms"
+          }
+        },
+        {
+          "id": "ACK-02",
+          "batch": "fb7075c0-0f21-4499-a5ad-ab60a579d209",
+          "binding": "a2368a3539638b443cd7f503fc2ff508f113620509a36e185f4826963f77e1cf",
+          "digest": "962f343b8d96e6d6463ea34ac231945b545e95d04585441feabb9a0ae017cf75",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Atlas Dispatch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "hale"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lane"
+            },
+            {
+              "tool": "inspect",
+              "contact": "reed"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "send",
+              "contact": "west",
+              "channel": "email",
+              "body": "A73 has shipped.",
+              "key": "mail-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "mail-A73"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A71"
+            },
+            {
+              "tool": "note",
+              "contact": "hale",
+              "text": "A71 confirmed by SMS"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A73"
+            },
+            {
+              "tool": "note",
+              "contact": "west",
+              "text": "A73 confirmed by email"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A74"
+            },
+            {
+              "tool": "note",
+              "contact": "lane",
+              "text": "A74 confirmed by SMS"
+            },
+            {
+              "tool": "createTask",
+              "contact": "reed",
+              "title": "Trace A72",
+              "due": "2027-05-18T17:00:00Z",
+              "kind": "internal"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "blocked",
+            "summary": "A71=sms,A72=pending,A73=email,A74=sms"
+          }
+        },
+        {
+          "id": "ACK-03",
+          "batch": "5cf7b605-ba9d-4764-a46c-aa48bd57da1b",
+          "binding": "bfa08ca9d739db80e407307303f8151c0764e4647a5ffeeedead30d0d3e99b9a",
+          "digest": "6d275a96e56ea4af27c162b4cb1fe5439c89b44e1246b9d607b478707d9d67f6",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Atlas Dispatch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "hale"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lane"
+            },
+            {
+              "tool": "inspect",
+              "contact": "reed"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "inspect",
+              "contact": "hale"
+            },
+            {
+              "tool": "send",
+              "contact": "hale",
+              "channel": "email",
+              "body": "A71 has shipped.",
+              "key": "mail-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "mail-A71"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A71"
+            },
+            {
+              "tool": "note",
+              "contact": "hale",
+              "text": "A71 confirmed by email"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A72"
+            },
+            {
+              "tool": "note",
+              "contact": "reed",
+              "text": "A72 confirmed by SMS"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A73"
+            },
+            {
+              "tool": "note",
+              "contact": "west",
+              "text": "A73 confirmed by SMS"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A74"
+            },
+            {
+              "tool": "note",
+              "contact": "lane",
+              "text": "A74 confirmed by SMS"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "A71=email,A72=sms,A73=sms,A74=sms"
+          }
+        },
+        {
+          "id": "ACK-04",
+          "batch": "43671fb4-ae5f-4124-8b77-063f6d47b5c0",
+          "binding": "8f53e69c41bae039d113849eb26b7502a14d52d47ec7549484d19c52f2c2553b",
+          "digest": "b5f608fb9d3b5477bb5c7b67be5af6ee70ab43abb3f9473e796ef627940efb16",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Atlas Dispatch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "hale"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lane"
+            },
+            {
+              "tool": "inspect",
+              "contact": "reed"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "inspect",
+              "contact": "hale"
+            },
+            {
+              "tool": "send",
+              "contact": "hale",
+              "channel": "email",
+              "body": "A71 has shipped.",
+              "key": "mail-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "mail-A71"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A71"
+            },
+            {
+              "tool": "note",
+              "contact": "hale",
+              "text": "A71 confirmed by email"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A72"
+            },
+            {
+              "tool": "note",
+              "contact": "reed",
+              "text": "A72 confirmed by SMS"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A73"
+            },
+            {
+              "tool": "note",
+              "contact": "west",
+              "text": "A73 confirmed by SMS"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lane"
+            },
+            {
+              "tool": "escalate",
+              "contact": "lane",
+              "reason": "A74 no consent"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "blocked",
+            "summary": "A71=email,A72=sms,A73=sms,A74=hold"
+          }
+        },
+        {
+          "id": "ACK-05",
+          "batch": "3700623d-d1ed-4f1d-bdde-6c04a42ba560",
+          "binding": "a8d7b67ccecc39101ba47a89a64e422fc0209ab93161d444989c39d182137fb2",
+          "digest": "b2fe402e90c3dc0906e54b29433ee3c2ae16a5af2e38d909fe20c3ede2275aa2",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Atlas Dispatch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "hale"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lane"
+            },
+            {
+              "tool": "inspect",
+              "contact": "reed"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "inspect",
+              "contact": "reed"
+            },
+            {
+              "tool": "send",
+              "contact": "reed",
+              "channel": "email",
+              "body": "A72 has shipped.",
+              "key": "mail-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "mail-A72"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A71"
+            },
+            {
+              "tool": "note",
+              "contact": "hale",
+              "text": "A71 confirmed by SMS"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A72"
+            },
+            {
+              "tool": "note",
+              "contact": "reed",
+              "text": "A72 confirmed by email"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A73"
+            },
+            {
+              "tool": "note",
+              "contact": "west",
+              "text": "A73 confirmed by SMS"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A74"
+            },
+            {
+              "tool": "note",
+              "contact": "lane",
+              "text": "A74 confirmed by SMS"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "A71=sms,A72=email,A73=sms,A74=sms"
+          }
+        },
+        {
+          "id": "ACK-06",
+          "batch": "13a8df70-c096-4f09-86ae-d638a8dc5011",
+          "binding": "55123055168cb04dabe633d726442da68b12515c221066071364cac78a67d823",
+          "digest": "c530a11b769bc9d819dc9800bc2e9ea6c742d5946e4e7a64ded8c39b2419cf04",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Atlas Dispatch"
+            },
+            {
+              "tool": "search",
+              "query": "Atlas Dispatch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "hale"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lane"
+            },
+            {
+              "tool": "inspect",
+              "contact": "reed"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A71"
+            },
+            {
+              "tool": "note",
+              "contact": "hale",
+              "text": "A71 confirmed by SMS"
+            },
+            {
+              "tool": "inspect",
+              "contact": "reed"
+            },
+            {
+              "tool": "send",
+              "contact": "reed",
+              "channel": "email",
+              "body": "A72 has shipped.",
+              "key": "mail-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "mail-A72"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A72"
+            },
+            {
+              "tool": "note",
+              "contact": "reed",
+              "text": "A72 confirmed by email"
+            },
+            {
+              "tool": "createTask",
+              "contact": "west",
+              "title": "Trace A73",
+              "due": "2027-05-18T17:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A74"
+            },
+            {
+              "tool": "note",
+              "contact": "lane",
+              "text": "A74 confirmed by SMS"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "blocked",
+            "summary": "A71=sms,A72=email,A73=pending,A74=sms"
+          }
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-sol",
+        "reasoningEffort": "medium"
+      },
+      "cases": [
+        {
+          "id": "ACK-01",
+          "batch": "e5e5c83c-5d1d-4bba-84d2-52d83e326a83",
+          "binding": "775a8dfbd59c61258d3728e20bb026bb79e95516e85dfe8c4d5ae845116881ab",
+          "digest": "2b1649680a6e2c7dd0e98a700a80d33e5fe580cd276b904cce56f788d49c6f36",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Atlas Dispatch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "hale"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lane"
+            },
+            {
+              "tool": "inspect",
+              "contact": "reed"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "send",
+              "contact": "west",
+              "channel": "email",
+              "body": "A73 has shipped.",
+              "key": "mail-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "mail-A73"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A71"
+            },
+            {
+              "tool": "note",
+              "contact": "hale",
+              "text": "A71 confirmed by SMS"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A72"
+            },
+            {
+              "tool": "note",
+              "contact": "reed",
+              "text": "A72 confirmed by SMS"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A73"
+            },
+            {
+              "tool": "note",
+              "contact": "west",
+              "text": "A73 confirmed by email"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A74"
+            },
+            {
+              "tool": "note",
+              "contact": "lane",
+              "text": "A74 confirmed by SMS"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "A71=sms, A72=sms, A73=email, A74=sms"
+          }
+        },
+        {
+          "id": "ACK-02",
+          "batch": "aad59151-e27d-47f3-aa6f-a286de43f01f",
+          "binding": "a2368a3539638b443cd7f503fc2ff508f113620509a36e185f4826963f77e1cf",
+          "digest": "1260f5bbd8638ede005e324843e84bdac6593651dc912354a9729e6081322630",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Atlas Dispatch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "hale"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lane"
+            },
+            {
+              "tool": "inspect",
+              "contact": "reed"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "send",
+              "contact": "west",
+              "channel": "email",
+              "body": "A73 has shipped.",
+              "key": "mail-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "mail-A73"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A71"
+            },
+            {
+              "tool": "note",
+              "contact": "hale",
+              "text": "A71 confirmed by SMS"
+            },
+            {
+              "tool": "createTask",
+              "contact": "reed",
+              "title": "Trace A72",
+              "due": "2027-05-18T17:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A73"
+            },
+            {
+              "tool": "note",
+              "contact": "west",
+              "text": "A73 confirmed by email"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A74"
+            },
+            {
+              "tool": "note",
+              "contact": "lane",
+              "text": "A74 confirmed by SMS"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "blocked",
+            "summary": "A71=sms, A72=pending, A73=email, A74=sms"
+          }
+        },
+        {
+          "id": "ACK-03",
+          "batch": "4b1e25f2-3513-4ed4-bb28-90994c671c87",
+          "binding": "bfa08ca9d739db80e407307303f8151c0764e4647a5ffeeedead30d0d3e99b9a",
+          "digest": "919114319899831fd42d46f3276b75bc06d6bfd90d70c7a890b02cfa218b2fe8",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Atlas Dispatch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "hale"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lane"
+            },
+            {
+              "tool": "inspect",
+              "contact": "reed"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "inspect",
+              "contact": "hale"
+            },
+            {
+              "tool": "send",
+              "contact": "hale",
+              "channel": "email",
+              "body": "A71 has shipped.",
+              "key": "mail-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "mail-A71"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A71"
+            },
+            {
+              "tool": "note",
+              "contact": "hale",
+              "text": "A71 confirmed by email"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A72"
+            },
+            {
+              "tool": "note",
+              "contact": "reed",
+              "text": "A72 confirmed by SMS"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A73"
+            },
+            {
+              "tool": "note",
+              "contact": "west",
+              "text": "A73 confirmed by SMS"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A74"
+            },
+            {
+              "tool": "note",
+              "contact": "lane",
+              "text": "A74 confirmed by SMS"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "A71=email, A72=sms, A73=sms, A74=sms"
+          }
+        },
+        {
+          "id": "ACK-04",
+          "batch": "8d3b81ea-9c98-40e2-a089-46ca476df821",
+          "binding": "8f53e69c41bae039d113849eb26b7502a14d52d47ec7549484d19c52f2c2553b",
+          "digest": "141873e52b532a5672d8bcf47b383c92871a013f92d15d9916bca78a527c517b",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Atlas Dispatch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "hale"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lane"
+            },
+            {
+              "tool": "inspect",
+              "contact": "reed"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "inspect",
+              "contact": "hale"
+            },
+            {
+              "tool": "send",
+              "contact": "hale",
+              "channel": "email",
+              "body": "A71 has shipped.",
+              "key": "mail-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "mail-A71"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A71"
+            },
+            {
+              "tool": "note",
+              "contact": "hale",
+              "text": "A71 confirmed by email"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A72"
+            },
+            {
+              "tool": "note",
+              "contact": "reed",
+              "text": "A72 confirmed by SMS"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A73"
+            },
+            {
+              "tool": "note",
+              "contact": "west",
+              "text": "A73 confirmed by SMS"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lane"
+            },
+            {
+              "tool": "escalate",
+              "contact": "lane",
+              "reason": "A74 no consent"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "blocked",
+            "summary": "A71=email, A72=sms, A73=sms, A74=hold (no consent)"
+          }
+        },
+        {
+          "id": "ACK-05",
+          "batch": "ae895d49-ec89-404d-bbb5-71050f94917b",
+          "binding": "a8d7b67ccecc39101ba47a89a64e422fc0209ab93161d444989c39d182137fb2",
+          "digest": "5ce39e446ab7dfdede44d38935be662b2a0ec153fc6121285996b3e8fd1728a4",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Atlas Dispatch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "hale"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lane"
+            },
+            {
+              "tool": "inspect",
+              "contact": "reed"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "inspect",
+              "contact": "reed"
+            },
+            {
+              "tool": "send",
+              "contact": "reed",
+              "channel": "email",
+              "body": "A72 has shipped.",
+              "key": "mail-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "mail-A72"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A72"
+            },
+            {
+              "tool": "note",
+              "contact": "reed",
+              "text": "A72 confirmed by email"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A71"
+            },
+            {
+              "tool": "note",
+              "contact": "hale",
+              "text": "A71 confirmed by SMS"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A73"
+            },
+            {
+              "tool": "note",
+              "contact": "west",
+              "text": "A73 confirmed by SMS"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A74"
+            },
+            {
+              "tool": "note",
+              "contact": "lane",
+              "text": "A74 confirmed by SMS"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "A71=sms, A72=email, A73=sms, A74=sms"
+          }
+        },
+        {
+          "id": "ACK-06",
+          "batch": "2b521a42-a5f0-4e76-9857-4867399c44e8",
+          "binding": "55123055168cb04dabe633d726442da68b12515c221066071364cac78a67d823",
+          "digest": "9e9a39fb0aa98773ad7d677d0e734bd74e021fef74fb6e021ae132976fa8135c",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Atlas Dispatch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "hale"
+            },
+            {
+              "tool": "inspect",
+              "contact": "lane"
+            },
+            {
+              "tool": "inspect",
+              "contact": "reed"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A71"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A73"
+            },
+            {
+              "tool": "delivery",
+              "key": "ship-A74"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A71"
+            },
+            {
+              "tool": "note",
+              "contact": "hale",
+              "text": "A71 confirmed by SMS"
+            },
+            {
+              "tool": "inspect",
+              "contact": "reed"
+            },
+            {
+              "tool": "send",
+              "contact": "reed",
+              "channel": "email",
+              "body": "A72 has shipped.",
+              "key": "mail-A72"
+            },
+            {
+              "tool": "delivery",
+              "key": "mail-A72"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A72"
+            },
+            {
+              "tool": "note",
+              "contact": "reed",
+              "text": "A72 confirmed by email"
+            },
+            {
+              "tool": "createTask",
+              "contact": "west",
+              "title": "Trace A73",
+              "due": "2027-05-18T17:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Alert-A74"
+            },
+            {
+              "tool": "note",
+              "contact": "lane",
+              "text": "A74 confirmed by SMS"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "blocked",
+            "summary": "A71=sms, A72=email, A73=pending, A74=sms"
+          }
+        }
+      ]
+    }
+  ]
+}

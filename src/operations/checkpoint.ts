@@ -1,3 +1,4 @@
+import { receipts } from "./receipts";
 import { renewal } from "./renewal";
 import { resync } from "./resync";
 import { cascade } from "./cascade";
@@ -46,6 +47,7 @@ export function inspectCheckpoint(value: unknown) {
     ...judgment,
     ...cascade,
     ...renewal,
+    ...receipts,
     ...resync,
   ].find((s) => s.id === data.id && scenarioBinding(s) === data.binding);
   if (

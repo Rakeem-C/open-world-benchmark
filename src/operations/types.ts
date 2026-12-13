@@ -45,6 +45,12 @@ export type State = {
 export type Fixture = {
   initial: State;
   timeoutFirstSend?: boolean;
+  // Provider outcomes for initially pending messages, measured from fixture start.
+  // An explicit null leaves that receipt unresolved throughout the trial.
+  receipts?: {
+    key: string;
+    resolution: null | { afterMinutes: number; status: "delivered" | "failed" };
+  }[];
   // An independent calendar write lands once, on the first successful win.
   syncOnWin?: {
     deal: string;

@@ -22,6 +22,7 @@ $files+=@('src/operations/judgment-repeats.ts','tests/judgment-repeats.test.ts',
 $files+=@('src/operations/cascade.ts','src/operations/cascade-study.ts','tests/cascade.test.ts','tests/cascade-study.test.ts','scripts/verify-cascade.ts','public/crm-cascade.json')
 $files+=@('src/operations/resync.ts','src/operations/resync-study.ts','tests/resync.test.ts','tests/resync-study.test.ts','scripts/verify-resync.ts','public/crm-resync.json')
 $files+=@('src/operations/renewal.ts','src/operations/renewal-study.ts','tests/renewal.test.ts','tests/renewal-study.test.ts','scripts/verify-renewal.ts','public/crm-renewal.json')
+$files+=@('src/operations/receipts.ts','src/operations/receipt-study.ts','tests/receipts.test.ts','tests/receipt-study.test.ts','public/crm-receipts.json')
 Add-Type -AssemblyName System.IO.Compression
 $public=New-Item -ItemType Directory -Path (Join-Path $root 'public') -Force
 $target=Join-Path $public.FullName 'open-world-operator.zip'

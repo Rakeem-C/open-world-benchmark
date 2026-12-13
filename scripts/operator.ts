@@ -1,4 +1,4 @@
-import { cases } from "./operator-suites";
+import { availableCases as cases } from "./operator-suites";
 import { createInterface } from "node:readline";
 import { openSession } from "../src/operations/evaluate";
 

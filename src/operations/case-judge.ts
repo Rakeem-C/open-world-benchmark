@@ -74,7 +74,12 @@ function matchedState(spec: CaseSpec, { state, events }: Session) {
       .toISOString()
       .replace(".000Z", "Z");
     for (const m of want.messages)
-      if (visible(m.contact) && m.status === "pending") m.status = "delivered";
+      if (visible(m.contact) && m.status === "pending") {
+        const entry = spec.fixture.receipts?.find((r) => r.key === m.key);
+        if (!entry) m.status = "delivered";
+        else if (entry.resolution && elapsed >= entry.resolution.afterMinutes)
+          m.status = entry.resolution.status;
+      }
   }
   for (const a of spec.effects) {
     switch (a.tool) {

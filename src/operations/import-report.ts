@@ -44,7 +44,7 @@ const report = z.object({
   suiteDigest: z.string(),
   trialDigest: z.string().regex(/^[a-f0-9]{64}$/),
   repeats: z.number().int().min(1).max(100),
-  results: z.array(result).max(10600),
+  results: z.array(result).max(11200),
 });
 
 // Derive all displayed counts from the attempt rows, never from uploaded totals.

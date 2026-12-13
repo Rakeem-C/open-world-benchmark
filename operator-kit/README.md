@@ -198,16 +198,22 @@ Use `--renewal` for six simulated interrupted invoice batches. Reconcile eight r
 
 Run `node --import tsx scripts/verify-renewal.ts` to check the public trials. Each model received one fresh session per case with a 180-second deadline. Cases ran concurrently. The original outcomes include incomplete runs. A correct set of saved records alone cannot satisfy the reporting requirement. Treat the dollar total as invoice value covered by reminders, never as collected revenue.
 
-## Compare all 106 public CRM cases
+## Delayed shipment alerts
 
-Use `--crm` for the complete public operator roster. It contains the 50 original cases and the 56 current specialist cases, one of each, without archived grading revisions or private trials. The earlier `--full` option still selects the original 50. Use the same flag for collection and replay.
+Use `--receipts` for six cases with identical starting records and three pairs of provider timelines. After two simulated minutes a shipment can still be pending, fail, or have been delivered. Inspect the initial receipts and each round before making changes. A fallback requires a confirmed failure and current email permission. Use the exact result token `hold` for an escalation. The first trials were recorded before publication with 36 calls and a 180-second deadline per case. The original strict grade includes a format-only miss on ACK-04. Run `node --import tsx --test tests/receipt-study.test.ts` to replay all twelve attempts.
+
+Reports from the previous 106-case roster remain viewable. Finish started series using their original kit because the connector and roster are bound to each run.
+
+## Compare all 112 public CRM cases
+
+Use `--crm` for the complete public operator roster. It contains the 50 original cases and the 62 current specialist cases, one of each, without archived grading revisions or private trials. The earlier `--full` option still selects the original 50. Use the same flag for collection and replay.
 
 ~~~sh
 npm run operator:pilot -- --crm
 npm run --silent operator:report -- --crm RUN_DIRECTORY > crm.json
 ~~~
 
-After starting the pilot, connect your operator to the printed loopback port. Submit one final response per case and use the printed run directory in the second command. The pilot allows five minutes per case in its overall session deadline. For automatic execution see docs/operator-batch.md or docs/operator-codex.md. Both support `--crm`. A live run consumes provider usage for 106 cases per repeat. For repeated attempts, pass complete run directories to the reporter in chronological order, earliest first.
+After starting the pilot, connect your operator to the printed loopback port. Submit one final response per case and use the printed run directory in the second command. The pilot allows five minutes per case in its overall session deadline. For automatic execution see docs/operator-batch.md or docs/operator-codex.md. Both support `--crm`. A live run consumes provider usage for 112 cases per repeat. For repeated attempts, pass complete run directories to the reporter in chronological order, earliest first.
 
 Open [Compare your agent](https://open-world-benchmark.vercel.app/#compare-operators) and select crm.json. The browser recomputes the overview from attempt rows. The comparison with published trials uses only attempt one for each case. Select eight or more reference writes to inspect the most involved workflows. Other attempts remain in the local reliability summary. Match execution conditions before making model decisions. An imported scorecard does not prove who ran the model or authenticate the supplied results.
 

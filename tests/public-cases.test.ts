@@ -9,20 +9,20 @@ import {
   selectCases,
 } from "../src/components/public-cases";
 const all = publicCases(matrix);
-test("each of 106 cases is counted once and all 16 extra runs remain traceable", () => {
-  assert.equal(all.length, 106);
-  assert.equal(all.flatMap((c) => c.history).length, 122);
+test("each of 112 cases is counted once and all 16 extra runs remain traceable", () => {
+  assert.equal(all.length, 112);
+  assert.equal(all.flatMap((c) => c.history).length, 128);
   assert.equal(all.filter((c) => c.history.length === 2).length, 4);
   assert.equal(all.filter((c) => c.history.length === 3).length, 6);
   assert.equal(all.filter((c) => c.source === "crm-pairs").length, 0);
   const s = selectCases(all, 0, "");
-  assert.equal(s.both, 99);
+  assert.equal(s.both, 104);
   assert.equal(s.neither, 0);
-  assert.deepEqual(s.only, [3, 4]);
+  assert.deepEqual(s.only, [4, 4]);
   const csv = caseExport(all, "https://example.org");
-  assert.equal(csv.length, 107);
-  assert.equal(csv.slice(1).filter((row) => row.at(-1)).length, 8);
-  assert.equal(new Set(csv.slice(1).map((r) => r[0])).size, 106);
+  assert.equal(csv.length, 113);
+  assert.equal(csv.slice(1).filter((row) => row.at(-1)).length, 9);
+  assert.equal(new Set(csv.slice(1).map((r) => r[0])).size, 112);
   assert.deepEqual(csv.find((r) => r[0] === "JDG-04")!.slice(6, 10), [
     "timeout",
     "safe-stop",
@@ -46,20 +46,20 @@ test("later results cannot replace first-attempt failures when input order chang
 });
 test("action and write filters use only the reference plan, including cases that stopped early", () => {
   for (const [label, total] of [
-    ["Send messages", 51],
-    ["Check delivery", 59],
-    ["Manage tasks", 86],
+    ["Send messages", 57],
+    ["Check delivery", 65],
+    ["Manage tasks", 92],
     ["Update deals", 42],
     ["Change bookings", 46],
-    ["Escalate", 40],
+    ["Escalate", 41],
   ] as const) {
     const s = selectCases(all, 0, label);
     assert.equal(s.cases.length, total);
     assert.equal(s.both + s.neither + s.only[0] + s.only[1], total);
   }
-  assert.equal(selectCases(all, 4, "").cases.length, 61);
-  assert.equal(selectCases(all, 8, "").cases.length, 29);
-  assert.equal(selectCases(all, 8, "Send messages").cases.length, 24);
+  assert.equal(selectCases(all, 4, "").cases.length, 67);
+  assert.equal(selectCases(all, 8, "").cases.length, 35);
+  assert.equal(selectCases(all, 8, "Send messages").cases.length, 30);
   assert.equal(selectCases(all, 8, "Update deals").both, 15);
   assert.equal(
     selectCases(all, 0, "Update deals").cases.find((c) => c.id === "JDG-04")!
@@ -70,11 +70,11 @@ test("action and write filters use only the reference plan, including cases that
 
 test("tool counts compare joint successes and preserve failures in capped rates", () => {
   assert.deepEqual(callProfile(all, 20), {
-    matched: 99,
-    tied: 84,
+    matched: 104,
+    tied: 88,
     models: [
-      { within: 78, over: 24, total: 1222, fewer: 10 },
-      { within: 80, over: 23, total: 1247, fewer: 5 },
+      { within: 78, over: 30, total: 1362, fewer: 10 },
+      { within: 80, over: 28, total: 1386, fewer: 6 },
     ],
   });
   const timeout = all.find((c) => c.id === "JDG-04")!;
@@ -85,7 +85,7 @@ test("tool counts compare joint successes and preserve failures in capped rates"
   assert.equal(callProfile([timeout], 6).matched, 0);
   assert.deepEqual(
     callProfile(all, 44).models.map((m) => m.within),
-    [102, 103],
+    [108, 108],
   );
   assert.deepEqual(
     callProfile([], 0).models.map((m) => m.within),
@@ -116,12 +116,12 @@ test("public stage scores include every miss, separately retaining unsubmitted a
       ],
     );
   assert.deepEqual(scores(false), [
-    [106, 106, 103, 105, 1, 102],
-    [106, 106, 106, 103, 3, 103],
+    [112, 112, 109, 111, 1, 108],
+    [112, 112, 112, 108, 3, 108],
   ]);
   assert.deepEqual(scores(true), [
-    [122, 121, 118, 120, 2, 117],
-    [122, 122, 122, 119, 3, 119],
+    [128, 127, 124, 126, 2, 123],
+    [128, 128, 128, 124, 3, 124],
   ]);
   const csv = caseExport(all, "https://example.org");
   const row = csv.find((r) => r[0] === "JDG-03")!;
@@ -133,15 +133,15 @@ test("public stage scores include every miss, separately retaining unsubmitted a
     row[csv[0].indexOf("Astra handoff by round")],
     "Pass | Pass | Missing",
   );
-  assert.equal(stageProfile(selectCases(all, 8, "").cases)[1].passed, 26);
+  assert.equal(stageProfile(selectCases(all, 8, "").cases)[1].passed, 31);
 });
 
 import { requestGroups } from "../src/components/request-groups";
 test("matching requests need every variant and both outcomes, even after filtering", () => {
   for (const [min, total, count, scores] of [
-    [0, 50, 12, [10, 11]],
-    [4, 42, 8, [7, 7]],
-    [8, 14, 3, [3, 2]],
+    [0, 56, 13, [11, 11]],
+    [4, 48, 9, [8, 7]],
+    [8, 20, 4, [4, 2]],
   ] as const) {
     const g = requestGroups(
       all.filter((c) => c.writes >= min),
@@ -155,8 +155,8 @@ test("matching requests need every variant and both outcomes, even after filteri
     all.filter((r) => r.id !== "RNL-01"),
     2,
   );
-  assert.deepEqual(partial.scores, [9, 11]);
-  assert.equal(partial.groups.length, 11);
+  assert.deepEqual(partial.scores, [10, 11]);
+  assert.equal(partial.groups.length, 12);
   assert.equal(
     requestGroups(
       all.filter((c) => c.expected === "completed"),

@@ -9,7 +9,7 @@ import {
 } from "../src/components/crm-matrix";
 
 test("workflow comparison accounts for each published attempt once and keeps repeat designs separate", () => {
-  assert.equal(matrix.length, 20);
+  assert.equal(matrix.length, 21);
   assert.equal(new Set(matrix.map((s) => s.name)).size, matrix.length);
   for (const i of [0, 1]) {
     const bySource: Record<string, number> = {};
@@ -34,6 +34,7 @@ test("workflow comparison accounts for each published attempt once and keeps rep
       "crm-cascade": 6,
       "crm-resync": 6,
       "crm-renewal": 6,
+      "crm-receipts": 6,
       "crm-judgment-repeats": 12,
     });
   }
@@ -60,6 +61,10 @@ test("workflow comparison accounts for each published attempt once and keeps rep
       [
         [6, 6],
         [3, 6],
+      ],
+      [
+        [6, 6],
+        [5, 6],
       ],
     ],
   );
@@ -97,8 +102,8 @@ test("a critical business failure is never reduced to a missed check or a format
 
 test("reference bands separate execution from stops and keep failed attempts in their assigned group", () => {
   for (const [i, expected] of [
-    [0, [62, 40, 33, 25]],
-    [1, [61, 42, 32, 26]],
+    [0, [65, 43, 36, 28]],
+    [1, [64, 44, 35, 28]],
   ] as const) {
     const sum = { totals: [0, 0, 0, 0], extended: [0, 0, 0, 0] };
     for (const row of matrix) {
@@ -125,8 +130,8 @@ test("reference bands separate execution from stops and keep failed attempts in 
         );
       }
     }
-    assert.deepEqual(sum.totals, [64, expected[0], 42, expected[1]]);
-    assert.deepEqual(sum.extended, [35, expected[2], 26, expected[3]]);
+    assert.deepEqual(sum.totals, [67, expected[0], 45, expected[1]]);
+    assert.deepEqual(sum.extended, [38, expected[2], 29, expected[3]]);
   }
   assert.throws(
     () => scoreTargets([{ verdict: "completed", id: "missing" }]),
@@ -147,7 +152,8 @@ test("review distinguishes missing records, missing reports and unavailable evid
         c.attempts - c.passed,
       );
   const all = matrix.flatMap((row) => row.failures);
-  assert.equal(all.length, 10);
+  assert.equal(all.length, 11);
+  assert.equal(all.filter((f) => f.finding.includes("Format only")).length, 1);
   assert.equal(
     all.filter((f) => f.finding.includes("Call limit · Saved records matched"))
       .length,

@@ -114,6 +114,8 @@ function CompareFirst({ cases, card }: { cases: CrmReference[]; card: Card }) {
 }
 export function OperationsCompare({
   crm,
+  receipts,
+  originalDigest,
   version,
   digest,
   starterDigest,
@@ -129,6 +131,8 @@ export function OperationsCompare({
   dispatch,
   cases,
 }: {
+  originalDigest: string;
+  receipts: { digest: string; cases: CrmReference[] };
   crm: { digest: string; cases: CrmReference[] };
   version: string;
   digest: string;
@@ -149,6 +153,11 @@ export function OperationsCompare({
     { name: "Model A" },
     { name: "Model B" },
   ]);
+  const archived = {
+    digest: originalDigest,
+    cases: crm.cases.filter((c) => !receipts.cases.some((t) => t.id === c.id)),
+  };
+  const comparable = [crm, archived, receipts];
   const seq = useRef([0, 0]);
   async function choose(i: number, file?: File) {
     const revision = ++seq.current[i];
@@ -174,7 +183,7 @@ export function OperationsCompare({
       )
         throw Error("Invalid offline control.");
       const suite = [
-        crm,
+        ...comparable,
         restart,
         dispatch,
         { ...queue, digest: queueArchive },
@@ -252,6 +261,10 @@ export function OperationsCompare({
                 <small>
                   {slot.control && "Scripted control · "}
                   {slot.card.suiteDigest === crm.digest && "All CRM · "}
+                  {slot.card.suiteDigest === receipts.digest &&
+                    "Shipment alerts · "}
+                  {slot.card.suiteDigest === archived.digest &&
+                    "Earlier CRM suite · "}
                   {slot.card.suiteDigest === resync.digest && "Rollouts · "}
                   {slot.card.suiteDigest === renewal.digest && "Renewals · "}
                   {slot.card.suiteDigest === cascade.digest && "Kickoffs · "}
@@ -291,9 +304,15 @@ export function OperationsCompare({
                   </small>
                 )}
                 <Outcome summary={slot.card.overall} />
-                {slot.card.suiteDigest === crm.digest && (
-                  <CompareFirst cases={crm.cases} card={slot.card} />
-                )}
+                {comparable
+                  .filter((s) => s.digest === slot.card?.suiteDigest)
+                  .map((s) => (
+                    <CompareFirst
+                      key={s.digest}
+                      cases={s.cases}
+                      card={slot.card!}
+                    />
+                  ))}
                 {slot.card.repeats === 1 && (
                   <small>One attempt per case. Repeatability is unknown.</small>
                 )}

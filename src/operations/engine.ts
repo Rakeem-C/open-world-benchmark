@@ -109,6 +109,23 @@ export function start(fixture: Fixture): Session {
     if (new Set(rows.map((r) => r.id)).size !== rows.length)
       throw new Error("Ambiguous fixture identifiers");
   }
+  const scheduled = new Set<string>();
+  for (const { key, resolution } of fixture.receipts ?? []) {
+    const matches = state.messages.filter(
+      (m) => m.key === key && inScope(state, m.contact),
+    );
+    if (
+      scheduled.has(key) ||
+      matches.length !== 1 ||
+      matches[0].status !== "pending" ||
+      (resolution !== null &&
+        (!Number.isSafeInteger(resolution.afterMinutes) ||
+          resolution.afterMinutes < 1 ||
+          !["delivered", "failed"].includes(resolution.status)))
+    )
+      throw Error("Invalid provider schedule");
+    scheduled.add(key);
+  }
   const contacts = new Map(state.contacts.map((c) => [c.id, c]));
   for (const row of [
     ...state.deals,
@@ -356,7 +373,16 @@ function execute(fixture: Fixture, session: Session, action: Action): Outcome {
       if (!utc.safeParse(next).success) return fail("invalid_time");
       s.now = next;
       for (const message of visible(s, s.messages))
-        if (message.status === "pending") message.status = "delivered";
+        if (message.status === "pending") {
+          const rule = fixture.receipts?.find((r) => r.key === message.key);
+          if (!rule) message.status = "delivered";
+          else if (
+            rule.resolution &&
+            Date.parse(next) - Date.parse(fixture.initial.now) >=
+              rule.resolution.afterMinutes * 60000
+          )
+            message.status = rule.resolution.status;
+        }
       return success({ now: s.now });
     }
   }

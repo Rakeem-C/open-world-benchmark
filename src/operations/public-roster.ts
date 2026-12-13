@@ -1,3 +1,4 @@
+import { receipts } from "./receipts";
 import { renewal } from "./renewal";
 import { resync } from "./resync";
 import { cascade } from "./cascade";
@@ -9,7 +10,7 @@ import { scenarios as full } from "./catalog";
 import { recovery } from "./recovery";
 import { dispatch } from "./dispatch";
 
-export const cases = [
+export const originalCrm = [
   ...full,
   ...recovery,
   ...dispatch,
@@ -21,3 +22,5 @@ export const cases = [
   ...renewal,
   ...resync,
 ];
+
+export const cases = [...originalCrm, ...receipts];

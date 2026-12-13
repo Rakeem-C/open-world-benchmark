@@ -6,8 +6,8 @@ import { suiteDigest, version } from "../src/operations/evaluate";
 test("CRM roster is exactly the current public specialists plus the original 50", () => {
   const plan = parseSuite(["--crm"]).scenarios;
   assert.equal(plan, cases);
-  assert.equal(plan.length, 106);
-  assert.equal(new Set(plan.map((t) => t.id)).size, 106);
+  assert.equal(plan.length, 112);
+  assert.equal(new Set(plan.map((t) => t.id)).size, 112);
   assert.equal(parseSuite([]).scenarios.length, 6);
   assert.equal(parseSuite(["--full"]).scenarios.length, 50);
   const ids = [];
@@ -57,7 +57,7 @@ test("complete CRM imports preserve first attempts, reject missing rows and acce
       suite,
     );
   const card = read();
-  assert.equal(card.first.length, 106);
+  assert.equal(card.first.length, 112);
   assert.ok(card.first.every((x) => x.verdict === "incomplete"));
   assert.equal(card.overall.repeatable, 0);
   results.pop();

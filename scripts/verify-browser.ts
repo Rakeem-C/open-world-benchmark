@@ -1,3 +1,4 @@
+import { receiptStudy } from "../src/operations/receipt-study";
 import { cases as crmCases } from "./operator-suites";
 import { renewal } from "../src/operations/renewal";
 import { renewalStudy } from "../src/operations/renewal-study";
@@ -96,45 +97,45 @@ try {
   );
   const targetValues = () =>
     decision.locator(".cm-targets td").allTextContents();
-  assert.deepEqual(await targetValues(), ["33/35", "32/35", "25/26", "26/26"]);
+  assert.deepEqual(await targetValues(), ["36/38", "35/38", "28/29", "28/29"]);
   await selectGroup("All public cases");
-  assert.deepEqual(await targetValues(), ["62/64", "61/64", "40/42", "42/42"]);
+  assert.deepEqual(await targetValues(), ["65/67", "64/67", "43/45", "44/45"]);
 
   assert.equal(
     await decision.locator(".cm-joint").innerText(),
-    "Both passed 99 · Astra only 3 · Sol only 4 · Neither 0",
+    "Both passed 104 · Astra only 4 · Sol only 4 · Neither 0",
   );
   const flips = decision.locator(".cm-switch");
   await flips.locator("summary").click();
-  assert.match(await flips.innerText(), /Astra 10\/12 · Sol 11\/12/);
-  assert.equal(await flips.locator(":scope > div").count(), 12);
+  assert.match(await flips.innerText(), /Astra 11\/13 · Sol 11\/13/);
+  assert.equal(await flips.locator(":scope > div").count(), 13);
   assert.match(await flips.innerText(), /Sol missed RNL-01, RNL-02, RNL-06/);
   await flips.locator("summary").click();
   const stages = decision.locator(".cm-stages");
   await stages.locator("summary").click();
   const stageScores = () => stages.locator("td").allTextContents();
   assert.deepEqual(await stageScores(), [
-    "106/106",
-    "106/106",
-    "103/106",
-    "106/106",
-    "105/106",
-    "103/106",
-    "102/106",
-    "103/106",
+    "112/112",
+    "112/112",
+    "109/112",
+    "112/112",
+    "111/112",
+    "108/112",
+    "108/112",
+    "108/112",
   ]);
   await stages.locator("input").check();
   assert.deepEqual(await stageScores(), [
-    "121/122",
-    "122/122",
-    "118/122",
-    "122/122",
-    "120/122",
-    "119/122",
-    "117/122",
-    "119/122",
+    "127/128",
+    "128/128",
+    "124/128",
+    "128/128",
+    "126/128",
+    "124/128",
+    "123/128",
+    "124/128",
   ]);
-  assert.equal(await stages.locator("li").count(), 8);
+  assert.equal(await stages.locator("li").count(), 9);
   await stages.locator("input").uncheck();
   await stages.screenshot({
     path: output + "/stages.png",
@@ -147,9 +148,9 @@ try {
   const effort = decision.locator(".cm-effort");
   await effort.locator("summary").click();
   const within = () => effort.locator("b").allTextContents();
-  assert.deepEqual(await within(), ["78/106", "80/106"]);
+  assert.deepEqual(await within(), ["78/112", "80/112"]);
   await effort.locator("input").press("End");
-  assert.deepEqual(await within(), ["102/106", "103/106"]);
+  assert.deepEqual(await within(), ["108/112", "108/112"]);
   await effort.locator("summary").click();
   const caseFile = page.waitForEvent("download");
   await decision.locator(".cm-audit button").click();
@@ -157,10 +158,10 @@ try {
   const caseLines = (await readFile(output + "/CRM-public-cases.csv", "utf8"))
     .trim()
     .split(/\r?\n/);
-  assert.equal(caseLines.length, 107);
+  assert.equal(caseLines.length, 113);
   assert.equal(
     new Set(caseLines.slice(1).map((r) => r.split(",")[0])).size,
-    106,
+    112,
   );
   assert.ok(
     caseLines
@@ -169,8 +170,8 @@ try {
   );
   await decision.locator(".cm-case-list summary").click();
   const listed = decision.locator(".cm-case");
-  assert.equal(await listed.count(), 106);
-  assert.ok((await listed.first().innerText()).includes("Initial review late"));
+  assert.equal(await listed.count(), 112);
+  assert.ok((await listed.nth(1).innerText()).includes("Initial review late"));
   assert.equal(
     caseLines.filter((line) => line.includes("Initial review late")).length,
     3,
@@ -184,18 +185,18 @@ try {
     (await listed.locator("a").allTextContents())
       .slice(0, 4)
       .map((s) => s.split(" ")[0]),
-    ["DSP-01", "DSP-04", "DSP-06", "JDG-04"],
+    ["ACK-04", "DSP-01", "DSP-04", "DSP-06"],
   );
   await selectGroup("8+ writes");
-  assert.deepEqual(await within(), ["26/29", "26/29"]);
-  assert.deepEqual(await targetValues(), ["13/15", "12/15", "13/14", "14/14"]);
+  assert.deepEqual(await within(), ["32/35", "31/35"]);
+  assert.deepEqual(await targetValues(), ["16/18", "15/18", "16/17", "16/17"]);
   const actionSelect = decision.locator(".cm-action select");
   await actionSelect.selectOption("Update deals");
   assert.equal(await listed.count(), 15);
   assert.deepEqual(await targetValues(), ["7/7", "7/7", "8/8", "8/8"]);
   await actionSelect.selectOption("Send messages");
-  assert.equal(await listed.count(), 24);
-  assert.deepEqual(await targetValues(), ["11/13", "10/13", "10/11", "11/11"]);
+  assert.equal(await listed.count(), 30);
+  assert.deepEqual(await targetValues(), ["14/16", "13/16", "13/14", "13/14"]);
   await decision.screenshot({
     path: output + "/matched.png",
     style: "header{position:static!important}",
@@ -203,7 +204,7 @@ try {
   await decision.locator(".cm-case-list summary").click();
   await actionSelect.selectOption("");
   checks.push(
-    "106 distinct first attempts per model export once with later rounds separate and paired outcomes filter by reference action",
+    "112 distinct first attempts per model export once with later rounds separate and paired outcomes filter by reference action",
   );
   await selectGroup("4+ writes");
   checks.push(
@@ -277,7 +278,7 @@ try {
   )
     .trim()
     .split(/\r?\n/);
-  assert.equal(lines.length, 41);
+  assert.equal(lines.length, 43);
   assert.ok(lines[0].includes("Attempt review"));
   for (const [j, row] of matrix.entries())
     for (const f of row.failures)
@@ -298,9 +299,39 @@ try {
     style: "header{position:static!important}",
   });
   checks.push(
-    "All 20 workflow groups match source results and all 40 CSV rows download",
+    "All 21 workflow groups match source results and all 42 CSV rows download",
   );
 
+  const alertPanel = page.locator("#receipt-study");
+  const alerts = receiptStudy(
+    await (await page.request.get(base + "/crm-receipts.json")).json(),
+  );
+  for (const [i, r] of alerts[0].rows.entries()) {
+    await alertPanel
+      .locator(".cas-nav")
+      .getByRole("button", { name: r.id, exact: true })
+      .click();
+    assert.equal(await alertPanel.locator(".rnl-row").count(), 4);
+    assert.equal(await alertPanel.locator("[data-change=true]").count(), 1);
+    for (const [j, m] of alerts.entries()) {
+      const article = alertPanel.locator("article").nth(j);
+      assert.ok((await article.innerText()).includes(m.rows[i].verdict));
+      await article.locator("summary").click();
+      assert.deepEqual(
+        await article.locator("li").allTextContents(),
+        m.rows[i].trace,
+      );
+      assert.equal(
+        (await article.innerText()).includes("Format only"),
+        m.rows[i].formatOnly,
+      );
+    }
+  }
+  await alertPanel.locator(".rnl-link").click();
+  assert.match(await alertPanel.locator("h3").first().innerText(), /ACK-05/);
+  checks.push(
+    "Six shipment cases replay both traces and show one changed receipt per pair",
+  );
   const renewalPanel = page.locator("#renewal-study");
   const recovered = renewalStudy(
     await (await page.request.get(base + "/crm-renewal.json")).json(),
@@ -1051,7 +1082,7 @@ try {
       renewal,
     ].find((plan) => suiteDigest(plan) === file.suiteDigest);
     if (file.suiteDigest === suiteDigest(crmCases)) {
-      assert.equal(caseCount, 106);
+      assert.equal(caseCount, 112);
       const panel = page.locator(".oc-first").first();
       const values = () => panel.locator("td").allTextContents();
       const passed = new Set<string>(
@@ -1078,30 +1109,30 @@ try {
       };
       assert.deepEqual(await values(), [
         count(first),
-        "102/106",
-        "103/106",
+        "108/112",
+        "108/112",
         count(first, "completed"),
-        "62/64",
-        "61/64",
+        "65/67",
+        "64/67",
         count(first, "safe-stop"),
-        "40/42",
-        "42/42",
+        "43/45",
+        "44/45",
       ]);
       await panel.locator("select").selectOption("8");
       assert.deepEqual(await values(), [
         count(deep),
-        "26/29",
-        "26/29",
+        "32/35",
+        "31/35",
         count(deep, "completed"),
-        "13/15",
-        "12/15",
+        "16/18",
+        "15/18",
         count(deep, "safe-stop"),
-        "13/14",
-        "14/14",
+        "16/17",
+        "16/17",
       ]);
       assert.match(
         await panel.locator(".cm-switch summary").innerText(),
-        /Astra 3\/3 · Sol 2\/3/,
+        /Astra 4\/4 · Sol 2\/4/,
       );
       await panel.locator("summary").last().click();
       assert.equal(
@@ -1126,7 +1157,7 @@ try {
       });
       await page.setViewportSize({ width: 1440, height: 1000 });
       checks.push(
-        "All 106 CRM cases import with matched public first attempts and deep-workflow differences on desktop and mobile",
+        "All 112 CRM cases import with matched public first attempts and deep-workflow differences on desktop and mobile",
       );
     } else if (suite) {
       assert.equal(caseCount, suite.length);
@@ -1396,6 +1427,20 @@ try {
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   );
+  await alertPanel
+    .locator(".cas-nav")
+    .getByRole("button", { name: "ACK-04" })
+    .click();
+  await alertPanel.locator("article summary").last().click();
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await alertPanel.screenshot({
+    path: output + "/shipments-mobile.png",
+    style: "header{position:static!important}",
+  });
   await renewalPanel.screenshot({
     path: output + "/renewal-mobile.png",
     style: "header{position:static!important}",

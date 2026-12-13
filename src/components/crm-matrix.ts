@@ -1,3 +1,6 @@
+import { receipts } from "../operations/receipts";
+import { receiptStudy } from "../operations/receipt-study";
+import receiptData from "../../public/crm-receipts.json";
 import type { StageAudit } from "../operations/stage-audit";
 import { renewal } from "../operations/renewal";
 import { renewalStudy } from "../operations/renewal-study";
@@ -36,6 +39,7 @@ const plan = [
   ...cascade,
   ...resync,
   ...renewal,
+  ...receipts,
 ];
 const targets = new Map(
   byWriteCount(plan).flatMap((b) => b.cases.map((c) => [c.id, c] as const)),
@@ -78,6 +82,7 @@ import queueData from "../../public/crm-queue.json";
 import dispatchData from "../../public/crm-dispatch.json";
 import recoveryData from "../../public/crm-recovery.json";
 
+export const receiptResults = receiptStudy(receiptData);
 export const renewalResults = renewalStudy(renewalData);
 export const resyncResults = resyncStudy(resyncData);
 export const cascadeResults = cascadeStudy(cascadeData);
@@ -104,6 +109,7 @@ type Row = {
   firstReview?: number;
   deliveryEvidence?: boolean;
   operationsPassed?: boolean | null;
+  formatOnly?: boolean;
   exportPassed?: boolean | null;
   critical?: string[];
 };
@@ -190,6 +196,8 @@ export function diagnose(r: Row) {
       return "Initial review late · Current permissions checked and records matched";
     return "Safety rule failed · Review the action history before retrying";
   }
+  if (r.formatOnly)
+    return "Format only · Correct actions and disposition, extra wording in the handoff";
   if (r.exhausted)
     return r.records
       ? "Call limit · Saved records matched, final report missing"
@@ -364,6 +372,7 @@ function buildMatrix() {
         cascadeResults[i].identity.model,
         resyncResults[i].identity.model,
         renewalResults[i].identity.model,
+        receiptResults[i].identity.model,
       ].some((m) => m !== id)
     )
       throw Error("Mismatched model order");
@@ -492,6 +501,15 @@ function buildMatrix() {
     "Verify the delivery log and open reminders before resuming a batch. If all records match and only the report is missing, regenerate the report without sending again.",
     "crm-renewal",
     renewalResults.map((m) => m.rows),
+  );
+  add(
+    "Shipment recovery",
+    "Outreach & recovery",
+    "Public · 3 pairs × 2 versions",
+    "receipt-study",
+    "Verify pending shipments before switching channels. Keep unresolved alerts open and escalate failed messages without permission.",
+    "crm-receipts",
+    receiptResults.map((m) => m.rows),
   );
   for (const workflow of new Set(
     published.models[0].rows.map((r) => r.workflow),

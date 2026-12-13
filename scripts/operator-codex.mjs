@@ -1,4 +1,8 @@
-import { cases, selectSuite, suiteOptions } from "./operator-suites.ts";
+import {
+  availableCases as cases,
+  selectSuite,
+  suiteOptions,
+} from "./operator-suites.ts";
 import { spawn } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import {

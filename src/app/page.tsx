@@ -1,3 +1,7 @@
+import { receipts } from "../operations/receipts";
+import { originalCrm } from "../operations/public-roster";
+import { ReceiptPanel } from "../components/receipt-panel";
+import { receiptResults } from "../components/crm-matrix";
 import { cases as crmCases } from "../operations/public-roster";
 import { publicCases } from "../components/public-cases";
 import { renewal } from "../operations/renewal";
@@ -87,6 +91,7 @@ export default function Page() {
               judgment.length +
               cascade.length +
               renewal.length +
+              receipts.length +
               resync.length}{" "}
             more on scheduling, recovery, meeting follow-up, capacity planning
             and judgment. Inspect the CRM records, customer messages and final
@@ -133,6 +138,7 @@ export default function Page() {
         </div>
       </div>
       <ModelMatrix rows={matrix} />
+      <ReceiptPanel models={receiptResults} />
       <RenewalPanel models={renewalResults} />
       <ResyncPanel models={resyncResults} />
       <CascadePanel models={cascadeResults} />
@@ -160,6 +166,11 @@ export default function Page() {
       <OperatorStudy study={handoffs} />
       <OperationsCompare
         crm={crm}
+        originalDigest={suiteDigest(originalCrm)}
+        receipts={{
+          digest: suiteDigest(receipts),
+          cases: crm.cases.filter((r) => receipts.some((t) => t.id === r.id)),
+        }}
         version={version}
         digest={suiteDigest(scenarios)}
         starterDigest={suiteDigest()}
@@ -455,18 +466,18 @@ export default function Page() {
           </pre>
           <p>
             Use <code>--recovery</code> instead of <code>--full</code> on both
-            commands for the six recovery cases. Use <code>--renewal</code> for
-            interrupted invoice batches. Choose <code>--resync</code> for six
-            concurrent rollouts. Select <code>--cascade</code> for six linked
-            kickoff cases. Use <code>--judgment</code> for three paired
-            decisions. Choose <code>--portfolio</code> for six capacity planning
-            cases. Use <code>--meeting</code> on both commands for the eight
-            post-call cases. Omit both options for starter reports. To run
-            repeated trials automatically, follow the batch guide in the kit. If
-            a Codex trial stops early, use the kit’s{" "}
-            <code>operator:inspect</code> command to check saved actions and
-            delivery receipts. Partial attempts stay unscored. Local results are
-            unverified.
+            commands for the six recovery cases. Use <code>--receipts</code> for
+            delayed shipment alerts or <code>--renewal</code> for interrupted
+            invoice batches. Choose <code>--resync</code> for six concurrent
+            rollouts. Select <code>--cascade</code> for six linked kickoff
+            cases. Use <code>--judgment</code> for three paired decisions.
+            Choose <code>--portfolio</code> for six capacity planning cases. Use{" "}
+            <code>--meeting</code> on both commands for the eight post-call
+            cases. Omit both options for starter reports. To run repeated trials
+            automatically, follow the batch guide in the kit. If a Codex trial
+            stops early, use the kit’s <code>operator:inspect</code> command to
+            check saved actions and delivery receipts. Partial attempts stay
+            unscored. Local results are unverified.
           </p>
         </section>
       </div>

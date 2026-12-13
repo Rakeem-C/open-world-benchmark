@@ -1,3 +1,4 @@
+import { receipts } from "../src/operations/receipts";
 import { renewal } from "../src/operations/renewal";
 import { resync } from "../src/operations/resync";
 import { cascade } from "../src/operations/cascade";
@@ -13,8 +14,10 @@ import { dispatch } from "../src/operations/dispatch";
 
 import { cases } from "../src/operations/public-roster";
 export { cases };
+export const availableCases = cases;
 export const suiteOptions = {
   crm: { type: "boolean" },
+  receipts: { type: "boolean" },
   renewal: { type: "boolean" },
   resync: { type: "boolean" },
   cascade: { type: "boolean" },
@@ -36,6 +39,7 @@ export function selectSuite(flags: Flags) {
       .filter(Boolean).length > 1
   )
     throw Error("Choose one suite");
+  if (flags.receipts) return receipts;
   if (flags.crm) return cases;
   if (flags.renewal) return renewal;
   if (flags.resync) return resync;
