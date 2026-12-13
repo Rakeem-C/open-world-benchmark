@@ -84,13 +84,12 @@ function CompareFirst({ cases, card }: { cases: CrmReference[]; card: Card }) {
       </table>
       <details>
         <summary>
-          Review {misses.length} local misses and {differences.length} differing
-          outcomes
+          Local misses · {misses.length} ｜ Differing outcomes · {differences.length}
         </summary>
         {Array.from(new Set([...misses, ...differences])).map((c) => (
           <div key={c.id} className="oc-difference">
             <a href={"#" + c.link}>
-              {c.id} · {c.title}
+              {c.id} · {c.title?.replace(" · " + c.id, "")}
             </a>
             <small>
               Local {c.verdict} · Astra {c.passed[1] ? "pass" : "miss"} · Sol{" "}
