@@ -4,19 +4,21 @@ import { openSession } from "../src/operations/evaluate";
 
 const args = process.argv.slice(2);
 const plan =
-  args[0] === "--field"
-    ? selectSuite({ field: true })
-    : args[0] === "--shift"
-      ? selectSuite({ shift: true })
-      : args[0] === "--handoff"
-        ? selectSuite({ handoff: true })
-        : cases;
+  args[0] === "--desk"
+    ? selectSuite({ desk: true })
+    : args[0] === "--field"
+      ? selectSuite({ field: true })
+      : args[0] === "--shift"
+        ? selectSuite({ shift: true })
+        : args[0] === "--handoff"
+          ? selectSuite({ handoff: true })
+          : cases;
 const scenario =
   args.length === (plan === cases ? 1 : 2) &&
   plan.find((s) => s.id === args.at(-1));
 if (!scenario) {
   console.error(
-    "Usage: npm run --silent operator -- [--handoff | --shift | --field] <" +
+    "Usage: npm run --silent operator -- [--handoff | --shift | --field | --desk] <" +
       plan.map((s) => s.id).join("|") +
       ">",
   );

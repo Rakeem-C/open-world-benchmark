@@ -83,7 +83,7 @@ export function replayRecordedCases<T extends object>(
             (timeout ||
               exhausted ||
               actions.length >= task.budget ||
-              !id.startsWith("FLD-"))) ||
+              !/^(FLD|DSK)-/.test(id))) ||
           (timeout || !!exhausted || !!earlyEnd) !== (final === null)
         )
           throw Error("Invalid paired attempt");

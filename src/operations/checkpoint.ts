@@ -1,3 +1,4 @@
+import { desk } from "./desk";
 import { field } from "./field";
 import { shift, shiftV1 } from "./shift";
 import { handoff, handoffV1 } from "./handoff";
@@ -54,6 +55,7 @@ export function inspectCheckpoint(value: unknown) {
     ...resync,
     ...shift,
     ...field,
+    ...desk,
     ...shiftV1,
     ...handoff,
     ...handoffV1,

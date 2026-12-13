@@ -216,7 +216,7 @@ async function main() {
     config = options();
   } catch {
     console.error(
-      "Usage: operator:batch --connector trusted.mjs [--offline] [--crm | --handoff | --screened | --full | --recovery | --dispatch | --queue | --queue-v1 | --meeting | --portfolio | --judgment | --cascade | --resync | --renewal | --shift | --field | --receipts] [--repeats 1..100] [--timeout-ms 120000] [--out directory]",
+      "Usage: operator:batch --connector trusted.mjs [--offline] [--crm | --handoff | --screened | --full | --recovery | --dispatch | --queue | --queue-v1 | --meeting | --portfolio | --judgment | --cascade | --resync | --renewal | --shift | --field | --desk | --receipts] [--repeats 1..100] [--timeout-ms 120000] [--out directory]",
     );
     process.exitCode = 1;
     return;

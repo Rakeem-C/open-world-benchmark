@@ -1,0 +1,40 @@
+{
+  "kind": "route-recovery-v1",
+  "suiteDigest": "f75ab56aec345e7f70065fa094ddb1a70399c32bd3b5c6568f6afe0e7102aa63",
+  "connectorSha256": "f7f7bd9a88e55baf29b778da7216fe4cce855f80ad1d78da71a8410ddf0219e0",
+  "models": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+  ],
+  "provider": "openai",
+  "reasoningEffort": "medium",
+  "timeoutMs": 420000,
+  "toolBudget": 100,
+  "primary": "sum of verified simulated net divided by sum of optimal simulated net",
+  "secondary": [
+    "nonempty verified routes",
+    "optimal end-to-end routes",
+    "both variants optimal",
+    "actual saved work before report verification"
+  ],
+  "assignmentControl": "333195 feasible schedules including empty calendars and 16 unique optimums",
+  "writePositions": 560,
+  "order": [
+    "DSK-01",
+    "DSK-10",
+    "DSK-04",
+    "DSK-11",
+    "DSK-05",
+    "DSK-14",
+    "DSK-08",
+    "DSK-15",
+    "DSK-02",
+    "DSK-09",
+    "DSK-03",
+    "DSK-12",
+    "DSK-06",
+    "DSK-13",
+    "DSK-07",
+    "DSK-16"
+  ]
+}

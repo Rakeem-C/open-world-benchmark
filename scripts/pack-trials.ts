@@ -13,6 +13,7 @@ import {
 import { replayRecordedCases } from "../src/operations/judgment-study";
 import { shift } from "../src/operations/shift";
 import { callStudy } from "../src/operations/call-study";
+import { desk } from "../src/operations/desk";
 import { field } from "../src/operations/field";
 import type { Scenario } from "../src/operations/types";
 
@@ -116,18 +117,20 @@ try {
     !root ||
     !out ||
     extra.length ||
-    !["--field", "--diagnostics"].includes(mode)
+    !["--field", "--desk", "--diagnostics"].includes(mode)
   )
     throw Error();
   const data =
-    mode === "--field"
-      ? pack(resolve(root), field, false).trials
-      : {
-          kind: "shift-call-study-v1",
-          baseline: "a4c422a6e7e6a50c7aeba26a6fac935f588e075c",
-          original: pack(resolve(root, "audit-a"), shift, true),
-          clarified: pack(resolve(root, "audit-b"), shift, true),
-        };
+    mode === "--desk"
+      ? pack(resolve(root), desk, false).trials
+      : mode === "--field"
+        ? pack(resolve(root), field, false).trials
+        : {
+            kind: "shift-call-study-v1",
+            baseline: "a4c422a6e7e6a50c7aeba26a6fac935f588e075c",
+            original: pack(resolve(root, "audit-a"), shift, true),
+            clarified: pack(resolve(root, "audit-b"), shift, true),
+          };
   if (mode === "--diagnostics") callStudy(data);
   writeFileSync(resolve(out), JSON.stringify(data) + "\n", {
     flag: "wx",
@@ -139,7 +142,7 @@ try {
   );
 } catch {
   console.error(
-    "Cannot archive an incomplete, inconsistent, previously exported or interrupted run. Usage: pack-trials.ts --field|--diagnostics ROOT NEW_ARTIFACT",
+    "Cannot archive an incomplete, inconsistent, previously exported or interrupted run. Usage: pack-trials.ts --field|--desk|--diagnostics ROOT NEW_ARTIFACT",
   );
   process.exitCode = 1;
 }

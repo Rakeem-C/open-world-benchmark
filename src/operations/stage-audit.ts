@@ -1,4 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
+import { feasibleCheck, reportCheck } from "./desk-checks";
 import { recordSnapshot } from "./case-judge";
 import { act, start } from "./engine";
 import { replay, type Report } from "./evaluate";
@@ -55,6 +56,25 @@ function reference(task: Scenario, report: Report) {
 // Neither control creates a new attempt or sends an external message.
 export function auditStages(task: Scenario, report: Report) {
   const actions = report.events.map((e) => e.action);
+  if (task.id.startsWith("DSK-")) {
+    // For value recovery the operator may choose another defensible route.
+    // Separate execution and reporting against that route from optimality.
+    const submitted = report.checks["Submitted a final report within budget"];
+    const observed = replay(task, actions, report.final, submitted);
+    if (typeof submitted !== "boolean" || !isDeepStrictEqual(observed, report))
+      throw Error("Invalid recovery evidence");
+    const records =
+      observed.checks[feasibleCheck] &&
+      observed.checks["Verified records and preserved unrelated work"];
+    const actionsPassed =
+      records &&
+      observed.checks["Performed all required changes"] &&
+      observed.critical.every((c) => c === "false-completion");
+    const handoff = submitted
+      ? observed.checks[reportCheck] && observed.checks["Correct disposition"]
+      : null;
+    return { records, actions: actionsPassed, handoff };
+  }
   const bound = reference(task, report);
   const control = replay(task, actions, bound.final);
   if (!isDeepStrictEqual(control.events, report.events))
