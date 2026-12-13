@@ -1,5 +1,6 @@
 import { ShiftPanel } from "../components/shift-panel";
 import { shiftStudy } from "../operations/shift-study";
+import { shiftInterruptions } from "../operations/shift-interruptions";
 import shiftTrials from "../../public/crm-shift-trials.json";
 import { shift, shiftV1 } from "../operations/shift";
 import { HandoffPanel } from "../components/handoff-panel";
@@ -156,6 +157,7 @@ export default function Page() {
       <ModelMatrix rows={matrix} />
       <ShiftPanel
         models={shiftStudy(shiftTrials)}
+        interruptions={shiftInterruptions(shiftTrials)}
         interruptedDeals={Object.fromEntries(
           shift.map(({ id, fixture: { initial } }) => [
             id,

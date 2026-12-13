@@ -98,3 +98,172 @@
 .takeover article details {
   margin-top: 6px;
 }
+
+.takeover .cutoff {
+  background: #f6faf8;
+  border: 1px solid #cce0d6;
+  border-radius: 14px;
+  margin: 20px 0 22px;
+  padding: clamp(13px, 2.3vw, 24px);
+  font-variant-numeric: tabular-nums;
+  scroll-margin-top: 96px;
+}
+.takeover .cutoff h3 {
+  margin: 0;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.25;
+  letter-spacing: -0.022em;
+}
+.takeover .cutoff p {
+  margin: 8px 0 12px;
+}
+.cutoff-control,
+.cutoff-bars > div,
+.cutoff-examples {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cutoff-control,
+.cutoff-bars,
+.cutoff-examples {
+  font-size: 14px;
+}
+.cutoff-control {
+  margin: 12px 0;
+}
+.cutoff-control label {
+  font-weight: 650;
+}
+.takeover .cutoff input[type="range"] {
+  min-width: 0;
+  width: auto;
+  flex: 1;
+  cursor: pointer;
+  height: 36px;
+  accent-color: #116750;
+  margin: 0;
+}
+.cutoff-control strong {
+  min-width: 53px;
+  text-align: right;
+}
+.cutoff-bars > div + div {
+  margin-top: 7px;
+}
+.cutoff-bars strong {
+  width: 45px;
+}
+.cutoff-track {
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  height: 14px;
+  border-radius: 5px;
+}
+.cutoff [data-band="0"] {
+  background: #12674f;
+}
+.cutoff [data-band="1"] {
+  background: repeating-linear-gradient(
+    125deg,
+    #c88b1b 0px 3px,
+    #ffe1a2 3px 6px
+  );
+}
+.cutoff [data-band="2"] {
+  background: #a6b7bc;
+}
+.cutoff th span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 7px;
+}
+.takeover .cutoff table {
+  margin: 10px 0 12px;
+}
+.takeover .cutoff :is(th, td) {
+  background: transparent;
+  padding: 7px 0;
+  vertical-align: middle;
+}
+.takeover .cutoff tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.takeover .cutoff td {
+  font-weight: 650;
+}
+.cutoff-examples {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.cutoff-examples strong {
+  margin-right: 3px;
+}
+.takeover .cutoff-examples button {
+  padding: 6px 9px;
+  color: #145643;
+  line-height: 1.4;
+  font-size: 13px;
+  border-color: #aac5b9;
+  font-weight: 600;
+}
+.takeover .cutoff-examples button:hover {
+  background: #e1f2eb;
+}
+.takeover .cutoff small {
+  display: block;
+  margin-top: 10px;
+  color: #456158;
+}
+.takeover .cutoff :focus-visible,
+.takeover #shift-case:focus-visible {
+  outline: 3px solid #117658;
+  outline-offset: 3px;
+}
+#shift-case {
+  scroll-margin-top: 105px;
+}
+.takeover .cutoff-hint {
+  margin: 9px 0;
+  padding: 7px 10px;
+  background: #fff1cd;
+  color: #624209;
+  border-radius: 6px;
+  font-size: 14px;
+}
+@media (max-width: 620px) {
+  .takeover .cutoff th {
+    font-size: 12px;
+  }
+  .cutoff-control,
+  .cutoff-bars,
+  .cutoff-examples {
+    font-size: 13px;
+  }
+  .cutoff-control,
+  .cutoff-bars > div {
+    gap: 7px;
+  }
+  .cutoff-control strong {
+    min-width: 48px;
+  }
+  .takeover .cutoff th:first-child {
+    width: 60%;
+  }
+  .takeover .cutoff-examples button {
+    min-height: 36px;
+  }
+}
+.takeover .cutoff-marker {
+  display: block;
+  margin: 6px 0;
+  border-top: 2px dashed #a3690f;
+  color: #714806;
+  font-size: 13px;
+  padding-top: 3px;
+}

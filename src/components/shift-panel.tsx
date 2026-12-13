@@ -1,5 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import {
+  InterruptionReplay,
+  type InterruptionRuns,
+} from "./shift-interruptions";
 import type { shiftStudy } from "../operations/shift-study";
 import "./meeting-panel.css";
 import "./cascade-panel.css";
@@ -39,9 +43,11 @@ function BranchReport({ summary }: { summary: string }) {
 }
 export function ShiftPanel({
   models,
+  interruptions,
   interruptedDeals,
 }: {
   models: Study;
+  interruptions: InterruptionRuns;
   interruptedDeals: Record<string, string>;
 }) {
   const misses = models[0].rollouts.flatMap((group, i) =>
@@ -56,6 +62,24 @@ export function ShiftPanel({
   const runs = models.map((m) => m.rollouts[selected]);
   const rows = runs.map((r) => r.rows[version]);
   const current = rows[0];
+  const [limit, setLimit] = useState(20);
+  const caseHeading = useRef<HTMLHeadingElement>(null);
+  function review(id: string, team: number) {
+    const rollouts = models[team].rollouts;
+    const i = rollouts.findIndex((r) => r.rows.some((row) => row.id === id));
+    if (i === -1) return;
+    set(i);
+    choose(rollouts[i].rows.findIndex((row) => row.id === id));
+    requestAnimationFrame(() => {
+      const trace = document.getElementById("shift-trace-" + team);
+      if (trace instanceof HTMLDetailsElement) trace.open = true;
+      caseHeading.current?.focus({ preventScroll: true });
+      caseHeading.current?.scrollIntoView({ block: "start" });
+    });
+  }
+  const awaitingReport = interruptions?.map((team) =>
+    team.find((r) => r.id === current.id)?.waitingForReport.includes(limit),
+  );
   const metrics = [
     [
       "Entire rollout · all four versions",
@@ -139,6 +163,14 @@ export function ShiftPanel({
         unchanged. The simulator discards invalid input, so the cause is
         unknown.
       </p>
+      {interruptions && (
+        <InterruptionReplay
+          runs={interruptions}
+          limit={limit}
+          setLimit={setLimit}
+          onReview={review}
+        />
+      )}
       {misses.length > 0 && (
         <div className="misses">
           Review missed cases{" "}
@@ -184,7 +216,7 @@ export function ShiftPanel({
           </button>
         ))}
       </div>
-      <h3 aria-live="polite">
+      <h3 id="shift-case" ref={caseHeading} tabIndex={-1} aria-live="polite">
         {current.id} · {current.decision}
       </h3>
       <p>
@@ -208,6 +240,13 @@ export function ShiftPanel({
             <h3 data-ok={r.passed}>
               {names[i]} · {r.verdict} · {r.steps}/30 calls
             </h3>
+            {awaitingReport?.[i] && (
+              <div className="cutoff-hint">
+                After {limit} calls the CRM work matched. The final report came
+                after call {r.steps}.{" "}
+                <a href="#shift-interruptions">Adjust the cutoff</a>
+              </div>
+            )}
             {r.missingEscalations.length > 0 && (
               <p>
                 <strong>
@@ -228,12 +267,17 @@ export function ShiftPanel({
                 <code>{r.summary}</code>
               </p>
             </details>
-            <details key={r.id}>
+            <details key={r.id} id={"shift-trace-" + i}>
               <summary>{names[i]} action history</summary>
               <ol>
                 {r.trace.map((line, j) => (
                   <li key={j}>
                     <code>{line}</code>
+                    {awaitingReport?.[i] && j + 1 === limit && (
+                      <strong className="cutoff-marker">
+                        Cutoff after call {limit}
+                      </strong>
+                    )}
                   </li>
                 ))}
               </ol>

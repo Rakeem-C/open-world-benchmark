@@ -420,6 +420,55 @@ try {
   checks.push(
     "Shift results match all receipts and the four selected variants on desktop with mobile trace access",
   );
+  const timeline = page.locator("#shift-interruptions");
+  const slider = timeline.getByRole("slider", { name: "Tool calls" });
+  const counts = () => timeline.locator("tbody td").allTextContents();
+  assert.equal(await slider.inputValue(), "20");
+  assert.deepEqual(await counts(), ["19", "13", "0", "6", "5", "5"]);
+  await timeline.screenshot({ path: output + "/shift-cutoff.png" });
+  await timeline
+    .getByRole("button", { name: "Review Sol SHF-04 at 20 calls" })
+    .click();
+  await takeover.locator("#shift-trace-1 .cutoff-marker").waitFor();
+  assert.match(await takeover.locator("#shift-case").innerText(), /^SHF-04/);
+  assert.ok(
+    await takeover
+      .locator("#shift-case")
+      .evaluate((e) => document.activeElement === e),
+  );
+  assert.match(
+    await takeover.locator("#shift-trace-1 li").nth(19).innerText(),
+    /Cutoff after call 20/,
+  );
+  assert.match(
+    await takeover.locator("#shift-trace-1 li").nth(20).innerText(),
+    /invalid_action/,
+  );
+  await slider.press("End");
+  assert.deepEqual(await counts(), ["24", "24", "0", "0", "0", "0"]);
+  assert.equal(await timeline.getByRole("button").count(), 0);
+  assert.equal(await takeover.locator(".cutoff-marker").count(), 0);
+  await slider.press("Home");
+  assert.deepEqual(await counts(), ["0", "0", "0", "0", "24", "24"]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (let k = 0; k < 20; k++) await slider.press("ArrowRight");
+  assert.equal(await slider.inputValue(), "20");
+  assert.deepEqual(await counts(), ["19", "13", "0", "6", "5", "5"]);
+  assert.ok(await timeline.evaluate((el) => el.scrollWidth <= el.clientWidth));
+  await timeline.screenshot({ path: output + "/shift-cutoff-mobile.png" });
+  await slider.press("ArrowRight");
+  await slider.press("ArrowRight");
+  assert.deepEqual(await counts(), ["23", "21", "1", "3", "0", "0"]);
+  await timeline
+    .getByRole("button", { name: "Review Astra SHF-15 at 22 calls" })
+    .click();
+  await takeover.locator("#shift-trace-0 .cutoff-marker").waitFor();
+  assert.match(await takeover.locator("#shift-case").innerText(), /^SHF-15/);
+  assert.ok(await takeover.evaluate((el) => el.scrollWidth <= el.clientWidth));
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  checks.push(
+    "Fixed call cutoffs preserve official scores and pinpoint the missing handoff on desktop and mobile",
+  );
   const handoffPanel = page.locator("#fresh-handoffs");
   assert.deepEqual(
     await (await page.request.get(base + "/crm-handoff-trials.json")).json(),
