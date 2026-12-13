@@ -1,4 +1,5 @@
 "use client";
+import { firstComparison, type CrmReference } from "./crm-baseline";
 import { useState, useRef } from "react";
 import { parseReport, type CaseInfo } from "../operations/import-report";
 
@@ -35,7 +36,74 @@ function Outcome({ summary: s }: { summary: Card["overall"] }) {
     </div>
   );
 }
+function CompareFirst({ cases, card }: { cases: CrmReference[]; card: Card }) {
+  const [minimum, setMinimum] = useState(0);
+  const { metrics, differences, misses } = firstComparison(
+    cases,
+    card.first,
+    minimum,
+  );
+  return (
+    <div className="oc-first">
+      <h3>First attempts against public results</h3>
+      <p>
+        Each case counts once. The published trials used separate sessions and
+        may have different execution settings. This compares outcomes only.
+        Local reports are unverified.
+      </p>
+      <label>
+        Reference writes{" "}
+        <select
+          value={minimum}
+          onChange={(e) => setMinimum(Number(e.target.value))}
+        >
+          <option value="0">All cases</option>
+          <option value="4">4+ writes</option>
+          <option value="8">8+ writes</option>
+        </select>
+      </label>
+      <table aria-label="Matched first attempts">
+        <thead>
+          <tr>
+            <th scope="col">Target</th>
+            <th scope="col">Local</th>
+            <th scope="col">Astra</th>
+            <th scope="col">Sol</th>
+          </tr>
+        </thead>
+        <tbody>
+          {metrics.map((r) => (
+            <tr key={r.label}>
+              <th scope="row">{r.label}</th>
+              {r.counts.map((n, i) => (
+                <td key={i}>{r.total ? n + "/" + r.total : "—"}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <details>
+        <summary>
+          Review {misses.length} local misses and {differences.length} differing
+          outcomes
+        </summary>
+        {Array.from(new Set([...misses, ...differences])).map((c) => (
+          <div key={c.id} className="oc-difference">
+            <a href={"#" + c.link}>
+              {c.id} · {c.title}
+            </a>
+            <small>
+              Local {c.verdict} · Astra {c.passed[1] ? "pass" : "miss"} · Sol{" "}
+              {c.passed[2] ? "pass" : "miss"}
+            </small>
+          </div>
+        ))}
+      </details>
+    </div>
+  );
+}
 export function OperationsCompare({
+  crm,
   version,
   digest,
   starterDigest,
@@ -51,6 +119,7 @@ export function OperationsCompare({
   dispatch,
   cases,
 }: {
+  crm: { digest: string; cases: CrmReference[] };
   version: string;
   digest: string;
   starterDigest?: string;
@@ -82,7 +151,7 @@ export function OperationsCompare({
     if (!file) return;
     try {
       if (file.size > 10_000_000)
-        throw Error("The scorecard must be smaller than 10 MB.");
+        throw Error("The scorecard must be at most 10 MB.");
       const upload = JSON.parse((await file.text()).replace(/^\uFEFF/, ""));
       const control =
         upload?.modelTrial === false &&
@@ -95,6 +164,7 @@ export function OperationsCompare({
       )
         throw Error("Invalid offline control.");
       const suite = [
+        crm,
         restart,
         dispatch,
         { ...queue, digest: queueArchive },
@@ -140,13 +210,19 @@ export function OperationsCompare({
                   : ""
       : null;
   return (
-    <section className="oc" aria-label="Compare local reports">
+    <section
+      id="compare-operators"
+      className="oc"
+      aria-label="Compare local reports"
+    >
       <div className="ops-label">PRIVATE COMPARISON</div>
       <h2>Compare two CRM operators</h2>
       <p>
         Load one JSON scorecard per configuration. These files stay in your
         browser. Names and results are self-reported. Use the same suite, tools,
         time limits and attempt counts.{" "}
+        <a href="#crm-run">Run all {crm.cases.length} CRM cases</a> to compare
+        first attempts with the public trials.{" "}
         <a href="#dispatch">Try the dispatch suite</a>.
       </p>
       <div className="oc-slots">
@@ -165,6 +241,7 @@ export function OperationsCompare({
               <>
                 <small>
                   {slot.control && "Scripted control · "}
+                  {slot.card.suiteDigest === crm.digest && "All CRM · "}
                   {slot.card.suiteDigest === resync.digest && "Rollouts · "}
                   {slot.card.suiteDigest === renewal.digest && "Renewals · "}
                   {slot.card.suiteDigest === cascade.digest && "Kickoffs · "}
@@ -204,6 +281,9 @@ export function OperationsCompare({
                   </small>
                 )}
                 <Outcome summary={slot.card.overall} />
+                {slot.card.suiteDigest === crm.digest && (
+                  <CompareFirst cases={crm.cases} card={slot.card} />
+                )}
                 {slot.card.repeats === 1 && (
                   <small>One attempt per case. Repeatability is unknown.</small>
                 )}

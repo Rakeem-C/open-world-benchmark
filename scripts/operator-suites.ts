@@ -11,19 +11,10 @@ import { scenarios as full } from "../src/operations/catalog";
 import { recovery } from "../src/operations/recovery";
 import { dispatch } from "../src/operations/dispatch";
 
-export const cases = [
-  ...full,
-  ...recovery,
-  ...dispatch,
-  ...queue,
-  ...meeting,
-  ...portfolio,
-  ...judgment,
-  ...cascade,
-  ...renewal,
-  ...resync,
-];
+import { cases } from "../src/operations/public-roster";
+export { cases };
 export const suiteOptions = {
+  crm: { type: "boolean" },
   renewal: { type: "boolean" },
   resync: { type: "boolean" },
   cascade: { type: "boolean" },
@@ -45,6 +36,7 @@ export function selectSuite(flags: Flags) {
       .filter(Boolean).length > 1
   )
     throw Error("Choose one suite");
+  if (flags.crm) return cases;
   if (flags.renewal) return renewal;
   if (flags.resync) return resync;
   if (flags.cascade) return cascade;

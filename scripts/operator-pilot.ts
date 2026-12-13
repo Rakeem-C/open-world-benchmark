@@ -105,5 +105,5 @@ setTimeout(
     server.close();
     server.closeAllConnections();
   },
-  (full ? 240 : 30) * 60 * 1000,
+  (scenarios.length > 50 ? scenarios.length * 5 : full ? 240 : 30) * 60 * 1000,
 ).unref();

@@ -42,7 +42,7 @@ For a real run, keep the brief and action history in that process. Supply each n
 
 ## Replaying a batch
 
-The runner prints a JSON summary. Pass every directory in `dirs` to the reporter in the returned order. Include `--full` only for a full run. For example, in PowerShell you can run and replay two repeats together.
+The runner prints a JSON summary. Pass every directory in `dirs` to the reporter in the returned order. Use `--crm` on both commands for all 106 public cases, or `--full` for the original 50. For example, in PowerShell you can run and replay two repeats together.
 
 ```powershell
 $batch = npm run --silent operator:batch -- --connector ./local.mjs --full --repeats 2

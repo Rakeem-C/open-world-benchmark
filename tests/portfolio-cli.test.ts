@@ -41,7 +41,12 @@ test("portfolio selection is exclusive and does not change prior rosters", () =>
         /Choose one suite/,
       );
     const plan = parseSuite(flag ? ["--" + flag] : []).scenarios;
-    assert.ok(plan.every((t) => !ids.includes(t.id)));
+    if (flag === "crm")
+      assert.deepEqual(
+        plan.filter((t) => ids.includes(t.id)).map((t) => t.id),
+        ids,
+      );
+    else assert.ok(plan.every((t) => !ids.includes(t.id)));
     assert.notEqual(suiteDigest(plan), suiteDigest(portfolio));
   }
 });

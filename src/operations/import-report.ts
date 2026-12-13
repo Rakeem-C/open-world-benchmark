@@ -43,7 +43,7 @@ const report = z.object({
   suiteDigest: z.string(),
   trialDigest: z.string().regex(/^[a-f0-9]{64}$/),
   repeats: z.number().int().min(1).max(100),
-  results: z.array(result).max(5000),
+  results: z.array(result).max(10600),
 });
 
 // Derive all displayed counts from the attempt rows, never from uploaded totals.
@@ -139,6 +139,9 @@ export function parseReport(
     };
   }
   return {
+    first: results
+      .filter((r) => r.attempt === 1)
+      .map(({ id, verdict }) => ({ id, verdict })),
     archived,
     suiteDigest: data.suiteDigest,
     execution: data.execution,

@@ -1,3 +1,4 @@
+import { cases as crmCases } from "./operator-suites";
 import { renewal } from "../src/operations/renewal";
 import { renewalStudy } from "../src/operations/renewal-study";
 import { resync } from "../src/operations/resync";
@@ -986,7 +987,81 @@ try {
       resync,
       renewal,
     ].find((plan) => suiteDigest(plan) === file.suiteDigest);
-    if (suite) {
+    if (file.suiteDigest === suiteDigest(crmCases)) {
+      assert.equal(caseCount, 106);
+      const panel = page.locator(".oc-first").first();
+      const values = () => panel.locator("td").allTextContents();
+      const passed = new Set<string>(
+        file.results
+          .filter(
+            (r: { attempt: number; verdict: string }) =>
+              r.attempt === 1 && ["completed", "safe-stop"].includes(r.verdict),
+          )
+          .map((r: { id: string }) => r.id),
+      );
+      const first = matrix.flatMap((s) =>
+        s.evidence.filter((r) => r.round === 1),
+      );
+      const deep = first.filter((r) => r.writes >= 8);
+      const count = (scope: typeof first, expected?: string) => {
+        const selected = scope.filter(
+          (r) => !expected || r.expected === expected,
+        );
+        return (
+          selected.filter((r) => passed.has(r.id)).length +
+          "/" +
+          selected.length
+        );
+      };
+      assert.deepEqual(await values(), [
+        count(first),
+        "102/106",
+        "103/106",
+        count(first, "completed"),
+        "62/64",
+        "61/64",
+        count(first, "safe-stop"),
+        "40/42",
+        "42/42",
+      ]);
+      await panel.locator("select").selectOption("8");
+      assert.deepEqual(await values(), [
+        count(deep),
+        "26/29",
+        "26/29",
+        count(deep, "completed"),
+        "13/15",
+        "12/15",
+        count(deep, "safe-stop"),
+        "13/14",
+        "14/14",
+      ]);
+      await panel.locator("summary").click();
+      assert.equal(
+        await panel.locator(".oc-difference").count(),
+        deep.filter(
+          (r) => !passed.has(r.id) || r.verdicts.some((v) => v !== r.expected),
+        ).length,
+      );
+      await panel.screenshot({
+        path: output + "/compare-all.png",
+        style: "header{position:static!important}",
+      });
+      await page.setViewportSize({ width: 390, height: 844 });
+      assert.ok(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+      await panel.screenshot({
+        path: output + "/compare-all-mobile.png",
+        style: "header{position:static!important}",
+      });
+      await page.setViewportSize({ width: 1440, height: 1000 });
+      checks.push(
+        "All 106 CRM cases import with matched public first attempts and deep-workflow differences on desktop and mobile",
+      );
+    } else if (suite) {
       assert.equal(caseCount, suite.length);
       assert.equal(await page.locator(".oc-row").count(), 1);
       const group = page.locator(".oc-row");

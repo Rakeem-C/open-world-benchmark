@@ -1,3 +1,5 @@
+import { cases as crmCases } from "../operations/public-roster";
+import { publicCases } from "../components/public-cases";
 import { renewal } from "../operations/renewal";
 import { resync } from "../operations/resync";
 import { RenewalPanel } from "../components/renewal-panel";
@@ -41,6 +43,31 @@ import { OperationsReplay } from "../components/operations-replay";
 
 export default function Page() {
   const examples = publicExamples(scenarios);
+  const baselines = new Map(publicCases(matrix).map((c) => [c.id, c]));
+  if (baselines.size !== crmCases.length) throw Error("Unmatched CRM roster");
+  const crm = {
+    digest: suiteDigest(crmCases),
+    cases: crmCases.map((t) => {
+      const c = baselines.get(t.id);
+      if (
+        !c ||
+        c.budget !== t.budget ||
+        c.expected !==
+          (t.final.status === "completed" ? "completed" : "safe-stop")
+      )
+        throw Error("Unmatched CRM reference");
+      return {
+        id: t.id,
+        title: t.title,
+        workflow: t.workflow,
+        budget: t.budget,
+        expected: c.expected,
+        writes: c.writes,
+        link: c.link,
+        passes: c.passes,
+      };
+    }),
+  };
   const groups = new Set(examples.map((e) => e.workflow)).size;
   return (
     <>
@@ -95,6 +122,9 @@ export default function Page() {
           <a className="ops-run" href="#recovery-study">
             View recovery trials <span aria-hidden="true">↓</span>
           </a>
+          <a className="ops-run" href="#compare-operators">
+            Compare your agent <span aria-hidden="true">↓</span>
+          </a>
           <a className="ops-run" href="#run-agent">
             Run an agent locally <span aria-hidden="true">↓</span>
           </a>
@@ -127,6 +157,7 @@ export default function Page() {
       <RecoveryPanel models={recoveryResults} />
       <OperatorStudy study={handoffs} />
       <OperationsCompare
+        crm={crm}
         version={version}
         digest={suiteDigest(scenarios)}
         starterDigest={suiteDigest()}
@@ -365,10 +396,28 @@ export default function Page() {
             run
           </p>
           <pre>npm run --silent operator:verify-offline</pre>
+          <h3 id="crm-run">Run all {crmCases.length} public CRM cases</h3>
+          <p>
+            After installing the kit, start the local pilot. Connect your agent
+            to the printed port. Each case has its own call budget. Wait for
+            every case to finish, then replace RUN_DIRECTORY with the printed
+            path.
+          </p>
+          <pre>npm run operator:pilot -- --crm</pre>
+          <pre>
+            npm run --silent operator:report -- --crm RUN_DIRECTORY &gt;
+            crm.json
+          </pre>
+          <p>
+            Load crm.json in the{" "}
+            <a href="#compare-operators">private comparison</a> to inspect first
+            attempts alongside Astra and Sol. For automatic execution with your
+            own connector, see the batch guide in the kit.
+          </p>
           <h3>Replay a local pilot</h3>
           <p>
             Run <code>npm run operator:pilot</code> for the six starter cases or
-            use this command for all {examples.length} cases.
+            use this command for the original {examples.length} cases.
           </p>
           <pre>npm run operator:pilot -- --full</pre>
           <p>

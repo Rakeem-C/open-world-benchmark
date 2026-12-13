@@ -100,3 +100,56 @@
 .oc-row > div {
   min-width: 0;
 }
+
+#compare-operators,
+#crm-run {
+  scroll-margin-top: 100px;
+}
+.oc-first {
+  border-top: 1px solid #c8dfd3;
+  margin-top: 14px;
+  font-size: 14px;
+}
+.oc-first h3 {
+  font-size: 16px;
+  margin: 14px 0 0;
+}
+.oc-first table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+.oc-first :is(th, td) {
+  text-align: right;
+  padding: 7px 2px;
+  border-bottom: 1px solid #c8dfd3;
+}
+.oc-first th:first-child {
+  text-align: left;
+}
+.oc-first select {
+  margin: 4px;
+  padding: 5px;
+  border: 1px solid #81a899;
+  background: white;
+  border-radius: 6px;
+  color: inherit;
+}
+.oc-difference {
+  padding: 7px 0;
+}
+.oc-first a {
+  text-decoration: underline;
+}
+.oc-first summary {
+  font-weight: 650;
+}
+@media (max-width: 950px) {
+  .oc-first table {
+    font-size: 12px;
+  }
+  .oc-slots > div {
+    padding: 12px;
+  }
+}
