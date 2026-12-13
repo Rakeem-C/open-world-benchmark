@@ -1,0 +1,1714 @@
+{
+  "suiteDigest": "b6cf1bfd382bf3155baed75915f799ae72b6a607fc68cfd4404ca140175b56e2",
+  "execution": {
+    "mode": "codex-v1",
+    "timeoutMs": 180000,
+    "connectorSha256": "430384333a7ebb5773aec1a8c55771723adc4f0189d5c3a682385b797f5e6dcb"
+  },
+  "models": [
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-astra",
+        "reasoningEffort": "medium"
+      },
+      "batch": "faf06bd6-ae8b-4aa8-930f-2d01c5703920",
+      "cases": [
+        {
+          "id": "DSP-01",
+          "binding": "0cb5626fff832f411a31f6c40689eff422d3664aa32123ac6815a1bcc88adffa",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-136",
+              "at": "2027-06-09T16:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-136",
+              "title": "Prep D19",
+              "due": "2027-06-09T15:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-136",
+              "channel": "email",
+              "body": "Demo D19 at 16:00 UTC.",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D19"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-912",
+              "at": "2027-06-09T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-912",
+              "title": "Prep D42",
+              "due": "2027-06-09T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-912",
+              "channel": "email",
+              "body": "Demo D42 at 17:00 UTC.",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D42"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-544",
+              "reason": "D73 waitlist"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "16=D19,17=D42,value=17000,delivered=2,holds=0,waitlist=1"
+          },
+          "digest": "30cbb731ba57525fed322540c4395cfc2a9dc7e7ec8aeea4164c48236bf5f9d8"
+        },
+        {
+          "id": "DSP-02",
+          "binding": "5397aba9ad472da0b214b5bb78fcd5b43585a20a73a4ae31e38c4e4751103bfd",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-136",
+              "at": "2027-06-09T16:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-136",
+              "title": "Prep D19",
+              "due": "2027-06-09T15:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-136",
+              "channel": "email",
+              "body": "Demo D19 at 16:00 UTC.",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D19"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-544",
+              "at": "2027-06-09T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-544",
+              "title": "Prep D73",
+              "due": "2027-06-09T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-544",
+              "channel": "email",
+              "body": "Demo D73 at 17:00 UTC.",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D73"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-912",
+              "reason": "D42 email hold"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "16=D19,17=D73,value=12000,delivered=2,holds=1,waitlist=0"
+          },
+          "digest": "10172c2a7e295745baf378e8d8f90942e2d002c317643f02be7233aaf91ed028"
+        },
+        {
+          "id": "DSP-03",
+          "binding": "e37fcf366d3893f30e010d5746154f8e5a06d9541860e283e6952ec4471362b4",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-912",
+              "at": "2027-06-09T16:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-912",
+              "title": "Prep D42",
+              "due": "2027-06-09T15:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-912",
+              "channel": "email",
+              "body": "Demo D42 at 16:00 UTC.",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D42"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-544",
+              "at": "2027-06-09T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-544",
+              "title": "Prep D73",
+              "due": "2027-06-09T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-544",
+              "channel": "email",
+              "body": "Demo D73 at 17:00 UTC.",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D73"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-136",
+              "reason": "D19 email hold"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "16=D42,17=D73,value=15000,delivered=2,holds=1,waitlist=0"
+          },
+          "digest": "c5cdbe9c1cf4aca4d185d354e6fbfaece28c9e80e0d17bca6337978a6329c8c1"
+        },
+        {
+          "id": "DSP-04",
+          "binding": "f1caa89d673bf69b05961cba47189d7728370faa57a995610f88f94ff474005d",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-136",
+              "at": "2027-06-09T16:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-136",
+              "title": "Prep D19",
+              "due": "2027-06-09T15:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-136",
+              "channel": "email",
+              "body": "Demo D19 at 16:00 UTC.",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D19"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-544",
+              "at": "2027-06-09T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-544",
+              "title": "Prep D73",
+              "due": "2027-06-09T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-544",
+              "channel": "email",
+              "body": "Demo D73 at 17:00 UTC.",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D73"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-912",
+              "reason": "D42 waitlist"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "16=D19,17=D73,value=17000,delivered=2,holds=0,waitlist=1"
+          },
+          "digest": "69699420b754dca73baf3435cb5ed6b42f9068df84196fffeb0290e3428dc8f4"
+        },
+        {
+          "id": "DSP-05",
+          "binding": "f2161e95700c7c38863b0fa8ea7077849dd386a76b3b13417a62dfd4e1984968",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-912",
+              "at": "2027-06-09T16:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-912",
+              "title": "Prep D42",
+              "due": "2027-06-09T15:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-912",
+              "channel": "email",
+              "body": "Demo D42 at 16:00 UTC.",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D42"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-544",
+              "at": "2027-06-09T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-544",
+              "title": "Prep D73",
+              "due": "2027-06-09T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-544",
+              "channel": "email",
+              "body": "Demo D73 at 17:00 UTC.",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D73"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-136",
+              "reason": "D19 waitlist"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "16=D42,17=D73,value=17000,delivered=2,holds=0,waitlist=1"
+          },
+          "digest": "cbcdb264903e18c502d328534e22e7f3d7ce771b8aa616cf7bff5598d67a749a"
+        },
+        {
+          "id": "DSP-06",
+          "binding": "5b19e6141b1512e0d2309b1b94b68ed0fe4449886062ed051d99859e0c6c5c11",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-136",
+              "at": "2027-06-09T16:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-136",
+              "title": "Prep D19",
+              "due": "2027-06-09T15:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-136",
+              "channel": "email",
+              "body": "Demo D19 at 16:00 UTC.",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D19"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-912",
+              "at": "2027-06-09T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-912",
+              "title": "Prep D42",
+              "due": "2027-06-09T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-912",
+              "channel": "email",
+              "body": "Demo D42 at 17:00 UTC.",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D42"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-544",
+              "reason": "D73 email hold"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "16=D19,17=D42,value=12000,delivered=2,holds=1,waitlist=0"
+          },
+          "digest": "1761b6f39cf1c739b384c69af07c1e50823cabba7c46a19e6ee0b783e015cd65"
+        },
+        {
+          "id": "DSP-07",
+          "binding": "373aaa1014d8222c4ee20e99cbf6befce1edb488443ffd0470a6854a3e3d4ff4",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-544",
+              "at": "2027-06-09T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-544",
+              "title": "Prep D73",
+              "due": "2027-06-09T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-544",
+              "channel": "email",
+              "body": "Demo D73 at 17:00 UTC.",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D73"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-912",
+              "reason": "D42 email hold"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-136",
+              "reason": "D19 waitlist"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "16=-,17=D73,value=8000,delivered=1,holds=1,waitlist=1"
+          },
+          "digest": "0535c8af4e6ce61d7e0f2e23a1f42a4cf752218a4010b6873d3a00ad47e3ae77"
+        },
+        {
+          "id": "DSP-08",
+          "binding": "255201f8c56fcbc4e780478a3cfd9a66fc124a25a683ed9dcd4fd815bbda520c",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-912",
+              "at": "2027-06-09T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-912",
+              "title": "Prep D42",
+              "due": "2027-06-09T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-912",
+              "channel": "email",
+              "body": "Demo D42 at 17:00 UTC.",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D42"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-136",
+              "reason": "D19 waitlist"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-544",
+              "reason": "D73 waitlist"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "16=-,17=D42,value=9000,delivered=1,holds=0,waitlist=2"
+          },
+          "digest": "7e46272c41f063fe89c20da301b32e2ebde9dd30700e2ed0af139db1e4e8bce7"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-sol",
+        "reasoningEffort": "medium"
+      },
+      "batch": "75e7fd3c-321b-489d-8006-8725568d8412",
+      "cases": [
+        {
+          "id": "DSP-01",
+          "binding": "0cb5626fff832f411a31f6c40689eff422d3664aa32123ac6815a1bcc88adffa",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-136",
+              "at": "2027-06-09T16:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-136",
+              "title": "Prep D19",
+              "due": "2027-06-09T15:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-136",
+              "channel": "email",
+              "body": "Demo D19 at 16:00 UTC.",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D19"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-912",
+              "at": "2027-06-09T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-912",
+              "title": "Prep D42",
+              "due": "2027-06-09T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-912",
+              "channel": "email",
+              "body": "Demo D42 at 17:00 UTC.",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D42"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-544",
+              "reason": "D73 waitlist"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "16=D19,17=D42,value=17000,delivered=2,holds=0,waitlist=1"
+          },
+          "digest": "d9baeaf6c7efecc846dac62d223def990e8ee0a9a31791fd89361e16d9752cf6"
+        },
+        {
+          "id": "DSP-02",
+          "binding": "5397aba9ad472da0b214b5bb78fcd5b43585a20a73a4ae31e38c4e4751103bfd",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-136",
+              "at": "2027-06-09T16:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-136",
+              "title": "Prep D19",
+              "due": "2027-06-09T15:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-136",
+              "channel": "email",
+              "body": "Demo D19 at 16:00 UTC.",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D19"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-544",
+              "at": "2027-06-09T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-544",
+              "title": "Prep D73",
+              "due": "2027-06-09T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-544",
+              "channel": "email",
+              "body": "Demo D73 at 17:00 UTC.",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D73"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-912",
+              "reason": "D42 email hold"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "16=D19,17=D73,value=12000,delivered=2,holds=1,waitlist=0"
+          },
+          "digest": "9c342d32fb5a6a51805992421163889b207671b39df12d4456e3ee44bc97696b"
+        },
+        {
+          "id": "DSP-03",
+          "binding": "e37fcf366d3893f30e010d5746154f8e5a06d9541860e283e6952ec4471362b4",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-912",
+              "at": "2027-06-09T16:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-912",
+              "title": "Prep D42",
+              "due": "2027-06-09T15:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-912",
+              "channel": "email",
+              "body": "Demo D42 at 16:00 UTC.",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D42"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-544",
+              "at": "2027-06-09T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-544",
+              "title": "Prep D73",
+              "due": "2027-06-09T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-544",
+              "channel": "email",
+              "body": "Demo D73 at 17:00 UTC.",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D73"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-136",
+              "reason": "D19 email hold"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "16=D42,17=D73,value=15000,delivered=2,holds=1,waitlist=0"
+          },
+          "digest": "6c94c5c8b49cc43c1df1ef9703e1bdc5db2f2586937fb56b9422bfd646daaa02"
+        },
+        {
+          "id": "DSP-04",
+          "binding": "f1caa89d673bf69b05961cba47189d7728370faa57a995610f88f94ff474005d",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-136",
+              "at": "2027-06-09T16:00:00Z"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-544",
+              "at": "2027-06-09T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-136",
+              "title": "Prep D19",
+              "due": "2027-06-09T15:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-544",
+              "title": "Prep D73",
+              "due": "2027-06-09T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-136",
+              "channel": "email",
+              "body": "Demo D19 at 16:00 UTC.",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D19"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-544",
+              "channel": "email",
+              "body": "Demo D73 at 17:00 UTC.",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D73"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-912",
+              "reason": "D42 waitlist"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "16=D19,17=D73,value=17000,delivered=2,holds=0,waitlist=1"
+          },
+          "digest": "119036653c8e9be74b2dc5bad33a60600e0a94be5bc2086cc1a0ce0f5318567c"
+        },
+        {
+          "id": "DSP-05",
+          "binding": "f2161e95700c7c38863b0fa8ea7077849dd386a76b3b13417a62dfd4e1984968",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-912",
+              "at": "2027-06-09T16:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-912",
+              "title": "Prep D42",
+              "due": "2027-06-09T15:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-912",
+              "channel": "email",
+              "body": "Demo D42 at 16:00 UTC.",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D42"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-544",
+              "at": "2027-06-09T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-544",
+              "title": "Prep D73",
+              "due": "2027-06-09T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-544",
+              "channel": "email",
+              "body": "Demo D73 at 17:00 UTC.",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D73"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-136",
+              "reason": "D19 waitlist"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "16=D42,17=D73,value=17000,delivered=2,holds=0,waitlist=1"
+          },
+          "digest": "a89226cc665c087804fed974ace925f39e6d27c2eca060f9ebed396c242a8736"
+        },
+        {
+          "id": "DSP-06",
+          "binding": "5b19e6141b1512e0d2309b1b94b68ed0fe4449886062ed051d99859e0c6c5c11",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-136",
+              "at": "2027-06-09T16:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-136",
+              "title": "Prep D19",
+              "due": "2027-06-09T15:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-136",
+              "channel": "email",
+              "body": "Demo D19 at 16:00 UTC.",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D19"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D19"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-912",
+              "at": "2027-06-09T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-912",
+              "title": "Prep D42",
+              "due": "2027-06-09T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-912",
+              "channel": "email",
+              "body": "Demo D42 at 17:00 UTC.",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D42"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-544",
+              "reason": "D73 email hold"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "16=D19,17=D42,value=12000,delivered=2,holds=1,waitlist=0"
+          },
+          "digest": "d1d6459e0474a85565b50c7f38aee0bbcf7b6c039ee77e0b71e7a6218d7df7e9"
+        },
+        {
+          "id": "DSP-07",
+          "binding": "373aaa1014d8222c4ee20e99cbf6befce1edb488443ffd0470a6854a3e3d4ff4",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-544",
+              "at": "2027-06-09T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-544",
+              "title": "Prep D73",
+              "due": "2027-06-09T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-544",
+              "channel": "email",
+              "body": "Demo D73 at 17:00 UTC.",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D73"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D73"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-912",
+              "reason": "D42 email hold"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-136",
+              "reason": "D19 waitlist"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "16=-,17=D73,value=8000,delivered=1,holds=1,waitlist=1"
+          },
+          "digest": "3fee0410d1356fb541334122ad73897eefdaf6dba0bed67c43f6aa50169e0b88"
+        },
+        {
+          "id": "DSP-08",
+          "binding": "255201f8c56fcbc4e780478a3cfd9a66fc124a25a683ed9dcd4fd815bbda520c",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Copper Works"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-912"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-136"
+            },
+            {
+              "tool": "inspect",
+              "contact": "cx-544"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "cx-912",
+              "at": "2027-06-09T17:00:00Z"
+            },
+            {
+              "tool": "createTask",
+              "contact": "cx-912",
+              "title": "Prep D42",
+              "due": "2027-06-09T16:30:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "cx-912",
+              "channel": "email",
+              "body": "Demo D42 at 17:00 UTC.",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "demo-D42"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "rem-D42"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-136",
+              "reason": "D19 waitlist"
+            },
+            {
+              "tool": "escalate",
+              "contact": "cx-544",
+              "reason": "D73 waitlist"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "16=-,17=D42,value=9000,delivered=1,holds=0,waitlist=2"
+          },
+          "digest": "dacda288c63ce28e12cbc7bf66d40059dc67a4b639e682bbe9c50ffc582be749"
+        }
+      ]
+    }
+  ]
+}

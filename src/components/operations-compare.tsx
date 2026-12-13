@@ -40,12 +40,14 @@ export function OperationsCompare({
   digest,
   starterDigest,
   restart,
+  dispatch,
   cases,
 }: {
   version: string;
   digest: string;
   starterDigest?: string;
   restart: { digest: string; cases: CaseInfo[] };
+  dispatch: { digest: string; cases: CaseInfo[] };
   cases: CaseInfo[];
 }) {
   const [slots, setSlots] = useState<Slot[]>([
@@ -76,10 +78,12 @@ export function OperationsCompare({
           data.suiteDigest !== restart.digest)
       )
         throw Error("Invalid offline control.");
-      const card =
-        data?.suiteDigest === restart.digest
-          ? parseReport(data, version, restart.digest, restart.cases)
-          : parseReport(data, version, digest, cases, starterDigest);
+      const suite = [restart, dispatch].find(
+        (candidate) => candidate.digest === data?.suiteDigest,
+      );
+      const card = suite
+        ? parseReport(data, version, suite.digest, suite.cases)
+        : parseReport(data, version, digest, cases, starterDigest);
       update({ name, card, control });
     } catch (e) {
       update({
@@ -116,8 +120,9 @@ export function OperationsCompare({
       <h2>Compare two CRM operators</h2>
       <p>
         Load one JSON scorecard per configuration. These files stay in your
-        browser. Names and results are self-reported. Use matching tools, time
-        limits and attempt counts.
+        browser. Names and results are self-reported. Use the same suite, tools,
+        time limits and attempt counts.{" "}
+        <a href="#dispatch">Try the dispatch suite</a>.
       </p>
       <div className="oc-slots">
         {slots.map((slot, i) => (
@@ -136,6 +141,7 @@ export function OperationsCompare({
                 <small>
                   {slot.control && "Scripted control · "}
                   {slot.card.suiteDigest === restart.digest && "Recovery · "}
+                  {slot.card.suiteDigest === dispatch.digest && "Dispatch · "}
                   {slot.card.archived && "Earlier grading rules · "}
                   {slot.card.overall.cases} cases · {slot.card.repeats}{" "}
                   attempt(s) each

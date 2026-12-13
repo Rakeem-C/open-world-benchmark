@@ -1,4 +1,4 @@
-import { recovery } from "../src/operations/recovery";
+import { parseSuite } from "./operator-suites";
 import {
   runtimeIdentity,
   executionSchema,
@@ -7,22 +7,11 @@ import {
 import { readFileSync, readdirSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { fingerprint } from "../src/core/schema";
-import { scenarios as starter } from "../src/operations/scenarios";
 import { version, suiteDigest } from "../src/operations/evaluate";
 import { assessSuite, type Attempt } from "../src/operations/scorecard";
 
-import { scenarios as complete } from "../src/operations/catalog";
-const args = process.argv.slice(2);
-const dirs = args
-  .filter((d) => d !== "--full" && d !== "--recovery")
-  .map((d) => resolve(d));
-if (args.includes("--recovery") && args.includes("--full"))
-  throw Error("Choose one suite");
-const scenarios = args.includes("--recovery")
-  ? recovery
-  : args.includes("--full")
-    ? complete
-    : starter;
+const { scenarios, positionals } = parseSuite(process.argv.slice(2));
+const dirs = positionals.map((d) => resolve(d));
 if (!dirs.length || new Set(dirs).size !== dirs.length)
   throw Error("Supply one distinct complete pilot directory per repeat");
 const attempts: Attempt[] = [];

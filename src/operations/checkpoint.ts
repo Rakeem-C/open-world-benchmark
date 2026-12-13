@@ -1,3 +1,4 @@
+import { dispatch } from "./dispatch";
 import { recovery } from "./recovery";
 import { z } from "zod";
 import { isDeepStrictEqual } from "node:util";
@@ -27,7 +28,9 @@ const schema = z.strictObject({
 });
 export function inspectCheckpoint(value: unknown) {
   const { digest, ...data } = schema.parse(value);
-  const task = [...scenarios, ...recovery].find((s) => s.id === data.id);
+  const task = [...scenarios, ...recovery, ...dispatch].find(
+    (s) => s.id === data.id,
+  );
   if (
     !task ||
     data.execution?.mode !== "codex-v1" ||

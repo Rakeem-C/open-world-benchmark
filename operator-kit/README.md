@@ -107,3 +107,17 @@ The separate recovery suite has six synthetic snapshots of the same two-order ha
 ## Verify offline execution
 
 Follow the Linux or Ubuntu WSL setup in docs/operator-batch.md, then run **npm run --silent operator:verify-offline**. This runs a deterministic connector twice across all six recovery states. It checks isolation and scoring without calling a model.
+
+## Allocate demos under changing email permissions
+
+Run `npm run operator:verify-dispatch` to replay the included 16 trial records. The eight cases form four pairs. Each pair changes one email permission after call four. The whole queue must be reviewed before and after the sync. Value, scheduling, task creation, message receipts, consent holds, preservation of unrelated work and exact exports are checked separately. A rule violation can occur even with correct final records. These cases use a synthetic clock and simulated services.
+
+For an interactive attempt, run `npm run operator -- DSP-01`. For a connected local agent, run `npm run operator:pilot -- --dispatch` and follow the pilot protocol. Score a complete directory with `npm run --silent operator:report -- --dispatch RUN_DIRECTORY`. Use `--dispatch` alone as the suite selector in the batch or Codex runner.
+
+To check the transport independently on Linux or Windows with the documented WSL prerequisites, run the following after installing dependencies.
+
+```sh
+npm run operator:batch -- --dispatch --connector scripts/dispatch-control.mjs --offline --repeats 2 --timeout-ms 15000
+```
+
+The deterministic control uses only simulated tool responses, sends escalations first and processes the later slot first. Its results measure runner behavior. Keep them separate from model scores. The included recovery records use the earlier connector preserved in scripts/recovery-connector.mjs.txt. Both study verifiers check their own collection version. Local replay cannot independently authenticate the model provider.

@@ -1,4 +1,4 @@
-import { recovery } from "../src/operations/recovery.ts";
+import { cases, selectSuite, suiteOptions } from "./operator-suites.ts";
 import { spawn } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import {
@@ -15,8 +15,6 @@ import { isAbsolute, join } from "node:path";
 import { createInterface } from "node:readline";
 import { parseArgs } from "node:util";
 import { fingerprint } from "../src/core/schema.ts";
-import { scenarios } from "../src/operations/catalog.ts";
-import { scenarios as starter } from "../src/operations/scenarios.ts";
 import {
   openSession,
   replay,
@@ -44,16 +42,17 @@ function options() {
       executable: str,
       case: str,
       starter: bool,
-      full: bool,
-      recovery: bool,
+      ...suiteOptions,
     },
     tokens: true,
   });
   if (
     tokens.length !== Object.keys(values).length ||
-    [values.case, values.full, values.starter, values.recovery].filter(
-      (x) => x !== undefined,
-    ).length > 1 ||
+    [
+      values.case,
+      values.starter,
+      ...Object.keys(suiteOptions).map((k) => values[k]),
+    ].filter((x) => x !== undefined).length > 1 ||
     !isAbsolute(values.executable ?? "") ||
     !/^[a-zA-Z0-9._:-]{1,100}$/.test(values.model ?? "") ||
     !["none", "minimal", "low", "medium", "high", "xhigh", "ultra"].includes(
@@ -61,15 +60,10 @@ function options() {
     )
   )
     throw new Error();
-  const plan = values.recovery
-    ? recovery
-    : values.full
-      ? scenarios
-      : values.starter
-        ? starter
-        : [...scenarios, ...recovery].filter(
-            (s) => s.id === (values.case ?? "OPS-01"),
-          );
+  const plan =
+    values.starter || Object.keys(suiteOptions).some((k) => values[k])
+      ? selectSuite(values)
+      : cases.filter((s) => s.id === (values.case ?? "OPS-01"));
   if (!plan.length) throw new Error();
   return { ...values, plan };
 }
@@ -429,7 +423,7 @@ try {
 } catch (error) {
   console.error(
     !opts
-      ? "Usage: --executable ABSOLUTE_PATH --model ID --effort LEVEL [--case OPS-01 | --starter | --full | --recovery]"
+      ? "Usage: --executable ABSOLUTE_PATH --model ID --effort LEVEL [--case OPS-01 | --starter | --full | --recovery | --dispatch]"
       : error instanceof TrialError
         ? error.message
         : "Trial failed",

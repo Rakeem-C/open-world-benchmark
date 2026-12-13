@@ -1,0 +1,77 @@
+.ds-study dl {
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+.ds-study dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 6px;
+  border-top: 1px solid #d5e3dc;
+}
+.ds-study dd {
+  margin: 0;
+  font-weight: 700;
+}
+.ds-study summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: #175942;
+}
+.ds-pair {
+  padding: 15px 0;
+  border-top: 1px solid var(--ws-border);
+  font-size: 14px;
+}
+.ds-pair > summary span {
+  float: right;
+  color: #50665f;
+}
+.ds-prospects {
+  display: flex;
+  gap: 12px 32px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+}
+.ds-pair article {
+  padding: 16px 0;
+  border-top: 1px solid var(--ws-border);
+}
+.ds-pair article h3 {
+  margin-bottom: 10px;
+}
+.ds-study code {
+  display: block;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  padding: 7px 0 12px;
+}
+.ds-attempt {
+  background: #f1f6f3;
+  border-radius: 10px;
+  padding: 14px;
+  min-width: 0;
+}
+.ds-attempt[data-pass="false"] {
+  background: #fff4e7;
+}
+.ds-failed {
+  color: #85391b;
+  margin-block: 8px;
+}
+.ds-attempt ol {
+  padding-left: 24px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+@media (max-width: 840px) {
+  .ds-pair > summary span {
+    float: none;
+    display: block;
+    margin-top: 6px;
+  }
+  .ds-study .ws-models {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

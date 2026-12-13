@@ -7,7 +7,7 @@ const data = JSON.parse(
 const models = recoveryStudy(data);
 const connector = createHash("sha256")
   .update(
-    readFileSync("scripts/operator-codex.mjs", "utf8").replaceAll("\r\n", "\n"),
+    readFileSync("scripts/recovery-connector.mjs.txt", "utf8").replaceAll("\r\n", "\n"),
   )
   .digest("hex");
 if (data.execution.connectorSha256 !== connector)

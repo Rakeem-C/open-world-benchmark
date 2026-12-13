@@ -1,15 +1,12 @@
-import { recovery } from "../src/operations/recovery";
+import { cases } from "./operator-suites";
 import { createInterface } from "node:readline";
-import { scenarios } from "../src/operations/catalog";
 import { openSession } from "../src/operations/evaluate";
 
-const scenario = [...scenarios, ...recovery].find(
-  (s) => s.id === process.argv[2],
-);
+const scenario = cases.find((s) => s.id === process.argv[2]);
 if (!scenario) {
   console.error(
     "Usage: npm run --silent operator -- <" +
-      [...scenarios, ...recovery].map((s) => s.id).join("|") +
+      cases.map((s) => s.id).join("|") +
       ">",
   );
   process.exitCode = 2;

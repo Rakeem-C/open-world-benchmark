@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "operator:verify-offline": "tsx scripts/verify-offline.ts",
+    "operator:verify-dispatch": "tsx scripts/verify-dispatch.ts",
     "operator:verify-recovery": "tsx scripts/verify-recovery.ts",
     "operator:audit": "tsx scripts/audit-writes.ts",
     "dev": "next dev",

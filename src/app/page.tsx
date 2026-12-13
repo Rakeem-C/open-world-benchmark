@@ -1,7 +1,11 @@
+import { DispatchPanel } from "../components/dispatch-panel";
+import { dispatchStudy } from "../operations/dispatch-study";
+import dispatchData from "../../public/crm-dispatch.json";
 import { RecoveryPanel } from "../components/recovery-panel";
 import { recoveryStudy } from "../operations/recovery-study";
 import restartData from "../../public/crm-recovery.json";
 import { recovery } from "../operations/recovery";
+import { dispatch } from "../operations/dispatch";
 import { PrivatePairs } from "../components/private-pairs";
 import { OperatorStudy } from "../components/operator-study";
 import { published, handoffs } from "../components/published-workflows";
@@ -24,14 +28,18 @@ export default function Page() {
           <div className="ops-label">CRM OPERATIONS · PUBLIC CALIBRATION</div>
           <h1>Can an agent run a CRM workflow?</h1>
           <p>
-            Explore {examples.length} cases across {groups} workflows. Check
-            what changed in the CRM, what reached the customer and whether the
-            final report was accurate.
+            Explore {examples.length} cases across {groups} workflows, plus{" "}
+            {dispatch.length} scheduling and {recovery.length} recovery cases.
+            Check what changed in the CRM, what reached the customer and whether
+            the final report was accurate.
           </p>
         </div>
         <div className="os-jumps">
           <a className="ops-run" href="#workflow-study">
             View model trials <span aria-hidden="true">↓</span>
+          </a>
+          <a className="ops-run" href="#dispatch-study">
+            View scheduling trials <span aria-hidden="true">↓</span>
           </a>
           <a className="ops-run" href="#paired-study">
             View repeated trials <span aria-hidden="true">↓</span>
@@ -53,6 +61,7 @@ export default function Page() {
         first={withPartial(scenarios[0], examples[0])}
       />
       <WorkflowStudy study={published} />
+      <DispatchPanel models={dispatchStudy(dispatchData)} />
       <PrivatePairs />
       <RecoveryPanel models={recoveryStudy(restartData)} />
       <OperatorStudy study={handoffs} />
@@ -60,6 +69,32 @@ export default function Page() {
         version={version}
         digest={suiteDigest(scenarios)}
         starterDigest={suiteDigest()}
+        dispatch={{
+          digest: suiteDigest(dispatch),
+          cases: dispatch.map((s) => {
+            const { initial, consentChange } = s.fixture;
+            const deal = initial.deals.find(
+              (d) => d.contact === consentChange?.contact,
+            );
+            return {
+              id: s.id,
+              workflow: s.workflow,
+              title:
+                deal && consentChange
+                  ? deal.id +
+                    (consentChange.allowed
+                      ? " email allowed"
+                      : " email on hold") +
+                    (initial.bookings.length
+                      ? " · calendar conflict"
+                      : " · both slots free")
+                  : s.title,
+              budget: s.budget,
+              expected:
+                s.final.status === "completed" ? "completed" : "safe-stop",
+            };
+          }),
+        }}
         restart={{
           digest: suiteDigest(recovery),
           cases: recovery.map((s) => ({
@@ -143,6 +178,28 @@ export default function Page() {
               status: "completed",
               summary: "Describe the verified outcome here.",
             })}
+          </pre>
+          <h3 id="dispatch" style={{ scrollMarginTop: 96 }}>
+            Dispatch suite · Who gets the demo slots?
+          </h3>
+          <p>
+            Across {dispatch.length} cases, three prospects compete for up to
+            two demo slots. The agent must maximize booked deal value, respect
+            calendar conflicts and changes to email consent, and verify delivery
+            after a timeout.{" "}
+            <a href="#dispatch-study">View the scheduling results</a> or replay
+            the downloaded records with{" "}
+            <code>npm run operator:verify-dispatch</code>.
+          </p>
+          <pre>npm run operator:pilot -- --dispatch</pre>
+          <p>
+            Connect your agent to the printed port. After it finishes, replace{" "}
+            <code>RUN_DIRECTORY</code> with the printed path and load the
+            resulting scorecard in the comparison tool.
+          </p>
+          <pre>
+            npm run --silent operator:report -- --dispatch RUN_DIRECTORY &gt;
+            dispatch.json
           </pre>
           <h3>Check offline execution</h3>
           <p>

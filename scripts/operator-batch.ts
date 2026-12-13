@@ -13,7 +13,7 @@ import {
   version,
   type Report,
 } from "../src/operations/evaluate";
-import { scenarios } from "../src/operations/scenarios";
+import { selectSuite, suiteOptions } from "./operator-suites";
 import type { Scenario } from "../src/operations/types";
 
 type Failure =
@@ -179,15 +179,13 @@ function options() {
     options: {
       connector: { type: "string" },
       repeats: { type: "string", default: "1" },
-      full: { type: "boolean" },
-      recovery: { type: "boolean" },
+      ...suiteOptions,
       offline: { type: "boolean" },
       "timeout-ms": { type: "string", default: "120000" },
       out: { type: "string", default: join("artifacts", "operator") },
     },
   });
   if (
-    (values.full && values.recovery) ||
     !values.connector?.endsWith(".mjs") ||
     !statSync(values.connector).isFile()
   )
@@ -203,8 +201,7 @@ function options() {
     offline: !!values.offline,
     connector: resolve(values.connector),
     repeats: integer(values.repeats, 100),
-    full: values.full,
-    recovery: values.recovery,
+    plan: selectSuite(values),
     timeout: integer(
       values["timeout-ms"],
       values.offline ? 120000 : 2147483647,
@@ -219,16 +216,12 @@ async function main() {
     config = options();
   } catch {
     console.error(
-      "Usage: operator:batch --connector trusted.mjs [--offline] [--full | --recovery] [--repeats 1..100] [--timeout-ms 120000] [--out directory]",
+      "Usage: operator:batch --connector trusted.mjs [--offline] [--full | --recovery | --dispatch] [--repeats 1..100] [--timeout-ms 120000] [--out directory]",
     );
     process.exitCode = 1;
     return;
   }
-  const plan = config.recovery
-    ? (await import("../src/operations/recovery")).recovery
-    : config.full
-      ? (await import("../src/operations/catalog")).scenarios
-      : scenarios;
+  const { plan } = config;
   const source = readFileSync(config.connector);
   const execution = {
     mode: config.offline ? "offline-v2" : "host-v2",

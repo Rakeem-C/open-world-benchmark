@@ -1,4 +1,8 @@
 import { recoveryStudy } from "../src/operations/recovery-study";
+import { dispatchStudy } from "../src/operations/dispatch-study";
+import { dispatch } from "../src/operations/dispatch";
+import { recovery } from "../src/operations/recovery";
+import { suiteDigest } from "../src/operations/evaluate";
 import { auditWrites } from "../src/operations/write-audit";
 import { pairedStudy } from "../src/operations/paired-study";
 import { verifyStudy } from "../src/operations/study";
@@ -137,15 +141,73 @@ try {
     await (await page.request.get(base + "/crm-workflows.json")).json(),
     "full",
   );
+  const trialPanel = page.locator("#dispatch-study");
+  const dispatchData = dispatchStudy(
+    await (await page.request.get(base + "/crm-dispatch.json")).json(),
+  );
+  const schedulingPairs = trialPanel.locator(".ds-pair");
+  assert.equal(await schedulingPairs.count(), 4);
+  for (const [i, model] of dispatchData.entries()) {
+    assert.equal(
+      await trialPanel.locator(".ws-passed b").nth(i).innerText(),
+      String(model.passed),
+    );
+    assert.equal(
+      await trialPanel
+        .locator(".ws-model")
+        .nth(i)
+        .locator("dd")
+        .first()
+        .textContent(),
+      model.rows.filter((r) => r.firstReview === 3).length + "/8",
+    );
+    for (const [j, row] of model.rows.entries()) {
+      const card = trialPanel
+        .locator("article")
+        .nth(j)
+        .locator(".ds-attempt")
+        .nth(i);
+      assert.equal(await card.getAttribute("data-pass"), String(row.passed));
+      assert.equal(
+        await card.locator("code").textContent(),
+        row.summary || "Missing report",
+      );
+      assert.deepEqual(await card.locator("li").allTextContents(), row.tools);
+    }
+  }
+  await schedulingPairs.first().locator(":scope > summary").click();
+  await schedulingPairs.first().locator(".ds-attempt summary").first().click();
+  await schedulingPairs.first().locator("li").first().waitFor();
+  await trialPanel.screenshot({
+    path: output + "/dispatch.png",
+    style: "header{position:static!important}",
+  });
+  await schedulingPairs.first().locator(":scope > summary").click();
+  checks.push(
+    "All 16 scheduling grades, exports and tool histories match local replay",
+  );
   const section = page.locator("#workflow-study");
   const coverage = section.locator("#write-coverage");
-  assert.deepEqual(await coverage.locator(".write-bands b").allTextContents(),
-    ["6/6", "6/6", "5/5", "5/5", "28/28", "28/28", "11/11", "11/11"]);
+  assert.deepEqual(await coverage.locator(".write-bands b").allTextContents(), [
+    "6/6",
+    "6/6",
+    "5/5",
+    "5/5",
+    "28/28",
+    "28/28",
+    "11/11",
+    "11/11",
+  ]);
   await coverage.locator("summary").click();
   assert.equal(await coverage.locator("a").count(), 11);
-  assert.equal(await coverage.locator("a").first().getAttribute("href"), "#trace-OPS-04-0");
+  assert.equal(
+    await coverage.locator("a").first().getAttribute("href"),
+    "#trace-OPS-04-0",
+  );
   await coverage.locator("summary").click();
-  checks.push("Reference write counts separate no-write cases from 11 multi-write cases with replay links");
+  checks.push(
+    "Reference write counts separate no-write cases from 11 multi-write cases with replay links",
+  );
   assert.equal(await section.locator("details.ws-group").count(), 7);
   assert.equal(await section.locator(".ws-case").count(), 50);
   const observed = await section
@@ -288,6 +350,21 @@ try {
   const kit = await page.request.get(base + "/open-world-operator.zip");
   assert.ok(kit.ok() && (await kit.body()).subarray(0, 2).toString() === "PK");
   const input = page.locator(".oc-slots input").first();
+  assert.equal(
+    await page
+      .getByRole("link", { name: "Try the dispatch suite" })
+      .getAttribute("href"),
+    "#dispatch",
+  );
+  assert.equal(await page.locator("#dispatch").count(), 1);
+  assert.match(
+    await page.locator("#run-agent").innerText(),
+    /operator:pilot -- --dispatch/,
+  );
+  assert.match(
+    await page.locator("#run-agent").innerText(),
+    /operator:report -- --dispatch RUN_DIRECTORY/,
+  );
   await input.setInputFiles({
     name: "broken.json",
     mimeType: "application/json",
@@ -315,11 +392,44 @@ try {
     }
     const caseCount = new Set(file.results.map((row: { id: string }) => row.id))
       .size;
-    assert.ok(caseCount === 6 || caseCount === 50);
-    assert.equal(
-      await page.locator(".oc-row").count(),
-      caseCount === 6 ? 6 : 7,
+    const suite = [dispatch, recovery].find(
+      (plan) => suiteDigest(plan) === file.suiteDigest,
     );
+    if (suite) {
+      assert.equal(caseCount, suite.length);
+      assert.equal(await page.locator(".oc-row").count(), 1);
+      const group = page.locator(".oc-row");
+      assert.equal(
+        await group.locator("strong").innerText(),
+        suite[0].workflow,
+      );
+      await group
+        .getByText("Inspect " + suite.length + " cases", { exact: true })
+        .click();
+      assert.deepEqual(
+        await group
+          .locator(".oc-case > b")
+          .evaluateAll((labels) =>
+            labels.map((el) => el.textContent?.split(" · ")[0]),
+          ),
+        suite.map((s) => s.id),
+      );
+      const label = suite === dispatch ? "Dispatch" : "Recovery";
+      await page
+        .locator(".oc-slots")
+        .getByText(new RegExp(label + " · " + suite.length + " cases"))
+        .waitFor();
+      checks.push(
+        label +
+          " scorecard imports with the expected suite, workflow and case identifiers",
+      );
+    } else {
+      assert.ok(caseCount === 6 || caseCount === 50);
+      assert.equal(
+        await page.locator(".oc-row").count(),
+        caseCount === 6 ? 6 : 7,
+      );
+    }
     await page
       .locator(".oc-slots input")
       .last()
@@ -341,6 +451,7 @@ try {
             buffer: Buffer.from(
               JSON.stringify({
                 ...file,
+                identity: "mode" in change ? null : file.identity,
                 trialDigest:
                   file.trialDigest === "a".repeat(64)
                     ? "b".repeat(64)
@@ -461,6 +572,21 @@ try {
     .waitFor();
   checks.push("Blinded preference acknowledged");
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(base + "/#dispatch-study");
+  await page.reload();
+  await schedulingPairs.first().locator(":scope > summary").click();
+  await schedulingPairs.first().locator(".ds-attempt summary").first().click();
+  await schedulingPairs.first().locator("li").first().waitFor();
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await trialPanel.screenshot({
+    path: output + "/dispatch-mobile.png",
+    style: "header{position:static!important}",
+  });
+  checks.push("Expanded dispatch receipts fit 390px");
   await page.goto(base + "/#trace-OPS-50-0");
   await page.locator('[data-case="OPS-50"]').waitFor();
   assert.equal(
