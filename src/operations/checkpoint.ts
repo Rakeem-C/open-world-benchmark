@@ -1,4 +1,4 @@
-import { desk } from "./desk";
+import { desk, region } from "./desk";
 import { field } from "./field";
 import { shift, shiftV1 } from "./shift";
 import { handoff, handoffV1 } from "./handoff";
@@ -30,7 +30,7 @@ const schema = z.strictObject({
   status: z.enum(["open", "timeout", "interrupted"]),
   identity: runtimeIdentity,
   execution: executionSchema,
-  events: z.array(z.object({ action: z.unknown() }).passthrough()).max(100),
+  events: z.array(z.object({ action: z.unknown() }).passthrough()).max(150),
   finish: z
     .strictObject({
       status: z.enum(["pending", "completed", "blocked"]),
@@ -56,6 +56,7 @@ export function inspectCheckpoint(value: unknown) {
     ...shift,
     ...field,
     ...desk,
+    ...region,
     ...shiftV1,
     ...handoff,
     ...handoffV1,

@@ -26,7 +26,11 @@ export const recordedTrialSchema = z.strictObject({
   suiteDigest: hash,
   execution: z.strictObject({
     mode: z.literal("codex-v1"),
-    timeoutMs: z.union([z.literal(180000), z.literal(420000)]),
+    timeoutMs: z.union([
+      z.literal(180000),
+      z.literal(420000),
+      z.literal(600000),
+    ]),
     connectorSha256: hash,
   }),
   models: z
@@ -83,7 +87,7 @@ export function replayRecordedCases<T extends object>(
             (timeout ||
               exhausted ||
               actions.length >= task.budget ||
-              !/^(FLD|DSK)-/.test(id))) ||
+              !/^(FLD|DSK|REG)-/.test(id))) ||
           (timeout || !!exhausted || !!earlyEnd) !== (final === null)
         )
           throw Error("Invalid paired attempt");

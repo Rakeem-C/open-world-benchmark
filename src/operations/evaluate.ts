@@ -29,10 +29,17 @@ export const version = "crm-operator-0.1";
 const finishSummary =
   "A string, 1 to 2000 characters. Report actual outcomes, uncertainty and required decisions. If the request asks for a JSON object, serialize it as text in summary. Do not pass a nested object.";
 export function modelDeadline(plan: readonly Scenario[]) {
-  const count = plan.filter((t) => /^(FLD|DSK)-/.test(t.id)).length;
-  if (count !== 0 && count !== plan.length)
-    throw Error("Mixed model deadlines");
-  return count ? 420000 : 180000;
+  const limits = new Set(
+    plan.map((t) =>
+      t.id.startsWith("REG-")
+        ? 600000
+        : /^(FLD|DSK)-/.test(t.id)
+          ? 420000
+          : 180000,
+    ),
+  );
+  if (limits.size > 1) throw Error("Mixed model deadlines");
+  return limits.values().next().value ?? 180000;
 }
 const finishSchema = z.strictObject({
   tool: z.literal("finish"),
@@ -173,7 +180,7 @@ export function scenarioBinding(s: Scenario) {
     fixture: s.fixture,
     // Keep legacy bindings valid. The expanded track also binds the full
     // operator brief, including the serialization instruction and rules.
-    ...(/^(FLD|DSK)-/.test(s.id) && { brief: openSession(s).brief }),
+    ...(/^(FLD|DSK|REG)-/.test(s.id) && { brief: openSession(s).brief }),
     ...(s.rubricRevision && { rubricRevision: s.rubricRevision }),
     reference: s.reference,
     final: s.final,

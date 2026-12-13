@@ -1,0 +1,37 @@
+{
+  "kind": "regional-dispatch-v1",
+  "suiteDigest": "da6aa4ce8193c269689a27eee3ebec3f1b9764e6ee6b5e70b7d5355ecfd42632",
+  "connectorSha256": "f7f7bd9a88e55baf29b778da7216fe4cce855f80ad1d78da71a8410ddf0219e0",
+  "models": ["gpt-6.2-astra", "gpt-6.2-sol"],
+  "provider": "openai",
+  "reasoningEffort": "medium",
+  "timeoutMs": 600000,
+  "toolBudget": 150,
+  "primary": "sum of verified simulated net divided by sum of optimal simulated net",
+  "secondary": [
+    "nonempty verified routes",
+    "optimal end-to-end routes",
+    "both variants optimal",
+    "actual saved work before report verification",
+    "net gain above prior commitments on qualified routes, zero for unverified work"
+  ],
+  "assignmentControl": "13244744 feasible schedules including fixed bookings and 12 unique optima",
+  "writePositions": 588,
+  "order": [
+    "REG-01",
+    "REG-08",
+    "REG-04",
+    "REG-09",
+    "REG-05",
+    "REG-12",
+    "REG-02",
+    "REG-07",
+    "REG-03",
+    "REG-10",
+    "REG-06",
+    "REG-11"
+  ],
+  "lanes": 2,
+  "allocation": "Alternating entries in order, one fresh session per entry per model. Include all timeouts, no second attempts.",
+  "qualification": "At least one newly committed site, correct execution and exact handoff. Price all visits including the two protected appointments."
+}

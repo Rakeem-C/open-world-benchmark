@@ -2,32 +2,46 @@ import { act, start } from "./engine";
 import {
   desk,
   deskProblems,
+  region,
+  regionProblems,
   deskTargets,
   observedRoute,
   optimalCheck,
   reportCheck,
   itinerary,
 } from "./desk";
+import { regionScore, regionTargets } from "./region-routing";
 import { recordedTrialSchema, replayRecordedCases } from "./judgment-study";
 import type { Report } from "./evaluate";
 import type { Scenario } from "./types";
 import { archiveTrace, verifyRoster } from "./trial-evidence";
 
-const code = (j: number) => (j < 5 ? "A" : "B") + ((j % 5) + 1);
+const code = (j: number) => (j < 5 ? "A" : j < 10 ? "B" : "C") + ((j % 5) + 1);
 
 // Financial value here means simulated contribution only, conditional on the
 // observable CRM. A partially executed route never earns the completed handoff.
 export function measureDesk(task: Scenario, r: Report) {
-  const index = desk.findIndex((t) => t.id === task.id);
+  const regional = task.id.startsWith("REG-");
+  const index = (regional ? region : desk).findIndex((t) => t.id === task.id);
   if (index === -1) throw Error("Unknown capacity recovery case");
-  const p = deskProblems[index],
-    target = deskTargets[index];
+  const p = (regional ? regionProblems : deskProblems)[index],
+    target = (regional ? regionTargets : deskTargets)[index];
+  const fixed = new Map("fixed" in p.board ? p.board.fixed : []);
+  const inherited =
+    "fixed" in p.board
+      ? regionScore(
+          p.board,
+          p.variant,
+          p.board.jobs.map((_, i) => fixed.get(i) ?? -1),
+        )
+      : 0;
+  if (inherited === null) throw Error("Infeasible commitments");
   const s = start(task.fixture);
   for (const e of r.events) act(task.fixture, s, e.action);
   const { assignment, net } = observedRoute(p, s);
   if (net !== null && net > target.net)
     throw Error("Route exceeds verified maximum");
-  const hasJobs = assignment.some((j) => j >= 0);
+  const hasJobs = assignment.some((j, i) => j >= 0 && !fixed.has(i));
   const qualified =
     hasJobs &&
     net !== null &&
@@ -46,11 +60,14 @@ export function measureDesk(task: Scenario, r: Report) {
     net !== null ? itinerary(p, assignment, net).final.summary : null;
   const jobs = assignment.map((j, i) => ({
     id: task.fixture.initial.deals[i + 1].id,
+    confirmed: fixed.has(i),
     slot: j < 0 ? null : code(j),
     best: target.assignment[i] < 0 ? null : code(target.assignment[i]),
   }));
   return {
     possible: target.net,
+    inherited,
+    gain: qualified ? earned - inherited : 0,
     earned,
     bookedNet: net,
     feasible: target.feasible,
@@ -68,10 +85,13 @@ export function measureDesk(task: Scenario, r: Report) {
     denied: r.events.filter((e) => e.result.code === "consent_denied").length,
   };
 }
-export function deskStudy(value: unknown) {
+export function deskStudy(value: unknown, track: "desk" | "region" = "desk") {
+  const plan = track === "desk" ? desk : region;
+  const problems = track === "desk" ? deskProblems : regionProblems;
+  const targets = track === "desk" ? deskTargets : regionTargets;
   const archive = recordedTrialSchema.parse(value);
-  verifyRoster(archive, desk);
-  const trials = replayRecordedCases(archive, desk, (t, r) => ({
+  verifyRoster(archive, plan);
+  const trials = replayRecordedCases(archive, plan, (t, r) => ({
     ...measureDesk(t, r),
     ...archiveTrace(t, r),
   }));
@@ -91,6 +111,8 @@ export function deskStudy(value: unknown) {
       ).length,
       saved: rows.filter((r) => r.saved).length,
       earned: sum((r) => r.earned),
+      inherited: sum((r) => r.inherited),
+      gain: sum((r) => r.gain),
       possible: sum((r) => r.possible),
       delivered: sum((r) => r.delivered),
       recoveredOnQualified: sum((r) => (r.qualified ? r.possible : 0)),
@@ -100,13 +122,13 @@ export function deskStudy(value: unknown) {
       denied: sum((r) => r.denied),
     };
   });
-  const pairs = deskProblems.flatMap(({ board: b }, i) =>
+  const pairs = problems.flatMap(({ board: b }, i) =>
     i % 2
       ? []
       : [
           {
-            a: desk[i].id,
-            b: desk[i + 1].id,
+            a: plan[i].id,
+            b: plan[i + 1].id,
             title: b.company,
             service: b.service,
             change:
@@ -117,9 +139,9 @@ export function deskStudy(value: unknown) {
                   code(b.blocked[0]) +
                   "."
                 : "Job " +
-                  desk[i].fixture.initial.deals[b.optOut[1] + 1].id +
+                  plan[i].fixture.initial.deals[b.optOut[1] + 1].id +
                   " lost permission after release.",
-            targets: [deskTargets[i].net, deskTargets[i + 1].net],
+            targets: [targets[i].net, targets[i + 1].net],
           },
         ],
   );

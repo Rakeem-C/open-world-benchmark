@@ -1,4 +1,4 @@
-import { desk } from "../src/operations/desk";
+import { desk, region } from "../src/operations/desk";
 import { field } from "../src/operations/field";
 import { shift } from "../src/operations/shift";
 import { handoff } from "../src/operations/handoff";
@@ -19,12 +19,13 @@ import { dispatch } from "../src/operations/dispatch";
 
 import { cases } from "../src/operations/public-roster";
 export { cases };
-// Individual DSK cases can be launched by ID, like the main roster.
+// Individual DSK and REG cases can be launched by ID, like the main roster.
 // Keep the historical --crm and --handoff denominators frozen.
-export const availableCases = [...cases, ...desk];
+export const availableCases = [...cases, ...desk, ...region];
 export const suiteOptions = {
   field: { type: "boolean" },
   desk: { type: "boolean" },
+  region: { type: "boolean" },
   handoff: { type: "boolean" },
   screened: { type: "boolean" },
   crm: { type: "boolean" },
@@ -53,6 +54,7 @@ export function selectSuite(flags: Flags) {
     throw Error("Choose one suite");
   if (flags.field) return field;
   if (flags.desk) return desk;
+  if (flags.region) return region;
   if (flags.shift) return shift;
   if (flags.receipts) return receipts;
   if (flags.handoff) return handoff;

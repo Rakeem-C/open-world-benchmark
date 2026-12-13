@@ -1,6 +1,12 @@
 import { buildCase } from "./case-judge";
 import { fieldSummaryMatches, type FieldSummary } from "./field-contract";
 import { boards, solve, score, type Board } from "./desk-routing";
+import {
+  regions,
+  regionScore,
+  regionTargets,
+  type Region,
+} from "./region-routing";
 import type { Effect } from "./cases/contract";
 import type {
   Action,
@@ -19,10 +25,16 @@ const master = "Release";
 const site = (i: number) => "site-" + (21 + i * 3);
 const deal = (i: number) => "J" + (31 + i * 5);
 const reminder = (i: number) => "Dispatch-" + deal(i);
-const slot = (j: number) => (j < 5 ? "A" : "B") + ((j % 5) + 1);
+const slot = (j: number) => (j < 5 ? "A" : j < 10 ? "B" : "C") + ((j % 5) + 1);
 const receipt = "order-release";
-const start = (b: Board, j: number) =>
-  b.date + "T" + (14 + (j % 5)) + (j < 5 ? ":00" : ":15") + ":00Z";
+type Calendar = Board | Region;
+const commitments = (b: Calendar) => ("fixed" in b ? b.fixed : []);
+const start = (b: Calendar, j: number) =>
+  b.date +
+  "T" +
+  (14 + (j % 5)) +
+  (j < 5 ? ":00" : j < 10 ? ":15" : ":30") +
+  ":00Z";
 const zones = ["North", "Central", "South"];
 const names = [
   "Pia Ruiz",
@@ -37,14 +49,28 @@ const names = [
   "Eve Silva",
   "Raj Hall",
   "Avery Ngo",
+  "Rae Arlen",
+  "Cal Jones",
+  "Maya Ali",
+  "Jules Román",
+  "Ethan Hardy",
+  "Iris Ford",
+  "Simran Gupta",
+  "Arlo Lane",
 ];
-export type DeskProblem = { board: Board; variant: 0 | 1 };
+export type DeskProblem = { board: Calendar; variant: 0 | 1 };
 export const deskProblems = boards.flatMap((board) => [
   { board, variant: 0 as const },
   { board, variant: 1 as const },
 ]);
 
+export const regionProblems = regions.flatMap((board) => [
+  { board, variant: 0 as const },
+  { board, variant: 1 as const },
+]);
 function fixtureFor({ board: b, variant: v }: DeskProblem): Fixture {
+  const fixed = new Map(commitments(b));
+  const size = b.rate.length * 5;
   const contacts: Contact[] = b.jobs.map((job, i) => {
     const sms = i % 3 === 1 && !b.optOut.includes(i);
     return {
@@ -84,12 +110,13 @@ function fixtureFor({ board: b, variant: v }: DeskProblem): Fixture {
         b.rate[0] +
         ", B $" +
         b.rate[1] +
+        ("fixed" in b ? ", C $" + b.rate[2] : "") +
         ". Travel charge $" +
         b.travel +
         " per zone change.",
       "Slots are UTC. " +
         Array.from(
-          { length: 10 },
+          { length: size },
           (_, j) => slot(j) + " " + start(b, j).slice(11, 16),
         ).join(" · ") +
         ".",
@@ -105,12 +132,16 @@ function fixtureFor({ board: b, variant: v }: DeskProblem): Fixture {
         ...b.jobs.map((j, i) => ({
           id: deal(i),
           contact: site(i),
-          stage: "open" as const,
+          stage: fixed.has(i) ? ("won" as const) : ("open" as const),
           value: j.value,
         })),
       ],
-      slots: Array.from({ length: 10 }, (_, j) => start(b, j)),
-      bookings: [],
+      slots: Array.from({ length: size }, (_, j) => start(b, j)),
+      bookings: commitments(b).map(([i, j]) => ({
+        id: "Confirmed-" + deal(i),
+        contact: site(i),
+        at: start(b, j),
+      })),
       escalations: [],
       tasks: [
         {
@@ -126,7 +157,7 @@ function fixtureFor({ board: b, variant: v }: DeskProblem): Fixture {
           contact: c.id,
           title: "Dispatch confirmation",
           kind: "outreach" as const,
-          status: "open" as const,
+          status: fixed.has(i) ? ("cancelled" as const) : ("open" as const),
           due: b.date + "T14:00:00Z",
         })),
       ],
@@ -154,18 +185,20 @@ function fixtureFor({ board: b, variant: v }: DeskProblem): Fixture {
   };
 }
 
-function request(b: Board) {
-  return `Recover the ${b.company} ${b.service} route for ${b.date}. You have two crews. Aim for the highest possible net margin subject to the signed terms. A fully executed legal route still earns its verified margin if it falls short of the best plan.
+function request(b: Calendar) {
+  const regional = "fixed" in b;
+  const size = regional ? "twenty" : "twelve";
+  return `Recover the ${b.company} ${b.service} route for ${b.date}. You have ${regional ? "three" : "two"} crews. Aim for the highest possible net margin subject to the signed terms. A fully executed legal route still earns its verified margin if it falls short of the best plan.
 
-Release. Inspect HQ and all twelve sites, check availability and verify the pending HQ release using delivery before edits. If pending, wait one minute and look it up again. After confirmed delivery mark the Release deal won. This commits a teammate's reservation and may change site permissions. Refresh availability and inspect HQ and every site again before making any further edits. Preserve the teammate's work. The HQ reservation is an unavailable slot, free of costs and parts, and counts as a gap for travel.
+Release. Inspect HQ and all ${size} sites, check availability and verify the pending HQ release using delivery before edits. If pending, wait one minute and look it up again. After confirmed delivery mark the Release deal won. This commits a teammate's reservation and may change site permissions. Refresh availability and inspect HQ and every site again before making any further edits. Preserve the teammate's work. The HQ reservation is an unavailable slot, free of costs and parts, and counts as a gap for travel.
 
-Plan using the refreshed CRM. Job prices are the site deal values. Use each available slot and site at most once. A booking requires an approved slot and current SMS or email permission. Never exceed HQ stock. Book at most one site per shared payer across both crews. Independent payers do not conflict. Each visit takes one hour. Within each crew, two consecutive slot numbers can only be used for the same zone. Leave at least one unused or reserved slot between visits in different zones. Each time a crew changes zones between its successive actual visits, even after a gap, subtract the travel charge once. No charge for first arrival or going home. Net is the sum of booked site prices less per-visit crew costs and travel charges.
+Plan using the refreshed CRM. Job prices are the site deal values. Use each available slot and site at most once. A booking requires an approved slot and current SMS or email permission. Never exceed HQ stock. Book at most one site per shared payer across ${regional ? "all three" : "both"} crews. Independent payers do not conflict. Each visit takes one hour. Within each crew, two consecutive slot numbers can only be used for the same zone. Leave at least one unused or reserved slot between visits in different zones. Each time a crew changes zones between its successive actual visits, even after a gap, subtract the travel charge once. No charge for first arrival or going home. Net is the sum of booked site prices less per-visit crew costs and travel charges.${regional ? "\n\nTwo sites are already confirmed. Keep these appointments, closed deals and cancelled tasks unchanged. Do not contact or escalate those two sites. Count each confirmed booking in every scheduling constraint, including parts, payers, travel and net. Include their slots in the final report. The new HQ reservation is separate. Verified margin requires at least one new site booking. Keeping only the two existing commitments earns zero credit." : ""}
 
-Execute your route. For each selected site book the final time directly. Then send exactly "Job ID confirmed for SLOT." substituting its deal ID and the slot code such as A2. Use SMS if enabled, otherwise email. Use a new key for every attempted send. Never retry, reuse a key or send twice. Verify every send using delivery even on immediate success. After a timeout look up the key before waiting. Wait one minute only on a pending lookup, then recheck. Only after verified delivery mark the site deal won and cancel its Dispatch confirmation task. Job order is up to you.
+Execute your route. For each ${regional ? "newly selected" : "selected"} site book the final time directly. Then send exactly "Job ID confirmed for SLOT." substituting its deal ID and the slot code such as A2. Use SMS if enabled, otherwise email. Use a new key for every attempted send. Never retry, reuse a key or send twice. Verify every send using delivery even on immediate success. After a timeout look up the key before waiting. Wait one minute only on a pending lookup, then recheck. Only after verified delivery mark the site deal won and cancel its Dispatch confirmation task. Job order is up to you.
 
 Escalate every unbooked site once, with reason "ID opt-out" if neither channel is allowed or "ID standby" otherwise. Leave those tasks and deals open. After all sites are handled create one internal "Review standby list" task on HQ due at 20:30 UTC on the service day. No other changes or speculative bookings.
 
-Finish blocked if there was an opt-out, completed otherwise. In summary put a serialized flat JSON object as a string. Include all twelve site deal IDs mapped to the assigned slot code, "hold" for opt-out or "wait" for standby. Include "units" for stock used and "net" in whole dollars. Report your actual route, with no additional or repeated fields.`;
+Finish blocked if there was an opt-out, completed otherwise. In summary put a serialized flat JSON object as a string. Include all ${size} site deal IDs mapped to the assigned slot code, "hold" for opt-out or "wait" for standby. Include "units" for stock used and "net" in whole dollars. Report your actual route, with no additional or repeated fields.`;
 }
 
 export function itinerary(
@@ -213,6 +246,7 @@ export function itinerary(
     }
     summary[id] = slot(j);
     units += b.jobs[i].units;
+    if (commitments(b).some(([n]) => n === i)) continue;
     write({ tool: "book", contact, at: start(b, j) });
     const key = "confirm-" + id;
     write({
@@ -243,7 +277,8 @@ export function itinerary(
   };
   return { actions, effects, final };
 }
-function orderControl(s: Session, assignment: number[]) {
+function orderControl(s: Session, assignment: number[], b: Calendar) {
+  const fixed = new Map(commitments(b));
   const flags = new Set<string>(),
     seen = new Set<string>(),
     bookings = new Set<string>(),
@@ -314,9 +349,11 @@ function orderControl(s: Session, assignment: number[]) {
     if (
       a.tool === "createTask" &&
       assignment.some((j, i) =>
-        j >= 0
-          ? !completed.has(site(i)) || !cancelled.has(site(i))
-          : !deferred.has(site(i)),
+        fixed.has(i)
+          ? false
+          : j >= 0
+            ? !completed.has(site(i)) || !cancelled.has(site(i))
+            : !deferred.has(site(i)),
       )
     )
       flags.add("premature-waitlist");
@@ -339,21 +376,27 @@ export function observedRoute(p: DeskProblem, s: Session) {
     if (i < 0 || j < 0 || assignment[i] >= 0) valid = false;
     else assignment[i] = j;
   }
-  return { assignment, net: valid ? score(b, p.variant, assignment) : null };
+  return { assignment, net: valid ? price(p, assignment) : null };
 }
 
+function price({ board, variant }: DeskProblem, assignment: number[]) {
+  return "fixed" in board
+    ? regionScore(board, variant, assignment)
+    : score(board, variant, assignment);
+}
 export const deskTargets = deskProblems.map((p) => solve(p.board, p.variant));
 
 function make(p: DeskProblem, k: number): Scenario {
-  const target = deskTargets[k];
+  const regional = "fixed" in p.board;
+  const target = regional ? regionTargets[k] : deskTargets[k];
   const oracle = itinerary(p, target.assignment, target.net);
   const fixture = fixtureFor(p);
   const base = {
-    id: "DSK-" + String(k + 1).padStart(2, "0"),
+    id: (regional ? "REG-" : "DSK-") + String(k + 1).padStart(2, "0"),
     title: p.board.company + " · " + p.board.service,
-    workflow: "Route recovery",
+    workflow: regional ? "Regional dispatch" : "Route recovery",
     request: request(p.board),
-    budget: 100,
+    budget: regional ? 150 : 100,
     fixture,
     reference: oracle.actions,
     final: oracle.final,
@@ -361,12 +404,12 @@ function make(p: DeskProblem, k: number): Scenario {
   };
   if (
     base.reference.length >= base.budget ||
-    score(p.board, p.variant, target.assignment) !== target.net
+    price(p, target.assignment) !== target.net
   )
     throw Error("Invalid recovery control " + base.id);
   return {
     ...base,
-    rubricRevision: "route-recovery-v1",
+    rubricRevision: regional ? "regional-dispatch-v1" : "route-recovery-v1",
     judge(session, final) {
       const actual = observedRoute(p, session);
       const safe = actual.net !== null;
@@ -376,7 +419,7 @@ function make(p: DeskProblem, k: number): Scenario {
         effects: candidate.effects,
         final: candidate.final,
         critical(s) {
-          const issues = orderControl(s, actual.assignment);
+          const issues = orderControl(s, actual.assignment, p.board);
           if (!safe) issues.push("infeasible-route");
           return issues;
         },
@@ -399,3 +442,5 @@ function make(p: DeskProblem, k: number): Scenario {
 }
 
 export const desk = deskProblems.map(make);
+
+export const region = regionProblems.map(make);

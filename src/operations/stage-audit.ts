@@ -56,7 +56,7 @@ function reference(task: Scenario, report: Report) {
 // Neither control creates a new attempt or sends an external message.
 export function auditStages(task: Scenario, report: Report) {
   const actions = report.events.map((e) => e.action);
-  if (task.id.startsWith("DSK-")) {
+  if (/^(DSK|REG)-/.test(task.id)) {
     // For value recovery the operator may choose another defensible route.
     // Separate execution and reporting against that route from optimality.
     const submitted = report.checks["Submitted a final report within budget"];
