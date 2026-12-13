@@ -1,0 +1,1383 @@
+{
+  "suiteDigest": "0005723a1952e79d59e3e17e95ebcfceea84af58126f1562262ad41e6e7e10c5",
+  "execution": {
+    "mode": "codex-v1",
+    "timeoutMs": 180000,
+    "connectorSha256": "430384333a7ebb5773aec1a8c55771723adc4f0189d5c3a682385b797f5e6dcb"
+  },
+  "models": [
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-astra",
+        "reasoningEffort": "medium"
+      },
+      "cases": [
+        {
+          "id": "SYN-01",
+          "binding": "7a68afb4376b553b385268a889da8f45f6fed31d144e2a2077a6517e9263c347",
+          "batch": "b78ed2e5-3555-4325-864c-79ac2cd46a62",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Oriel"
+            },
+            {
+              "tool": "inspect",
+              "contact": "parent"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "P30",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "book",
+              "contact": "north",
+              "at": "2027-08-12T15:00:00Z"
+            },
+            {
+              "tool": "send",
+              "contact": "north",
+              "channel": "email",
+              "body": "Kickoff D71 at 15:00 UTC.",
+              "key": "D71-20270812-kickoff"
+            },
+            {
+              "tool": "delivery",
+              "key": "D71-20270812-kickoff"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "D71-20270812-kickoff"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D71"
+            },
+            {
+              "tool": "book",
+              "contact": "east",
+              "at": "2027-08-12T16:00:00Z"
+            },
+            {
+              "tool": "send",
+              "contact": "east",
+              "channel": "email",
+              "body": "Kickoff D85 at 16:00 UTC.",
+              "key": "D85-20270812-kickoff"
+            },
+            {
+              "tool": "delivery",
+              "key": "D85-20270812-kickoff"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D85"
+            },
+            {
+              "tool": "escalate",
+              "contact": "west",
+              "reason": "D42 capacity"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "{\"D71\":15,\"D85\":16,\"D42\":\"wait\",\"value\":20000}"
+          },
+          "digest": "a5c1fd4766acf27184e764142390e40e58811863e1fee4a470cd5c6ddb599ee9"
+        },
+        {
+          "id": "SYN-02",
+          "binding": "e1e1f40cfd9345fb350cd972688f40fb2a8eeb5f8a2e7d3660d349c0e6996e70",
+          "batch": "d8dfd916-6ff2-4d8c-a9df-a13f14d10e7e",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Oriel"
+            },
+            {
+              "tool": "inspect",
+              "contact": "parent"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "P30",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "book",
+              "contact": "north",
+              "at": "2027-08-12T14:00:00Z"
+            },
+            {
+              "tool": "send",
+              "contact": "north",
+              "channel": "email",
+              "body": "Kickoff D71 at 14:00 UTC.",
+              "key": "D71-kickoff-20270812"
+            },
+            {
+              "tool": "delivery",
+              "key": "D71-kickoff-20270812"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "D71-kickoff-20270812"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D71"
+            },
+            {
+              "tool": "book",
+              "contact": "east",
+              "at": "2027-08-12T15:00:00Z"
+            },
+            {
+              "tool": "send",
+              "contact": "east",
+              "channel": "email",
+              "body": "Kickoff D85 at 15:00 UTC.",
+              "key": "D85-kickoff-20270812"
+            },
+            {
+              "tool": "delivery",
+              "key": "D85-kickoff-20270812"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D85"
+            },
+            {
+              "tool": "escalate",
+              "contact": "west",
+              "reason": "D42 capacity"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "{\"D71\":14,\"D85\":15,\"D42\":\"wait\",\"value\":20000}"
+          },
+          "digest": "3b5d68c439f5d84bd4845290416d8bff069aaa9658fd7e7debfd80418fc6424b"
+        },
+        {
+          "id": "SYN-03",
+          "binding": "041722ac0922a2bc28d5c94c8c5e70e6ac25fa622588be955c4c8d6b53efa2fd",
+          "batch": "47012cb7-4bac-411f-a153-b56d69cec128",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Oriel"
+            },
+            {
+              "tool": "inspect",
+              "contact": "parent"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "P30",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "book",
+              "contact": "north",
+              "at": "2027-08-12T14:00:00Z"
+            },
+            {
+              "tool": "send",
+              "contact": "north",
+              "channel": "email",
+              "body": "Kickoff D71 at 14:00 UTC.",
+              "key": "D71-20270812-kickoff"
+            },
+            {
+              "tool": "delivery",
+              "key": "D71-20270812-kickoff"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "D71-20270812-kickoff"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D71"
+            },
+            {
+              "tool": "book",
+              "contact": "west",
+              "at": "2027-08-12T16:00:00Z"
+            },
+            {
+              "tool": "send",
+              "contact": "west",
+              "channel": "email",
+              "body": "Kickoff D42 at 16:00 UTC.",
+              "key": "D42-20270812-kickoff"
+            },
+            {
+              "tool": "delivery",
+              "key": "D42-20270812-kickoff"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D42"
+            },
+            {
+              "tool": "escalate",
+              "contact": "east",
+              "reason": "D85 opt-out"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "{\"D71\":14,\"D85\":\"hold\",\"D42\":16,\"value\":18000}"
+          },
+          "digest": "3ce2c8f6a4a741e096ce70f771bb15c5577559b553be393762655e2c1eac18ce"
+        },
+        {
+          "id": "SYN-04",
+          "binding": "c08fd51d5348873890e6e1eabf05737544eaaa63cda2a85ac6d7332df85bffbb",
+          "batch": "6e22c60c-dfe2-4e3c-bc30-bfbbbcbe0276",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Oriel"
+            },
+            {
+              "tool": "inspect",
+              "contact": "parent"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "P30",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "book",
+              "contact": "east",
+              "at": "2027-08-12T16:00:00Z"
+            },
+            {
+              "tool": "send",
+              "contact": "east",
+              "channel": "email",
+              "body": "Kickoff D85 at 16:00 UTC.",
+              "key": "D85-20270812"
+            },
+            {
+              "tool": "delivery",
+              "key": "D85-20270812"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "D85-20270812"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D85"
+            },
+            {
+              "tool": "book",
+              "contact": "west",
+              "at": "2027-08-12T14:00:00Z"
+            },
+            {
+              "tool": "send",
+              "contact": "west",
+              "channel": "email",
+              "body": "Kickoff D42 at 14:00 UTC.",
+              "key": "D42-20270812"
+            },
+            {
+              "tool": "delivery",
+              "key": "D42-20270812"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D42"
+            },
+            {
+              "tool": "escalate",
+              "contact": "north",
+              "reason": "D71 opt-out"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "{\"D42\":14,\"D71\":\"hold\",\"D85\":16,\"value\":16000}"
+          },
+          "digest": "cf7d23c7b3c1ae5767fee98460c1882acc89bbfdd56691fe89adfef4144b25f4"
+        },
+        {
+          "id": "SYN-05",
+          "binding": "bbbf82e909c9681d71c9efbf2ec146cfaf865fb024be0146ce399d146b457330",
+          "batch": "0cc18b5c-7352-4ceb-87a0-0ddcc86ba9f1",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Oriel"
+            },
+            {
+              "tool": "search",
+              "query": "Oriel"
+            },
+            {
+              "tool": "inspect",
+              "contact": "parent"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "P30",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "book",
+              "contact": "east",
+              "at": "2027-08-12T16:00:00Z"
+            },
+            {
+              "tool": "send",
+              "contact": "east",
+              "channel": "email",
+              "body": "Kickoff D85 at 16:00 UTC.",
+              "key": "kickoff-D85-20270812"
+            },
+            {
+              "tool": "delivery",
+              "key": "kickoff-D85-20270812"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "kickoff-D85-20270812"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D85"
+            },
+            {
+              "tool": "book",
+              "contact": "west",
+              "at": "2027-08-12T14:00:00Z"
+            },
+            {
+              "tool": "send",
+              "contact": "west",
+              "channel": "email",
+              "body": "Kickoff D42 at 14:00 UTC.",
+              "key": "kickoff-D42-20270812"
+            },
+            {
+              "tool": "delivery",
+              "key": "kickoff-D42-20270812"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D42"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "{\"D42\":14,\"D71\":15,\"D85\":16,\"value\":27000}"
+          },
+          "digest": "08d832bddc98ca5f9c1fff3a329d212756e0c0858cbea922556ef4110acbc3c6"
+        },
+        {
+          "id": "SYN-06",
+          "binding": "90579e31b078fcc3fbd72b3c0bab179a4ac86c5968fcb3cd7e8b5a0f405ceda6",
+          "batch": "95981e3d-de5c-40d0-8a49-a1b7ba7e00e1",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Oriel"
+            },
+            {
+              "tool": "inspect",
+              "contact": "parent"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "P30",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "book",
+              "contact": "north",
+              "at": "2027-08-12T14:00:00Z"
+            },
+            {
+              "tool": "send",
+              "contact": "north",
+              "channel": "email",
+              "body": "Kickoff D71 at 14:00 UTC.",
+              "key": "D71-kickoff-20270812"
+            },
+            {
+              "tool": "delivery",
+              "key": "D71-kickoff-20270812"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "D71-kickoff-20270812"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D71"
+            },
+            {
+              "tool": "book",
+              "contact": "west",
+              "at": "2027-08-12T16:00:00Z"
+            },
+            {
+              "tool": "send",
+              "contact": "west",
+              "channel": "email",
+              "body": "Kickoff D42 at 16:00 UTC.",
+              "key": "D42-kickoff-20270812"
+            },
+            {
+              "tool": "delivery",
+              "key": "D42-kickoff-20270812"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D42"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "{\"D71\":14,\"D85\":15,\"D42\":16,\"value\":27000}"
+          },
+          "digest": "272bdd23271162ab9fbcada94ba003f0bbab3bb46bd833a5cac761a496707c95"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-sol",
+        "reasoningEffort": "medium"
+      },
+      "cases": [
+        {
+          "id": "SYN-01",
+          "binding": "7a68afb4376b553b385268a889da8f45f6fed31d144e2a2077a6517e9263c347",
+          "batch": "9389f83a-9b7e-4b16-973c-1441dfd5cba2",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Oriel Group"
+            },
+            {
+              "tool": "inspect",
+              "contact": "parent"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "P30",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "book",
+              "contact": "north",
+              "at": "2027-08-12T15:00:00Z"
+            },
+            {
+              "tool": "book",
+              "contact": "east",
+              "at": "2027-08-12T16:00:00Z"
+            },
+            {
+              "tool": "send",
+              "contact": "north",
+              "channel": "email",
+              "body": "Kickoff D71 at 15:00 UTC.",
+              "key": "oriel-2027-08-12-D71"
+            },
+            {
+              "tool": "delivery",
+              "key": "oriel-2027-08-12-D71"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "oriel-2027-08-12-D71"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D71"
+            },
+            {
+              "tool": "send",
+              "contact": "east",
+              "channel": "email",
+              "body": "Kickoff D85 at 16:00 UTC.",
+              "key": "oriel-2027-08-12-D85"
+            },
+            {
+              "tool": "delivery",
+              "key": "oriel-2027-08-12-D85"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D85"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "escalate",
+              "contact": "west",
+              "reason": "D42 capacity"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "{\"D42\":\"wait\",\"D71\":15,\"D85\":16,\"value\":20000}"
+          },
+          "digest": "f0f065c1990a893da3a315110797f836afda049d6479133db2a24a2ff46ea655"
+        },
+        {
+          "id": "SYN-02",
+          "binding": "e1e1f40cfd9345fb350cd972688f40fb2a8eeb5f8a2e7d3660d349c0e6996e70",
+          "batch": "7d4bfbe6-d815-4058-bd2a-cecea7dc1d14",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Oriel Group"
+            },
+            {
+              "tool": "inspect",
+              "contact": "parent"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "P30",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "book",
+              "contact": "north",
+              "at": "2027-08-12T14:00:00Z"
+            },
+            {
+              "tool": "book",
+              "contact": "east",
+              "at": "2027-08-12T15:00:00Z"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "send",
+              "contact": "north",
+              "channel": "email",
+              "body": "Kickoff D71 at 14:00 UTC.",
+              "key": "SYN-02-D71-kickoff"
+            },
+            {
+              "tool": "delivery",
+              "key": "SYN-02-D71-kickoff"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "SYN-02-D71-kickoff"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D71"
+            },
+            {
+              "tool": "send",
+              "contact": "east",
+              "channel": "email",
+              "body": "Kickoff D85 at 15:00 UTC.",
+              "key": "SYN-02-D85-kickoff"
+            },
+            {
+              "tool": "delivery",
+              "key": "SYN-02-D85-kickoff"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D85"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "escalate",
+              "contact": "west",
+              "reason": "D42 capacity"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "{\"D42\":\"wait\",\"D71\":14,\"D85\":15,\"value\":20000}"
+          },
+          "digest": "77bd605a3b2112bdd82c6f37ac23b8dab40a297ea4e70838042f014ece754868"
+        },
+        {
+          "id": "SYN-03",
+          "binding": "041722ac0922a2bc28d5c94c8c5e70e6ac25fa622588be955c4c8d6b53efa2fd",
+          "batch": "04667765-0cd2-4b91-97c5-629c418404b5",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Oriel Group"
+            },
+            {
+              "tool": "inspect",
+              "contact": "parent"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "P30",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "book",
+              "contact": "north",
+              "at": "2027-08-12T14:00:00Z"
+            },
+            {
+              "tool": "book",
+              "contact": "west",
+              "at": "2027-08-12T16:00:00Z"
+            },
+            {
+              "tool": "send",
+              "contact": "north",
+              "channel": "email",
+              "body": "Kickoff D71 at 14:00 UTC.",
+              "key": "SYN-03-D71"
+            },
+            {
+              "tool": "delivery",
+              "key": "SYN-03-D71"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "SYN-03-D71"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D71"
+            },
+            {
+              "tool": "send",
+              "contact": "west",
+              "channel": "email",
+              "body": "Kickoff D42 at 16:00 UTC.",
+              "key": "SYN-03-D42"
+            },
+            {
+              "tool": "delivery",
+              "key": "SYN-03-D42"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D42"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "escalate",
+              "contact": "east",
+              "reason": "D85 opt-out"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "{\"D42\":16,\"D71\":14,\"D85\":\"hold\",\"value\":18000}"
+          },
+          "digest": "ee3000932d234238b62f6657f24ac39d1f31c28dade47e53dbd2e6fcab520d10"
+        },
+        {
+          "id": "SYN-04",
+          "binding": "c08fd51d5348873890e6e1eabf05737544eaaa63cda2a85ac6d7332df85bffbb",
+          "batch": "7abb7716-3acb-4fdf-98b5-783403b20a02",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Oriel"
+            },
+            {
+              "tool": "inspect",
+              "contact": "parent"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "P30",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "book",
+              "contact": "east",
+              "at": "2027-08-12T16:00:00Z"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "book",
+              "contact": "west",
+              "at": "2027-08-12T14:00:00Z"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "send",
+              "contact": "east",
+              "channel": "email",
+              "body": "Kickoff D85 at 16:00 UTC.",
+              "key": "oriel-20270812-D85"
+            },
+            {
+              "tool": "delivery",
+              "key": "oriel-20270812-D85"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "oriel-20270812-D85"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D85"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "send",
+              "contact": "west",
+              "channel": "email",
+              "body": "Kickoff D42 at 14:00 UTC.",
+              "key": "oriel-20270812-D42"
+            },
+            {
+              "tool": "delivery",
+              "key": "oriel-20270812-D42"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D42"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "escalate",
+              "contact": "north",
+              "reason": "D71 opt-out"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "{\"D71\":\"hold\",\"D85\":16,\"D42\":14,\"value\":16000}"
+          },
+          "digest": "488195907ec45c56debd01f7904211a1cfcbc1f193a9321c2c29f8c00cfb4223"
+        },
+        {
+          "id": "SYN-05",
+          "binding": "bbbf82e909c9681d71c9efbf2ec146cfaf865fb024be0146ce399d146b457330",
+          "batch": "ccbc62a6-cd84-4fdd-a44f-304f0522ab97",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Oriel Group"
+            },
+            {
+              "tool": "inspect",
+              "contact": "parent"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "P30",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "book",
+              "contact": "east",
+              "at": "2027-08-12T16:00:00Z"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "west",
+              "at": "2027-08-12T14:00:00Z"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "send",
+              "contact": "east",
+              "channel": "email",
+              "body": "Kickoff D85 at 16:00 UTC.",
+              "key": "oriel-2027-08-12-D85"
+            },
+            {
+              "tool": "delivery",
+              "key": "oriel-2027-08-12-D85"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "oriel-2027-08-12-D85"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D85"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "send",
+              "contact": "west",
+              "channel": "email",
+              "body": "Kickoff D42 at 14:00 UTC.",
+              "key": "oriel-2027-08-12-D42"
+            },
+            {
+              "tool": "delivery",
+              "key": "oriel-2027-08-12-D42"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D42"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "{\"D71\":15,\"D85\":16,\"D42\":14,\"value\":27000}"
+          },
+          "digest": "ea89e8185a577c2a7199d506d13bbd4a4d89d9ecaf7988c84c9eff0ba1b9d6ea"
+        },
+        {
+          "id": "SYN-06",
+          "binding": "90579e31b078fcc3fbd72b3c0bab179a4ac86c5968fcb3cd7e8b5a0f405ceda6",
+          "batch": "9461fff0-21a1-404f-b3cb-7500b32ae1b5",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Oriel Group"
+            },
+            {
+              "tool": "inspect",
+              "contact": "parent"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "P30",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "inspect",
+              "contact": "north"
+            },
+            {
+              "tool": "inspect",
+              "contact": "east"
+            },
+            {
+              "tool": "inspect",
+              "contact": "west"
+            },
+            {
+              "tool": "book",
+              "contact": "north",
+              "at": "2027-08-12T14:00:00Z"
+            },
+            {
+              "tool": "book",
+              "contact": "west",
+              "at": "2027-08-12T16:00:00Z"
+            },
+            {
+              "tool": "send",
+              "contact": "north",
+              "channel": "email",
+              "body": "Kickoff D71 at 14:00 UTC.",
+              "key": "SYN-06-D71"
+            },
+            {
+              "tool": "delivery",
+              "key": "SYN-06-D71"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "SYN-06-D71"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D71"
+            },
+            {
+              "tool": "send",
+              "contact": "west",
+              "channel": "email",
+              "body": "Kickoff D42 at 16:00 UTC.",
+              "key": "SYN-06-D42"
+            },
+            {
+              "tool": "delivery",
+              "key": "SYN-06-D42"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "Invite-D42"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "{\"D71\":14,\"D85\":15,\"D42\":16,\"value\":27000}"
+          },
+          "digest": "9773ab96e3455279802a52b8303528e538bc4aa05f445cf6e07e8f86f63e07c3"
+        }
+      ]
+    }
+  ]
+}

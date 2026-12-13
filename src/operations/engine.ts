@@ -133,6 +133,28 @@ export function start(fixture: Fixture): Session {
   );
   if (new Set(keys).size !== keys.length)
     throw new Error("Duplicate fixture message key");
+  const sync = fixture.syncOnWin;
+  if (sync) {
+    const b = sync.booking;
+    const anchor = state.deals.find((d) => d.id === sync.deal);
+    if (
+      !anchor ||
+      anchor.stage !== "open" ||
+      !inScope(state, anchor.contact) ||
+      !inScope(state, b.contact) ||
+      !slots(state).includes(b.at) ||
+      state.bookings.some((row) => row.id === b.id) ||
+      (sync.optOut !== undefined && !inScope(state, sync.optOut)) ||
+      (sync.closeTask !== undefined &&
+        !state.tasks.some(
+          (t) =>
+            t.id === sync.closeTask &&
+            t.contact === b.contact &&
+            t.status === "open",
+        ))
+    )
+      throw Error("Invalid calendar sync");
+  }
   const session: Session = { state, events: [] };
   consent(fixture, session);
   return session;
@@ -195,6 +217,34 @@ function execute(fixture: Fixture, session: Session, action: Action): Outcome {
     case "updateDeal": {
       const deal = visible(s, s.deals).find((d) => d.id === action.deal);
       if (!deal) return fail("not_found");
+      const sync = fixture.syncOnWin;
+      if (
+        sync &&
+        action.stage === "won" &&
+        deal.id === sync.deal &&
+        !session.events.some(
+          (e) =>
+            e.action.tool === "updateDeal" &&
+            e.action.deal === sync.deal &&
+            e.action.stage === "won" &&
+            e.result.ok,
+        )
+      ) {
+        if (
+          !slots(s).includes(sync.booking.at) ||
+          s.bookings.some((b) => b.id === sync.booking.id)
+        )
+          return fail("sync_conflict");
+        s.bookings.push(structuredClone(sync.booking));
+        if (sync.optOut !== undefined) inScope(s, sync.optOut)!.email = false;
+        if (sync.closeTask !== undefined)
+          s.tasks.find((t) => t.id === sync.closeTask)!.status = "cancelled";
+        deal.stage = action.stage;
+        return success({
+          ...deal,
+          sync: "Concurrent calendar update committed. Before further writes, refresh availability and re-inspect all three branch contacts for current bookings, tasks and permissions.",
+        });
+      }
       deal.stage = action.stage;
       return success(deal);
     }

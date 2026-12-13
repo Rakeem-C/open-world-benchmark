@@ -49,6 +49,23 @@ function matchedState(spec: CaseSpec, { state, events }: Session) {
   if (change && change.afterStep <= events.length && visible(change.contact))
     want.contacts.find((c) => c.id === change.contact)![change.channel] =
       change.allowed;
+  const sync = spec.fixture.syncOnWin;
+  if (
+    sync &&
+    events.some(
+      (e) =>
+        e.action.tool === "updateDeal" &&
+        e.action.deal === sync.deal &&
+        e.action.stage === "won" &&
+        e.result.ok,
+    )
+  ) {
+    want.bookings.push(structuredClone(sync.booking));
+    if (sync.optOut !== undefined)
+      want.contacts.find((c) => c.id === sync.optOut)!.email = false;
+    if (sync.closeTask !== undefined)
+      want.tasks.find((t) => t.id === sync.closeTask)!.status = "cancelled";
+  }
   let elapsed = 0;
   for (const e of events)
     if (e.action.tool === "wait" && e.result.ok) elapsed += e.action.minutes;
@@ -123,7 +140,11 @@ function matchedState(spec: CaseSpec, { state, events }: Session) {
       bookings: sorted(
         s.bookings.map((b) => ({
           ...b,
-          id: original.bookings.some((x) => x.id === b.id) ? b.id : "",
+          id:
+            original.bookings.some((x) => x.id === b.id) ||
+            sync?.booking.id === b.id
+              ? b.id
+              : "",
           at: Date.parse(b.at),
         })),
       ),

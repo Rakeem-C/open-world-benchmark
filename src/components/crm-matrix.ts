@@ -1,3 +1,6 @@
+import { resync } from "../operations/resync";
+import { resyncStudy } from "../operations/resync-study";
+import resyncData from "../../public/crm-resync.json";
 import { cascade } from "../operations/cascade";
 import { cascadeStudy } from "../operations/cascade-study";
 import cascadeData from "../../public/crm-cascade.json";
@@ -27,6 +30,7 @@ const plan = [
   ...portfolio,
   ...judgment,
   ...cascade,
+  ...resync,
 ];
 const targets = new Map(
   byWriteCount(plan).flatMap((b) => b.cases.map((c) => [c.id, c] as const)),
@@ -66,6 +70,7 @@ import queueData from "../../public/crm-queue.json";
 import dispatchData from "../../public/crm-dispatch.json";
 import recoveryData from "../../public/crm-recovery.json";
 
+export const resyncResults = resyncStudy(resyncData);
 export const cascadeResults = cascadeStudy(cascadeData);
 export const rounds = judgmentRounds(judgmentData, additional);
 export const judgmentResults = rounds[0];
@@ -255,6 +260,7 @@ function buildMatrix() {
         portfolioResults[i].identity.model,
         judgmentResults[i].identity.model,
         cascadeResults[i].identity.model,
+        resyncResults[i].identity.model,
       ].some((m) => m !== id)
     )
       throw Error("Mismatched model order");
@@ -363,6 +369,15 @@ function buildMatrix() {
     "Keep existing clients booked and compare the total value of feasible new contracts. Move the fewest clients when competing schedules tie.",
     "crm-cascade",
     cascadeResults.map((m) => m.rows),
+  );
+  add(
+    "Concurrent rollout",
+    "Sales & onboarding",
+    "Public · 3 pairs × 2 versions",
+    "resync-study",
+    "A parent win changes the calendar. Recheck availability, consent and existing reminders before acting. Verify each invitation before cancelling its reminder.",
+    "crm-resync",
+    resyncResults.map((m) => m.rows),
   );
   for (const workflow of new Set(
     published.models[0].rows.map((r) => r.workflow),

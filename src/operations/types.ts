@@ -45,6 +45,13 @@ export type State = {
 export type Fixture = {
   initial: State;
   timeoutFirstSend?: boolean;
+  // An independent calendar write lands once, on the first successful win.
+  syncOnWin?: {
+    deal: string;
+    booking: Booking;
+    optOut?: string;
+    closeTask?: string;
+  };
   consentChange?: {
     afterStep: number;
     contact: string;

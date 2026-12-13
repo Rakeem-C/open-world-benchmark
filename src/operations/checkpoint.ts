@@ -1,3 +1,4 @@
+import { resync } from "./resync";
 import { cascade } from "./cascade";
 import { judgment } from "./judgment";
 import { portfolio } from "./portfolio";
@@ -43,6 +44,7 @@ export function inspectCheckpoint(value: unknown) {
     ...portfolio,
     ...judgment,
     ...cascade,
+    ...resync,
   ].find((s) => s.id === data.id && scenarioBinding(s) === data.binding);
   if (
     !task ||

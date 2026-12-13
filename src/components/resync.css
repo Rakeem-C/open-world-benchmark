@@ -1,0 +1,46 @@
+.sync-frame {
+  background: white;
+  border: 1px solid #d5e3da;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.sync-line,
+.sync-slots {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.sync-frame input {
+  width: 100%;
+  accent-color: #125b49;
+  margin: 16px 0 10px;
+  cursor: pointer;
+}
+.sync .sync-frame button {
+  font-size: 13px;
+  padding: 6px 10px;
+}
+.sync-frame button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.sync-slots div {
+  background: #eff8f3;
+  text-align: center;
+  flex: 1;
+  padding: 7px 0;
+  border-radius: 6px;
+}
+.sync code,
+.sync-report {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.sync-frame code {
+  display: block;
+  font-size: 13px;
+  min-height: 6em;
+  margin: 12px 0;
+}

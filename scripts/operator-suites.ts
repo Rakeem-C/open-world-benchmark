@@ -1,3 +1,4 @@
+import { resync } from "../src/operations/resync";
 import { cascade } from "../src/operations/cascade";
 import { judgment } from "../src/operations/judgment";
 import { portfolio } from "../src/operations/portfolio";
@@ -18,8 +19,10 @@ export const cases = [
   ...portfolio,
   ...judgment,
   ...cascade,
+  ...resync,
 ];
 export const suiteOptions = {
+  resync: { type: "boolean" },
   cascade: { type: "boolean" },
   judgment: { type: "boolean" },
   portfolio: { type: "boolean" },
@@ -39,6 +42,7 @@ export function selectSuite(flags: Flags) {
       .filter(Boolean).length > 1
   )
     throw Error("Choose one suite");
+  if (flags.resync) return resync;
   if (flags.cascade) return cascade;
   if (flags.judgment) return judgment;
   if (flags.portfolio) return portfolio;

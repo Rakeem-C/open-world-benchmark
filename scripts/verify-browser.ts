@@ -1,3 +1,5 @@
+import { resync } from "../src/operations/resync";
+import { resyncStudy } from "../src/operations/resync-study";
 import { cascade } from "../src/operations/cascade";
 import { cascadeStudy } from "../src/operations/cascade-study";
 import { judgment } from "../src/operations/judgment";
@@ -87,9 +89,9 @@ try {
   );
   const targetValues = () =>
     decision.locator(".cm-targets td").allTextContents();
-  assert.deepEqual(await targetValues(), ["27/29", "29/29", "23/24", "24/24"]);
+  assert.deepEqual(await targetValues(), ["31/33", "33/33", "25/26", "26/26"]);
   await selectGroup("All public runs");
-  assert.deepEqual(await targetValues(), ["56/58", "58/58", "38/40", "40/40"]);
+  assert.deepEqual(await targetValues(), ["60/62", "62/62", "40/42", "42/42"]);
   await selectGroup("4+ writes");
   checks.push(
     "Execution and stop rates match the public reference plans in both bands",
@@ -162,7 +164,7 @@ try {
   )
     .trim()
     .split(/\r?\n/);
-  assert.equal(lines.length, 37);
+  assert.equal(lines.length, 39);
   assert.ok(lines[0].includes("Attempt review"));
   for (const [j, row] of matrix.entries())
     for (const f of row.failures)
@@ -183,9 +185,62 @@ try {
     style: "header{position:static!important}",
   });
   checks.push(
-    "All 18 workflow groups match source results and all 36 CSV rows download",
+    "All 19 workflow groups match source results and all 38 CSV rows download",
   );
 
+  const syncPanel = page.locator("#resync-study");
+  const syncResults = resyncStudy(
+    await (await page.request.get(base + "/crm-resync.json")).json(),
+  );
+  const scenariosS = syncPanel.locator(".cas-nav button"),
+    versionsS = syncPanel.locator(".cas-switch button");
+  for (const [j, r] of syncResults[0].rows.entries()) {
+    await scenariosS.nth(Math.floor(j / 2)).click();
+    await versionsS.nth(j % 2).click();
+    assert.deepEqual(await syncPanel.locator("tbody td").allTextContents(), [
+      ...r.before,
+      ...r.target,
+      ...syncResults.flatMap((m) => m.rows[j].actual),
+    ]);
+    for (const [i, m] of syncResults.entries()) {
+      const card = syncPanel.locator("article").nth(i),
+        run = m.rows[j];
+      const frame = card.locator(".sync-frame");
+      assert.equal(
+        await card.locator(".sync-report").textContent(),
+        run.summary,
+      );
+      if (run.commit) {
+        await frame.getByText("← Back").click();
+        assert.deepEqual(
+          await frame.locator(".sync-slots b").allTextContents(),
+          run.before,
+        );
+        await frame.getByText("Next →").click();
+        assert.equal(
+          await frame.locator("code").textContent(),
+          run.trace[run.commit - 1].label,
+        );
+        await frame.locator("input").press("End");
+        assert.deepEqual(
+          await frame.locator(".sync-slots b").allTextContents(),
+          run.actual,
+        );
+        await frame.getByText("Jump to sync").click();
+        assert.deepEqual(
+          await frame.locator(".sync-slots b").allTextContents(),
+          run.trace[run.commit - 1].calendar,
+        );
+      }
+    }
+  }
+  await syncPanel.screenshot({
+    path: output + "/resync.png",
+    style: "header{position:static!important}",
+  });
+  checks.push(
+    "All 12 mid-task updates replay the actual pre-commit, sync and final calendars",
+  );
   const kickoff = page.locator("#kickoff-study");
   const kc = cascadeStudy(
     await (await page.request.get(base + "/crm-cascade.json")).json(),
@@ -784,6 +839,7 @@ try {
       portfolio,
       judgment,
       cascade,
+      resync,
     ].find((plan) => suiteDigest(plan) === file.suiteDigest);
     if (suite) {
       assert.equal(caseCount, suite.length);
@@ -811,15 +867,17 @@ try {
             ? "Queue"
             : suite === dispatch
               ? "Dispatch"
-              : suite === cascade
-                ? "Kickoffs"
-                : suite === judgment
-                  ? "Judgment"
-                  : suite === portfolio
-                    ? "Portfolio"
-                    : suite === meeting
-                      ? "Meeting"
-                      : "Recovery";
+              : suite === resync
+                ? "Rollouts"
+                : suite === cascade
+                  ? "Kickoffs"
+                  : suite === judgment
+                    ? "Judgment"
+                    : suite === portfolio
+                      ? "Portfolio"
+                      : suite === meeting
+                        ? "Meeting"
+                        : "Recovery";
       await page
         .locator(".oc-slots")
         .getByText(new RegExp(label + " · " + suite.length + " cases"))
@@ -1018,6 +1076,20 @@ try {
   await permissions.screenshot({ path: output + "/permissions-mobile.png" });
   checks.push("Expanded permission pairs fit mobile screens");
 
+  await page.goto(base + "/#resync-study");
+  await scenariosS.nth(1).click();
+  await versionsS.last().click();
+  await syncPanel.locator("article summary").first().click();
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await syncPanel.screenshot({
+    path: output + "/resync-mobile.png",
+    style: "header{position:static!important}",
+  });
+  checks.push("Expanded rollout report fits 390px");
   await page.goto(base + "/#kickoff-study");
   await choicesK.last().click();
   await versionsK.last().click();
