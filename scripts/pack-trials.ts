@@ -117,22 +117,34 @@ try {
     !root ||
     !out ||
     extra.length ||
-    !["--field", "--desk", "--region", "--diagnostics"].includes(mode)
+    ![
+      "--field",
+      "--desk",
+      "--region",
+      "--dispatch-repeat",
+      "--diagnostics",
+    ].includes(mode)
   )
     throw Error();
   const data =
-    mode === "--region"
-      ? pack(resolve(root), region, false).trials
-      : mode === "--desk"
-        ? pack(resolve(root), desk, false).trials
-        : mode === "--field"
-          ? pack(resolve(root), field, false).trials
-          : {
-              kind: "shift-call-study-v1",
-              baseline: "a4c422a6e7e6a50c7aeba26a6fac935f588e075c",
-              original: pack(resolve(root, "audit-a"), shift, true),
-              clarified: pack(resolve(root, "audit-b"), shift, true),
-            };
+    mode === "--dispatch-repeat"
+      ? pack(
+          resolve(root),
+          field.filter((t) => t.workflow === "Dispatch recovery"),
+          false,
+        ).trials
+      : mode === "--region"
+        ? pack(resolve(root), region, false).trials
+        : mode === "--desk"
+          ? pack(resolve(root), desk, false).trials
+          : mode === "--field"
+            ? pack(resolve(root), field, false).trials
+            : {
+                kind: "shift-call-study-v1",
+                baseline: "a4c422a6e7e6a50c7aeba26a6fac935f588e075c",
+                original: pack(resolve(root, "audit-a"), shift, true),
+                clarified: pack(resolve(root, "audit-b"), shift, true),
+              };
   if (mode === "--diagnostics") callStudy(data);
   writeFileSync(resolve(out), JSON.stringify(data) + "\n", {
     flag: "wx",
@@ -144,7 +156,7 @@ try {
   );
 } catch {
   console.error(
-    "Cannot archive an incomplete, inconsistent, previously exported or interrupted run. Usage: pack-trials.ts --field|--desk|--region|--diagnostics ROOT NEW_ARTIFACT",
+    "Cannot archive an incomplete, inconsistent, previously exported or interrupted run. Usage: pack-trials.ts --field|--desk|--region|--dispatch-repeat|--diagnostics ROOT NEW_ARTIFACT",
   );
   process.exitCode = 1;
 }

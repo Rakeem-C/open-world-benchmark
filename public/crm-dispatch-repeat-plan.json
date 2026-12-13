@@ -1,0 +1,51 @@
+{
+  "kind": "field-dispatch-repeat-v1",
+  "base": "715e505b07c932e592e803c134fe1e30a8ae0deb",
+  "suiteDigest": "259adf4cce4153eb6977aa86ea729965addbfe3fa519d0f872128abf5a72b502",
+  "connectorSha256": "f7f7bd9a88e55baf29b778da7216fe4cce855f80ad1d78da71a8410ddf0219e0",
+  "initialTrialDigest": "65a94c0a280d7df1675929ccd0d9331553f384341237ce3a63b706c84afc40e5",
+  "models": ["gpt-6.2-astra", "gpt-6.2-sol"],
+  "provider": "openai",
+  "reasoningEffort": "medium",
+  "timeoutMs": 420000,
+  "toolBudget": 64,
+  "selection": "The entire dispatch recovery family was selected after the first rounds showed one disagreement on FLD-08. No new scenarios.",
+  "design": "Two additional sessions per model and case. Use separate concurrent lanes for the two listed orders. Fresh context each time. No replacement runs. No change to primary results.",
+  "measures": [
+    "follow-up passes out of 24",
+    "cases passing all three attempts including first",
+    "paired situations passing both versions on all attempts",
+    "FLD-08 verified reference match and booked margin each round"
+  ],
+  "stoppingRule": "Two additional rounds per model. No additional provider trials based on outcomes.",
+  "orders": [
+    [
+      "FLD-12",
+      "FLD-05",
+      "FLD-02",
+      "FLD-09",
+      "FLD-08",
+      "FLD-03",
+      "FLD-11",
+      "FLD-06",
+      "FLD-01",
+      "FLD-10",
+      "FLD-07",
+      "FLD-04"
+    ],
+    [
+      "FLD-04",
+      "FLD-07",
+      "FLD-10",
+      "FLD-01",
+      "FLD-06",
+      "FLD-11",
+      "FLD-03",
+      "FLD-08",
+      "FLD-09",
+      "FLD-02",
+      "FLD-05",
+      "FLD-12"
+    ]
+  ]
+}
