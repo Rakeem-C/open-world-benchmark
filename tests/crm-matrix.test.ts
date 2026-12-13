@@ -184,7 +184,12 @@ test("review distinguishes missing records, missing reports and unavailable evid
 });
 
 test("match by case and round, rejecting duplicates, reversed outcomes and gaps", () => {
-  const a = { id: "QUE-01", steps: 12, verdict: "completed" as const },
+  const a = {
+      stages: { records: true, actions: true, handoff: true },
+      id: "QUE-01",
+      steps: 12,
+      verdict: "completed" as const,
+    },
     b = { ...a, repeat: 2, verdict: "timeout" as const };
   for (const steps of [undefined, null, -1, 1.5, 999])
     assert.throws(() => matchCases([[a], [{ ...a, steps }]]), /replay length/);

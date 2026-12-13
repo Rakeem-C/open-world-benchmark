@@ -1,6 +1,8 @@
 "use client";
 import {
   callProfile,
+  stageProfile,
+  type PublicCase,
   publicCases,
   selectCases,
   caseExport,
@@ -28,6 +30,91 @@ const labels = {
 } as const;
 const keys = Object.keys(labels) as (keyof typeof labels)[];
 type Counts = Section["counts"][number];
+function StageResults({ cases }: { cases: PublicCase[] }) {
+  const [repeats, setRepeats] = useState(false);
+  const attempts = cases.reduce((n, c) => n + c.history.length, 0);
+  const include = repeats && attempts > cases.length;
+  const models = stageProfile(cases, include);
+  const checks = [
+    ["records", "Saved records match"],
+    ["actions", "Actions pass with reference report"],
+    ["handoff", "Report passes with reference actions"],
+    ["passed", "Full workflow passed"],
+  ] as const;
+  return (
+    <details className="cm-stages">
+      <summary>Check records, actions and handoffs</summary>
+      {attempts > cases.length && (
+        <label>
+          <input
+            type="checkbox"
+            checked={include}
+            onChange={(e) => setRepeats(e.target.checked)}
+          />{" "}
+          Include {attempts - cases.length} repeat attempts per model
+        </label>
+      )}
+      <table>
+        <caption>
+          {include ? "All public attempts" : "First attempt per case"} ·{" "}
+          {models[0].total} per model
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Check</th>
+            {models.map((m) => (
+              <th scope="col" key={m.name}>
+                {m.name}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {checks.map(([key, label]) => (
+            <tr key={key}>
+              <th scope="row">{label}</th>
+              {models.map((m) => (
+                <td key={m.name}>
+                  {m[key]}/{m.total}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        Each check is separate. We compare saved records with the reference,
+        then replay the actions and the report separately with the other part
+        supplied. Only the full workflow uses both as submitted. A matching
+        record can still hide a missed permission check.
+      </p>
+      <p>
+        Missing reports count against the handoff score. Astra had{" "}
+        {models[0].missing} missing and Sol had {models[1].missing}.
+      </p>
+      {models.map(
+        (m) =>
+          m.misses.length > 0 && (
+            <div key={m.name}>
+              <b>
+                {m.name} · {m.misses.length} missed
+              </b>
+              <ul>
+                {m.misses.map((r) => (
+                  <li key={r.id + r.round}>
+                    <a href={"#" + r.link}>
+                      {r.id} · Round {r.round}
+                    </a>{" "}
+                    · {r.finding}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ),
+      )}
+    </details>
+  );
+}
 function TargetScores({ rows, area }: { rows: Section[]; area: string }) {
   const [minimum, setMinimum] = useState(4);
   const [action, setAction] = useState("");
@@ -116,6 +203,7 @@ function TargetScores({ rows, area }: { rows: Section[]; area: string }) {
           </p>
         </div>
       </section>
+      {count > 0 && <StageResults cases={cases} />}
       {count > 0 && (
         <details className="cm-effort">
           <summary>Compare tool calls · {matched} cases both passed</summary>

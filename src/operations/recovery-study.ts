@@ -1,3 +1,4 @@
+import { auditStages } from "./stage-audit";
 import { z } from "zod";
 import { fingerprint } from "../core/schema";
 import type { Scenario } from "./types";
@@ -118,6 +119,7 @@ export function replayMatchedStudy<T extends object>(
           .map(([name]) => name);
         return {
           id,
+          stages: auditStages(task, report),
           steps: report.steps,
           originalVerdict: recorded.verdict,
           verdict: report.verdict,

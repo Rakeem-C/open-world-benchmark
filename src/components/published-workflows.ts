@@ -1,3 +1,5 @@
+import { auditStages } from "../operations/stage-audit";
+import { scenarios } from "../operations/catalog";
 import workflows from "../../public/crm-workflows.json";
 import original from "../../public/crm-study.json";
 import { verifyStudy } from "../operations/study";
@@ -19,6 +21,7 @@ export const published = {
       if (!row.workflow) throw Error("Missing workflow");
       const { id, title, workflow, budget, steps, verdict, critical, failed } =
         row;
+      const task = scenarios.find((t) => t.id === id)!;
       return {
         id,
         title,
@@ -29,6 +32,10 @@ export const published = {
         critical,
         failed,
         revision: row.revision,
+        stages: auditStages(
+          task,
+          replay(task, row.actions, row.final, row.submitted),
+        ),
       };
     }),
   })),

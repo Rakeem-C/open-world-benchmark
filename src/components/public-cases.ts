@@ -58,6 +58,29 @@ export function selectCases(
     ),
   };
 }
+const fields = ["records", "actions", "handoff"] as const;
+const modelNames = ["Astra", "Sol"];
+export function stageProfile(cases: PublicCase[], repeats = false) {
+  const trials = cases.flatMap((c) => (repeats ? c.history : [c]));
+  return modelNames.map((name, i) => ({
+    name,
+    total: trials.length,
+    records: trials.filter((c) => c.stages[i].records).length,
+    actions: trials.filter((c) => c.stages[i].actions).length,
+    handoff: trials.filter((c) => c.stages[i].handoff === true).length,
+    missing: trials.filter((c) => c.stages[i].handoff === null).length,
+    passed: trials.filter((c) => c.verdicts[i] === c.expected).length,
+    misses: trials
+      .filter((c) => c.verdicts[i] !== c.expected)
+      .map((c) => ({
+        id: c.id,
+        round: c.round,
+        link: c.link,
+        ...c.stages[i],
+        finding: c.findings[i],
+      })),
+  }));
+}
 export function caseExport(cases: PublicCase[], origin: string) {
   return [
     [
@@ -78,6 +101,9 @@ export function caseExport(cases: PublicCase[], origin: string) {
       "Sol first calls",
       "Astra later calls",
       "Sol later calls",
+      ...modelNames.flatMap((name) =>
+        fields.map((k) => name + " " + k + " by round"),
+      ),
       "Attempt review",
     ],
     ...cases.map((c) => [
@@ -107,6 +133,16 @@ export function caseExport(cases: PublicCase[], origin: string) {
           .slice(1)
           .map((r) => r.calls[i])
           .join(" | "),
+      ),
+      ...modelNames.flatMap((_, i) =>
+        fields.map((k) =>
+          c.history
+            .map((r) => {
+              const check = r.stages[i][k];
+              return check === null ? "Missing" : check ? "Pass" : "Fail";
+            })
+            .join(" | "),
+        ),
       ),
       c.history
         .flatMap((r) =>

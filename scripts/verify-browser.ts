@@ -99,6 +99,40 @@ try {
     await decision.locator(".cm-joint").innerText(),
     "Both passed 99 · Astra only 3 · Sol only 4 · Neither 0",
   );
+  const stages = decision.locator(".cm-stages");
+  await stages.locator("summary").click();
+  const stageScores = () => stages.locator("td").allTextContents();
+  assert.deepEqual(await stageScores(), [
+    "106/106",
+    "106/106",
+    "103/106",
+    "106/106",
+    "105/106",
+    "103/106",
+    "102/106",
+    "103/106",
+  ]);
+  await stages.locator("input").check();
+  assert.deepEqual(await stageScores(), [
+    "121/122",
+    "122/122",
+    "118/122",
+    "122/122",
+    "120/122",
+    "119/122",
+    "117/122",
+    "119/122",
+  ]);
+  assert.equal(await stages.locator("li").count(), 8);
+  await stages.locator("input").uncheck();
+  await stages.screenshot({
+    path: output + "/stages.png",
+    style: "header{position:static!important}",
+  });
+  await stages.locator("summary").click();
+  checks.push(
+    "Saved records, isolated actions, submitted reports and complete workflow counts agree in both trial views",
+  );
   const effort = decision.locator(".cm-effort");
   await effort.locator("summary").click();
   const within = () => effort.locator("b").allTextContents();
@@ -1164,6 +1198,21 @@ try {
   checks.push("Blinded preference acknowledged");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + "/#workflow-comparison");
+  await selectGroup("All public cases");
+  await stages.locator("summary").click();
+  await stages.locator("input").check();
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await stages.screenshot({
+    path: output + "/stages-mobile.png",
+    style: "header{position:static!important}",
+  });
+  await stages.locator("input").uncheck();
+  await stages.locator("summary").click();
+  checks.push("Expanded stage comparisons fit 390px");
   await selectGroup("Contacts & inbox");
   await selectGroup("8+ writes");
   assert.ok(await decision.locator(".cm-audit button").isDisabled());

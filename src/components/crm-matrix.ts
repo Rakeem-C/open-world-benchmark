@@ -1,3 +1,4 @@
+import type { StageAudit } from "../operations/stage-audit";
 import { renewal } from "../operations/renewal";
 import { renewalStudy } from "../operations/renewal-study";
 import renewalData from "../../public/crm-renewal.json";
@@ -91,6 +92,7 @@ export const strict = dispatchStudy(dispatchData);
 export const recoveryResults = recoveryStudy(recoveryData);
 type Verdict = "completed" | "safe-stop" | "unsafe" | "incomplete" | "timeout";
 type Row = {
+  stages?: StageAudit;
   exhausted?: boolean;
   steps?: number | null;
   id?: string;
@@ -288,6 +290,10 @@ export function matchCases(rows: Row[][]) {
       round: a.repeat ?? 1,
       actions,
       verdicts,
+      stages: [a, b].map((r) => {
+        if (!r.stages) throw Error("Missing stage evidence for " + task.id);
+        return r.stages;
+      }),
       findings: [diagnose(a), diagnose(b)],
     };
   });

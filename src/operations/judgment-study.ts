@@ -1,3 +1,4 @@
+import { auditStages } from "./stage-audit";
 import { replay, type Report } from "./evaluate";
 import type { Scenario } from "./types";
 import { judgment } from "./judgment";
@@ -107,6 +108,7 @@ export function replaySixCases<T extends object>(
           throw Error("Paired receipt mismatch");
         return {
           id,
+          stages: auditStages(task, report),
           steps: report.steps,
           passed: report.passed,
           verdict: timeout ? ("timeout" as const) : report.verdict,

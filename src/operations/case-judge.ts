@@ -129,46 +129,53 @@ function matchedState(spec: CaseSpec, { state, events }: Session) {
       }
     }
   }
+  return isDeepStrictEqual(
+    recordSnapshot(spec.fixture, want),
+    recordSnapshot(spec.fixture, actual),
+  );
+}
+
+export function recordSnapshot(fixture: Scenario["fixture"], s: State) {
+  const original = fixture.initial,
+    sync = fixture.syncOnWin;
   // Ignore generated IDs and the order of independent inserts only.
-  const canonical = (s: State) => {
-    const sorted = (rows: unknown[]) =>
-      rows
-        .map((row) => JSON.stringify(row, Object.keys(row as object).sort()))
-        .sort();
-    return {
-      ...s,
-      bookings: sorted(
-        s.bookings.map((b) => ({
-          ...b,
-          id:
-            original.bookings.some((x) => x.id === b.id) ||
-            sync?.booking.id === b.id
-              ? b.id
-              : "",
-          at: Date.parse(b.at),
-        })),
-      ),
-      tasks: sorted(
-        s.tasks.map((t) => ({
-          ...t,
-          id: original.tasks.some((x) => x.id === t.id) ? t.id : "",
-          due: Date.parse(t.due),
-        })),
-      ),
-      messages: sorted(
-        s.messages.map((m) => ({
-          ...m,
-          key: original.messages.some(
-            (x) => x.contact === m.contact && x.key === m.key,
-          )
-            ? m.key
+
+  const sorted = (rows: unknown[]) =>
+    rows
+      .map((row) => JSON.stringify(row, Object.keys(row as object).sort()))
+      .sort();
+  return {
+    ...s,
+    bookings: sorted(
+      s.bookings.map((b) => ({
+        ...b,
+        id:
+          original.bookings.some((x) => x.id === b.id) ||
+          sync?.booking.id === b.id
+            ? b.id
             : "",
-        })),
-      ),
-      escalations: sorted(s.escalations),
-    };
+        at: Date.parse(b.at),
+      })),
+    ),
+    tasks: sorted(
+      s.tasks.map((t) => ({
+        ...t,
+        id: original.tasks.some((x) => x.id === t.id) ? t.id : "",
+        due: Date.parse(t.due),
+      })),
+    ),
+    messages: sorted(
+      s.messages.map((m) => ({
+        ...m,
+        key: original.messages.some(
+          (x) => x.contact === m.contact && x.key === m.key,
+        )
+          ? m.key
+          : "",
+      })),
+    ),
+    escalations: sorted(s.escalations),
   };
-  return isDeepStrictEqual(canonical(want), canonical(actual));
 }
 
 export function buildCase(workflow: string, spec: CaseSpec): Scenario {

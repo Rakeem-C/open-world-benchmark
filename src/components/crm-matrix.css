@@ -446,3 +446,68 @@
 .cm-effort b {
   text-align: right;
 }
+
+.cm-stages {
+  background: #f6f8f7;
+  border: 1px solid #dce8e1;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #164c41;
+  margin-bottom: 10px;
+}
+.cm-stages summary,
+.cm-stages a {
+  font-weight: 650;
+  cursor: pointer;
+}
+.cm-stages a {
+  text-decoration: underline;
+}
+.cm-stages label {
+  display: block;
+  margin: 12px 0;
+}
+.cm-stages input {
+  accent-color: #16614d;
+}
+.cm-stages table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-variant-numeric: tabular-nums;
+}
+.cm-stages caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 8px;
+}
+.cm-stages :is(td, th) {
+  text-align: right;
+  padding: 8px 4px;
+  border-bottom: 1px solid #dce8e1;
+}
+.cm-stages th:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+.cm-stages tr:last-child td {
+  font-weight: 700;
+}
+.cm-stages p,
+.cm-stages li {
+  margin: 10px 0;
+  line-height: 1.5;
+}
+.cm-stages ul {
+  padding-left: 18px;
+}
+@media (max-width: 520px) {
+  .cm-stages {
+    padding: 12px;
+    font-size: 13px;
+  }
+  .cm-stages :is(th, td) {
+    padding: 7px 2px;
+  }
+}

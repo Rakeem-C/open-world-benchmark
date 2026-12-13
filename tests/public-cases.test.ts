@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { matrix } from "../src/components/crm-matrix";
 import {
+  stageProfile,
   callProfile,
   caseExport,
   publicCases,
@@ -100,4 +101,37 @@ test("tool counts compare joint successes and preserve failures in capped rates"
     csv.find((r) => r[0] === "JDG-04")![csv[0].indexOf("Astra later calls")],
     "6 | 6",
   );
+});
+
+test("public stage scores include every miss, separately retaining unsubmitted and repeat outcomes", () => {
+  const scores = (repeat: boolean) =>
+    stageProfile(all, repeat).map(
+      ({ total, records, actions, handoff, missing, passed }) => [
+        total,
+        records,
+        actions,
+        handoff,
+        missing,
+        passed,
+      ],
+    );
+  assert.deepEqual(scores(false), [
+    [106, 106, 103, 105, 1, 102],
+    [106, 106, 106, 103, 3, 103],
+  ]);
+  assert.deepEqual(scores(true), [
+    [122, 121, 118, 120, 2, 117],
+    [122, 122, 122, 119, 3, 119],
+  ]);
+  const csv = caseExport(all, "https://example.org");
+  const row = csv.find((r) => r[0] === "JDG-03")!;
+  assert.equal(
+    row[csv[0].indexOf("Astra records by round")],
+    "Pass | Pass | Fail",
+  );
+  assert.equal(
+    row[csv[0].indexOf("Astra handoff by round")],
+    "Pass | Pass | Missing",
+  );
+  assert.equal(stageProfile(selectCases(all, 8, "").cases)[1].passed, 26);
 });
