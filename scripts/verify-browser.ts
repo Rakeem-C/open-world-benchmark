@@ -996,7 +996,7 @@ try {
   );
   const kit = await page.request.get(base + "/open-world-operator.zip");
   assert.ok(kit.ok() && (await kit.body()).subarray(0, 2).toString() === "PK");
-  const input = page.locator(".oc-slots input").first();
+  const input = page.locator(".oc-slots input[type=file]").first();
   assert.equal(
     await page
       .getByRole("link", { name: "Try the dispatch suite" })
@@ -1240,13 +1240,13 @@ try {
       );
     }
     await page
-      .locator(".oc-slots input")
+      .locator(".oc-slots input[type=file]")
       .last()
       .setInputFiles(process.env.VERIFY_REPORT);
     await page.getByText("The same run is loaded twice.").waitFor();
     if (suite === queue && process.env.VERIFY_OLD_QUEUE) {
       await page
-        .locator(".oc-slots input")
+        .locator(".oc-slots input[type=file]")
         .last()
         .setInputFiles(process.env.VERIFY_OLD_QUEUE);
       await page.getByText(/These runs use different suites/).waitFor();
@@ -1267,7 +1267,7 @@ try {
         { timeoutMs: file.execution.timeoutMs === 1 ? 2 : 1 },
       ]) {
         await page
-          .locator(".oc-slots input")
+          .locator(".oc-slots input[type=file]")
           .last()
           .setInputFiles({
             name: "mismatch.json",
@@ -1296,7 +1296,7 @@ try {
   if (process.env.VERIFY_RECOVERY) {
     await input.setInputFiles(process.env.VERIFY_RECOVERY);
     await page.getByText(/These runs use different suites/).waitFor();
-    await page.locator(".oc-slots input").last().setInputFiles([]);
+    await page.locator(".oc-slots input[type=file]").last().setInputFiles([]);
     await page.locator(".oc-row").first().waitFor();
     await page.getByText("Inspect 6 cases", { exact: true }).first().click();
     assert.equal(await page.locator(".oc-case").count(), 6);
@@ -1317,7 +1317,7 @@ try {
       .getAttribute("href"),
     "/crm-offline.json",
   );
-  const right = page.locator(".oc-slots input").last();
+  const right = page.locator(".oc-slots input[type=file]").last();
   await right.setInputFiles({
     name: "control.json",
     mimeType: "application/json",
