@@ -267,3 +267,55 @@
   font-size: 13px;
   padding-top: 3px;
 }
+
+.field-probe {
+  background: #f5f9f7;
+  border: 1px solid #d2e2da;
+  border-radius: 12px;
+  padding: clamp(15px, 3vw, 26px);
+  margin: 20px 0;
+  scroll-margin-top: 112px;
+}
+.takeover .field-probe h3 {
+  margin: 8px 0;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+.takeover .field-probe th:first-child {
+  width: 42%;
+}
+.takeover .field-probe th,
+.takeover .field-probe td {
+  overflow-wrap: anywhere;
+}
+.takeover .field-probe p {
+  max-width: 78ch;
+}
+.takeover .field-probe details {
+  margin: 12px 0 18px;
+}
+.field-probe summary {
+  color: #075341;
+  cursor: pointer;
+  font-weight: 650;
+}
+.field-probe select {
+  color: #123f33;
+  padding: 9px 17px 9px 8px;
+  border: 1px solid #b2cbbf;
+  border-radius: 7px;
+  background: white;
+}
+.field-probe a {
+  display: inline-block;
+  color: #075341;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.takeover .field-probe table {
+  width: 100%;
+  white-space: normal;
+  table-layout: fixed;
+}

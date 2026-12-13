@@ -150,6 +150,17 @@ syncBuiltinESMExports();
       assert.equal(row.finishRecorded, mode === "unfinished");
       assert(!("verdict" in row));
     }
+    for (const [id, limit] of [
+      ["DSK-01", 420000],
+      ["REG-07", 600000],
+    ] as const) {
+      const route = invoke("submit", "--case", id);
+      assert.equal(route.status, 0, route.stderr);
+      const out = JSON.parse(route.stdout);
+      assert.equal(out.results[0].id, id);
+      assert.equal(out.execution.timeoutMs, limit);
+      assert.doesNotMatch(route.stdout + route.stderr, /Model-generated text/);
+    }
     const shape = invoke("shape", "--field", "--case", "FLD-01");
     assert.equal(shape.status, 0, shape.stderr);
     const trace = JSON.parse(shape.stdout);

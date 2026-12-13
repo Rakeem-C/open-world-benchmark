@@ -838,6 +838,9 @@ try {
   const runs = recoveryStudy(
     await (await page.request.get(base + "/crm-recovery.json")).json(),
   );
+  const catalogue = page.locator("details.fw-catalogue");
+  if (!(await catalogue.evaluate((e) => (e as HTMLDetailsElement).open)))
+    await catalogue.locator("summary").click();
   await page.getByRole("link", { name: "View recovery trials" }).click();
   for (const [i, row] of runs[0].rows.entries()) {
     await recoveryPanel

@@ -28,6 +28,20 @@ $files+=@('src/operations/handoff.ts','tests/handoff-controls.test.ts','scripts/
 $files+=@('src/operations/handoff-study.ts','public/crm-handoff-trials.json','tests/handoff-study.test.ts')
 $files+=@('src/operations/shift.ts','tests/shift.test.ts')
 $files+=@('src/operations/shift-study.ts','public/crm-shift-trials.json','tests/shift-study.test.ts')
+# Include the frozen field, dispatch and diagnostic materials. Leave out any local model data.
+$files+=@('docs/field-operations.md','docs/route-recovery.md','docs/regional-dispatch.md','public/crm-field-plan.json','public/crm-desk-plan.json')
+$files+=@('public/crm-region-plan.json','public/crm-field-controls.json','public/crm-field-trials.json','public/crm-desk-trials.json','public/crm-region-trials.json')
+$files+=@('public/crm-shift-diagnostics.json','public/crm-run-times.json','public/crm-dispatch-repeat-plan.json','public/crm-dispatch-2.json','public/crm-dispatch-3.json')
+$files+=@('public/crm-workflow-trials.csv','public/crm-dispatch-rounds.csv','scripts/audit-field.ts','scripts/pack-trials.ts','scripts/verify-workflows.ts')
+$files+=@('scripts/prepare-shift-probe.mjs','scripts/shift-diagnostic.mjs.txt','src/operations/desk.ts','src/operations/desk-checks.ts','src/operations/desk-routing.ts')
+$files+=@('src/operations/desk-study.ts','src/operations/region-routing.ts','src/operations/call-study.ts','src/operations/shift-interruptions.ts','src/operations/trial-evidence.ts')
+$files+=@('src/operations/field-audit.ts','src/operations/field.ts','src/operations/field-contract.ts','src/operations/field-dispatch.ts','src/operations/field-leads.ts')
+$files+=@('src/operations/field-metrics.ts','src/operations/field-renewal.ts','src/operations/field-rollout.ts','src/operations/field-study.ts','src/operations/dispatch-value.ts')
+$files+=@('src/operations/workflow-window.ts','src/operations/workflow-evidence.ts','src/operations/trial-cases.ts','src/operations/dispatch-repeats.ts','tests/desk.test.ts')
+$files+=@('tests/desk-routing.test.ts','tests/region.test.ts','tests/region-routing.test.ts','tests/field.test.ts','tests/field-dispatch.test.ts')
+$files+=@('tests/field-leads.test.ts','tests/field-renewal.test.ts','tests/field-rollout.test.ts','tests/shift-interruptions.test.ts','tests/call-study.test.ts')
+$files+=@('tests/workflow-evidence.test.ts','tests/dispatch-repeats.test.ts')
+if(($files|Sort-Object -Unique).Count -ne $files.Count){throw 'Duplicate kit entry'}
 Add-Type -AssemblyName System.IO.Compression
 $public=New-Item -ItemType Directory -Path (Join-Path $root 'public') -Force
 $target=Join-Path $public.FullName 'open-world-operator.zip'

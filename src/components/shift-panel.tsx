@@ -1,4 +1,6 @@
 "use client";
+import type { callStudy } from "../operations/call-study";
+import { CallDiagnostics } from "./call-diagnostics";
 import { useRef, useState } from "react";
 import {
   InterruptionReplay,
@@ -43,10 +45,12 @@ function BranchReport({ summary }: { summary: string }) {
 }
 export function ShiftPanel({
   models,
+  diagnostics,
   interruptions,
   interruptedDeals,
 }: {
   models: Study;
+  diagnostics: ReturnType<typeof callStudy>;
   interruptions: InterruptionRuns;
   interruptedDeals: Record<string, string>;
 }) {
@@ -160,9 +164,9 @@ export function ShiftPanel({
       <p>
         The simulator rejected one call immediately before a valid final report
         in each flagged attempt. Rejected calls consume budget and leave records
-        unchanged. The simulator discards invalid input, so the cause is
-        unknown.
+        unchanged.
       </p>
+      <CallDiagnostics results={diagnostics} />
       {interruptions && (
         <InterruptionReplay
           runs={interruptions}

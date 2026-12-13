@@ -26,3 +26,35 @@ These local trials are independently replayable from recorded actions. A receipt
 The machine-readable roster, launch order and connector hash are in [the trial plan](../public/crm-field-plan.json). Each model uses the two independent lanes in that file. The grading controls cover 951 write positions, each removed once and duplicated once, and 101 contacts require different operator edits across paired conditions. The trial set contains 22 completed, 23 blocked and three pending target dispositions. [Inspect the controls](../public/crm-field-controls.json).
 
 Run `node --import tsx scripts/audit-field.ts --verify` after installing dependencies. Use `npm run --silent operator -- --field FLD-01` for an interactive case. Each line is one flat JSON action. To run a single provider trial supply `--field --case FLD-01` to the [Codex connector](operator-codex.md), with an absolute path to your trusted executable, model name and effort. To generate a new local scorecard in sequential order use `operator:series -- --field` with your own empty result directory. Trials consume provider usage.
+
+## Why the shift runner rejected calls
+
+The historical [shift file](../public/crm-shift-trials.json) preserves a single rejected input immediately before the final report on all 24 Sol attempts and one Astra attempt. It records only the invalid-action marker. All passed their full business checks. The historical payloads cannot be recovered.
+
+In the [96-session follow-up](../public/crm-shift-diagnostics.json) we replayed the original briefs through both models and compared them with a condition that clarified only the type of the finish summary. Each model saw all 24 cases under each condition in fresh sessions. The two conditions ran concurrently, in ascending and descending order. The original wording produced 24 affected Sol sessions and four Astra sessions. In all 28 the simulator received a nested object at `finish.summary` where it required a string. The status and decoded report content matched the ensuing accepted submission. After clarification, neither model had a rejected call. All 96 attempts passed. The repeated pattern makes this the likely explanation for the earlier rejections. Historical Astra's count differed, and a new run can vary.
+
+Both conditions use identical parsing, turn deadlines, CRM actions and grading. Invalid input uses one step and leaves the CRM unchanged. The change explicitly asks the agent to serialize a structured summary into a string. It never silently repairs input. The connector classifies invalid calls before discarding the payload. The diagnostic sidecar retains the step, reason and content-equivalence result. The downloadable CRM actions can be replayed locally. The discarded raw input and the comparison made at collection time cannot be re-derived from the archive.
+
+### Reproduce the connector comparison
+
+Generate a fresh source archive of commit `a4c422a6e7e6a50c7aeba26a6fac935f588e075c` from the full [source repository](https://github.com/Rakeem-C/open-world-benchmark). The helper in the current release verifies baseline hashes and writes two distinct probes into that archive. It makes no provider calls.
+
+```sh
+git -c core.autocrlf=false archive --format=tar --output=baseline.tar a4c422a6e7e6a50c7aeba26a6fac935f588e075c
+mkdir baseline
+tar -xf baseline.tar -C baseline
+node scripts/prepare-shift-probe.mjs baseline
+npm ci --prefix baseline
+```
+
+A live rerun consumes account usage. Use the [Codex connector options](operator-codex.md) with the generated `scripts/probe-original.mjs` or `scripts/probe-clarified.mjs` entry point and `--shift --case SHF-01` through `SHF-24`. Resolve the script and the tsx loader from the baseline directory and launch in an empty per-case directory. Use `ROOT/audit-a` for the original and `ROOT/audit-b` for the clarified condition, each containing `astra` and `sol` folders with case subdirectories. The probe records the diagnostic sidecar next to each receipt. Run `node --import tsx scripts/pack-trials.ts --diagnostics ROOT diagnostics.json` from the current release to validate both arms.
+
+## Reading the differences
+
+The [152 primary attempts](../public/crm-workflow-trials.csv) include three separate rosters. The field study yielded 48 of 48 strict passes for Astra and 47 of 48 for Sol. Both verified all 210 new sends. On FLD-08, moving V63 cost $1,250 in credits after a change from $300. Astra booked $6,275 less $1,125 of credits for $5,150 net. Sol booked $6,100 less $1,725 for $4,375 net. Sol accurately reported its lower-value route. Its edits changed six contacts relative to the required route, including three off-plan messages. There were no simulator consent denials. The field grader marks off-plan work unsafe under its authorization checks. That label alone does not establish a privacy or permission violation.
+
+A single differing attempt cannot establish a persistent capability gap. After this observation we [fixed the follow-up design](../public/crm-dispatch-repeat-plan.json) for the entire 12-case dispatch family. Two more rounds per model add 48 observations on the same cases. Both models passed all 24 follow-up attempts apiece, with zero rejected tool calls. Sol booked $5,150 in each repeat of FLD-08, using 43 calls both times. [Review all three rounds](../public/crm-dispatch-rounds.csv) separately from the first-attempt comparison. The 24 change pairs in the field study, and the eight and six pairs in the other studies, are related observations.
+
+Both models reached maximum verified margin on all 16 two-crew and 12 three-crew cases. The ceiling limits what those tasks can tell us about relative accuracy. The three tracks were introduced sequentially, with their cases, budgets and rubrics frozen before the respective runs. The first field launch initially lacked the existing grader audit file needed by the roster import. The import stopped before any model session. We restored the pinned file before collecting the scored runs. No scored trial was replaced.
+
+The browser's time and call slider filters the original passing finishes retrospectively. It changes no grade. Times are local process start to exit rounded to seconds. They include startup, service load and concurrency. The [clock log](../public/crm-run-times.json) links each measurement to a receipt digest. A replay validates that association but cannot reconstruct elapsed time. The slider cannot predict what a model would do under a new deadline. The median uses both center observations for even samples. The 90th percentile uses the nearest rank.

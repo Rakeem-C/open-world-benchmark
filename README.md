@@ -2,6 +2,20 @@
 
 Open World Bench evaluates whether agents can carry out CRM workflows from the operator’s request through the resulting records, customer communications and final report. The separate engineering track measures changes to the software itself.
 
+## Expanded CRM workflow trials
+
+Start with the [comparison](https://open-world-benchmark.vercel.app/), the [case where the routes differed](https://open-world-benchmark.vercel.app/workflows#FLD-08) or the [downloadable first attempts](public/crm-workflow-trials.csv).
+
+| Suite | What changes in the CRM | Astra | Sol |
+| --- | --- | ---: | ---: |
+| [Field operations](docs/field-operations.md) | Dispatch, renewal funding, missed leads and multi-site rollout | 48/48 | 47/48 |
+| [Two-crew recovery](docs/route-recovery.md) | A reservation or permission changes after release | 16/16 | 16/16 |
+| [Regional dispatch](docs/regional-dispatch.md) | Twenty sites compete for three crews with two confirmed visits | 12/12 | 12/12 |
+
+Each column counts complete first-attempt passes including justified stops. Both models ran at medium reasoning effort. Only one dispatch decision differed. The [follow-up](public/crm-dispatch-rounds.csv) tests consistency on the same cases. The [shift diagnostic](docs/field-operations.md#why-the-shift-runner-rejected-calls) separately examines the rejected finish calls. None of the follow-up attempts changes a primary score.
+
+Install dependencies with `npm ci` and run `npm run --silent operator:verify-workflows` to replay all 296 new sessions locally. This command has no model dependency. [Run your own operator](docs/operator-codex.md#launch-and-verify-the-expanded-workflow-studies) for a separate test. The commercial terms, recipients and effects in these studies are synthetic.
+
 ## CRM operations
 
 The comparison covers 112 public CRM scenarios including a core set of 50 across seven workflow groups with complete, incomplete and unsafe examples. The [full model trial file](public/crm-workflows.json) records the simulated actions and judgments, including the [original six handoffs](public/crm-study.json). The [operator kit](operator-kit/README.md) explains the JSON tool protocol, full-suite pilot and scorecard. Run it from this repository or use the [standalone ZIP](public/open-world-operator.zip). Rebuild the ZIP using PowerShell 7 with scripts/package-operator.ps1 after changing any bundled file.
@@ -37,6 +51,7 @@ npm run typecheck
 npm run build
 npm start -- --port 3100
 node --import tsx scripts/verify-browser.ts   # requires @playwright/test + a running server
+node --import tsx scripts/verify-field-browser.ts  # set VERIFY_BASE_URL to the same local origin
 ```
 
 ## Layout

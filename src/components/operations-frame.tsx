@@ -14,7 +14,7 @@ const links = [
 ];
 export function OperationsFrame({ children }: { children: React.ReactNode }) {
   const path = usePathname();
-  const operator = path === "/";
+  const operator = path === "/" || path === "/workflows";
   return (
     <>
       <header className="ops-top">

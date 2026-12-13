@@ -6,3 +6,7 @@ scripts/linux-probe-driver.py text eol=lf
 src/runner/linux-driver.ts text eol=lf
 
 scripts/recovery-control.mjs text eol=lf
+
+# Keep receipt digests and generated downloads stable on Windows.
+public/crm-*.json text eol=lf
+public/crm-*.csv text eol=lf

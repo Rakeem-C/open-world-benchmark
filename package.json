@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "operator:verify-workflows": "tsx scripts/verify-workflows.ts",
     "operator:verify-offline": "tsx scripts/verify-offline.ts",
     "operator:verify-queue": "tsx scripts/verify-queue.ts",
     "operator:verify-dispatch": "tsx scripts/verify-dispatch.ts",

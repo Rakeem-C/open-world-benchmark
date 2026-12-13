@@ -1,0 +1,244 @@
+.ww {
+  background: #fff;
+  border: 1px solid #d9e5de;
+  border-radius: 18px;
+  margin: 0 0 48px;
+  padding: clamp(22px, 2.4vw, 34px);
+  font-variant-numeric: tabular-nums;
+  scroll-margin-top: 110px;
+}
+.ww h2 {
+  font:
+    750 clamp(22px, 2vw, 29px)/1.22 Manrope,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.042em;
+  margin: 8px 0 2px;
+}
+.ww-heading,
+.ww-pickers,
+.ww-cap,
+.ww-axis,
+.ww-y {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.ww-pickers select {
+  min-height: 42px;
+  max-width: 100%;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #c6d7cd;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #244437;
+  padding: 0 8px;
+}
+.ww-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.63fr) minmax(270px, 1fr);
+  gap: clamp(30px, 4vw, 70px);
+  margin: 26px 0 16px;
+}
+.ww-plot,
+.ww-metrics {
+  min-width: 0;
+}
+.ww-cap {
+  font-size: 14px;
+  font-weight: 650;
+  margin-bottom: 17px;
+}
+.ww-cap button {
+  min-height: 30px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #eff6f1;
+  border: 0;
+  color: #056347;
+}
+.ww-cap button:disabled {
+  color: #516960;
+  cursor: default;
+  background: transparent;
+}
+.ww-chart {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 18px;
+}
+.ww svg {
+  width: 100%;
+  height: 142px;
+  display: block;
+  overflow: visible;
+}
+.ww-y,
+.ww-axis {
+  font-size: 12px;
+  color: #526e60;
+  line-height: 1;
+}
+.ww-y {
+  flex-direction: column;
+  align-items: end;
+  flex-wrap: nowrap;
+  gap: 0;
+  height: 152px;
+  margin-top: -5px;
+}
+.ww-y b {
+  font-weight: 500;
+}
+.ww-axis {
+  margin-top: 0;
+}
+.ww input[type="range"] {
+  padding: 0;
+  margin: 0 -7px;
+  width: calc(100% + 14px);
+  height: 30px;
+  cursor: ew-resize;
+  display: block;
+  accent-color: #0b5d48;
+}
+.ww-metrics {
+  background: #f4f8f5;
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.ww-metrics table {
+  width: 100%;
+  table-layout: fixed;
+  white-space: normal;
+}
+.ww-metrics th,
+.ww-metrics td {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #d7e5dc;
+  color: #234137;
+  text-align: right;
+  padding: 7px 0;
+  font-size: 13px;
+  line-height: 1.36;
+}
+.ww-metrics th:first-child {
+  text-align: left;
+  width: 39%;
+}
+.ww-metrics tbody th {
+  font-weight: 500;
+}
+.ww-metrics tbody td {
+  font-weight: 650;
+}
+.ww-metrics strong {
+  color: var(--mark);
+  font-size: 23px;
+  letter-spacing: -0.04em;
+}
+.ww-metrics thead th {
+  font-size: 14px;
+  font-weight: 650;
+}
+.ww-metrics thead i {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+  width: 21px;
+  border-top: 3px solid var(--mark);
+}
+.ww-metrics thead th.fw-m1 i {
+  border-top-style: dashed;
+}
+@media (max-width: 400px) {
+  .ww-metrics th,
+  .ww-metrics td,
+  .ww-metrics thead th {
+    font-size: 11.5px;
+  }
+  .ww-metrics strong {
+    font-size: 19px;
+  }
+  .ww-metrics th:first-child {
+    width: 35%;
+  }
+  .ww-metrics thead i {
+    width: 15px;
+    margin-right: 4px;
+  }
+}
+.ww-metrics p,
+.ww .ww-note {
+  margin: 12px 0 0;
+  line-height: 1.54;
+  font-size: 13px;
+  color: #435d52;
+}
+.ww .ww-note {
+  max-width: none;
+}
+@media (max-width: 830px) {
+  .ww-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .ww-heading {
+    gap: 14px;
+  }
+  .ww-pickers {
+    gap: 10px;
+  }
+  .ww-pickers select {
+    font-size: 14px;
+  }
+  .ww-metrics {
+    padding: 16px 18px;
+  }
+}
+@media (max-width: 585px) {
+  .ww {
+    padding: 17px;
+    margin-bottom: 34px;
+  }
+  .ww-pickers {
+    width: 100%;
+  }
+  .ww-pickers select,
+  .ww-pickers .fw-controls {
+    width: 100%;
+  }
+  .ww-pickers button {
+    flex: 1;
+  }
+  .ww input[type="range"] {
+    height: 40px;
+  }
+  .ww-grid {
+    margin-top: 18px;
+  }
+  .ww-chart {
+    gap: 10px;
+  }
+}
+@media (max-width: 365px) {
+  .ww {
+    padding: 14px;
+  }
+  .ww-metrics {
+    padding: 12px;
+  }
+  .ww-cap {
+    font-size: 12px;
+  }
+}
+
+.ww-metrics tbody tr:last-child th,
+.ww-metrics tbody tr:last-child td {
+  border-bottom: none;
+}

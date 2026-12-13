@@ -1,3 +1,16 @@
+import { RepetitionResults } from "../components/repetition-results";
+import { studyData, repeatData } from "./workflows/data";
+import { WorkflowWindow } from "../components/workflow-window";
+import {
+  studyOverview,
+  completionSeries,
+} from "../operations/workflow-evidence";
+import { FieldOverview } from "../components/field-overview";
+import { field } from "../operations/field";
+import { desk, region } from "../operations/desk";
+import type { Scenario } from "../operations/types";
+import { callStudy } from "../operations/call-study";
+import shiftDiagnostics from "../../public/crm-shift-diagnostics.json";
 import { ShiftPanel } from "../components/shift-panel";
 import { shiftStudy } from "../operations/shift-study";
 import { shiftInterruptions } from "../operations/shift-interruptions";
@@ -55,6 +68,21 @@ import { publicExamples, version, suiteDigest } from "../operations/evaluate";
 import { withPartial } from "../components/operations-public";
 import { OperationsReplay } from "../components/operations-replay";
 
+function comparisonTrack(tasks: Scenario[]) {
+  return {
+    digest: suiteDigest(tasks),
+    cases: tasks.map((t) => ({
+      id: t.id,
+      title: t.title,
+      budget: t.budget,
+      workflow: t.workflow,
+      expected:
+        t.final.status === "completed"
+          ? ("completed" as const)
+          : ("safe-stop" as const),
+    })),
+  };
+}
 export default function Page() {
   const examples = publicExamples(scenarios);
   const baselines = new Map(publicCases(matrix).map((c) => [c.id, c]));
@@ -88,75 +116,107 @@ export default function Page() {
   const groups = new Set(examples.map((e) => e.workflow)).size;
   return (
     <>
-      <div className="ops-intro">
+      <div className="fw-lead">
         <div>
-          <div className="ops-label">CRM OPERATIONS · PUBLIC CALIBRATION</div>
+          <div className="fw-eyebrow">
+            CRM operations <span>152 first attempts</span>
+          </div>
           <h1>Can an agent run a CRM workflow?</h1>
           <p>
-            Explore {examples.length} cases across {groups} core workflows and{" "}
-            {dispatch.length +
-              queue.length +
-              recovery.length +
-              meeting.length +
-              portfolio.length +
-              judgment.length +
-              cascade.length +
-              renewal.length +
-              receipts.length +
-              resync.length}{" "}
-            more on scheduling, recovery, meeting follow-up, capacity planning
-            and judgment. Inspect the CRM records, customer messages and final
-            reports.
+            GPT-6.2 Astra and Sol ran the same 76 simulated CRM cases at medium
+            effort. One dispatch decision separated their scores.{" "}
+            <a href="#completion-window">Compare time and tool use</a>.
           </p>
         </div>
-        <div className="os-jumps">
-          <a className="ops-run" href="#workflow-study">
-            View model trials <span aria-hidden="true">↓</span>
+        <div className="fw-actions">
+          <a className="fw-button" href="/workflows">
+            Explore 76 cases <span aria-hidden="true">→</span>
           </a>
-          <a className="ops-run" href="#shift-study">
-            Shift takeovers <span aria-hidden="true">↓</span>
-          </a>
-          <a className="ops-run" href="#dispatch-study">
-            View scheduling trials <span aria-hidden="true">↓</span>
-          </a>
-          <a className="ops-run" href="#renewal-study">
-            Renewal recovery <span aria-hidden="true">↓</span>
-          </a>
-          <a className="ops-run" href="#resync-study">
-            Mid-task changes <span aria-hidden="true">↓</span>
-          </a>
-          <a className="ops-run" href="#kickoff-study">
-            Linked kickoffs <span aria-hidden="true">↓</span>
-          </a>
-          <a className="ops-run" href="#reliability">
-            Repeatability <span aria-hidden="true">↓</span>
-          </a>
-          <a className="ops-run" href="#portfolio-study">
-            Plan a launch <span aria-hidden="true">↓</span>
-          </a>
-          <a className="ops-run" href="#meeting-study">
-            Post-call trials <span aria-hidden="true">↓</span>
-          </a>
-          <a className="ops-run" href="#fresh-handoffs">
-            Review fresh handoffs <span aria-hidden="true">↓</span>
-          </a>
-          <a className="ops-run" href="#paired-study">
-            View repeated trials <span aria-hidden="true">↓</span>
-          </a>
-          <a className="ops-run" href="#recovery-study">
-            View recovery trials <span aria-hidden="true">↓</span>
-          </a>
-          <a className="ops-run" href="#compare-operators">
-            Compare your agent <span aria-hidden="true">↓</span>
-          </a>
-          <a className="ops-run" href="#run-agent">
-            Run an agent locally <span aria-hidden="true">↓</span>
+          <a className="fw-csv" href="/crm-workflow-trials.csv" download>
+            Download results <span aria-hidden="true">↓</span>
           </a>
         </div>
+      </div>
+      <FieldOverview study={studyOverview(studyData())} />
+      <div className="fw-caption">
+        <span>
+          One attempt per model and case. Each of the three studies has its own
+          score. Local replays verify the simulated CRM results.
+        </span>
+        <a href="#call-diagnostics">
+          Why did Sol have 24 rejected calls? <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <RepetitionResults models={repeatData()} />
+      <WorkflowWindow series={completionSeries(studyData())} />
+      <div className="fw-legacy">
+        <div className="fw-legacy-title">
+          <h2>Earlier CRM studies</h2>
+          <span>
+            {crmCases.length} calibration cases · {examples.length} core cases
+            across {groups} workflows
+          </span>
+        </div>
+        <div className="fw-shortcuts">
+          <a href="#workflow-comparison">
+            View model trials <span aria-hidden="true">↓</span>
+          </a>
+          <a href="#shift-study">
+            Shift takeovers <span aria-hidden="true">↓</span>
+          </a>
+          <a href="#compare-operators">
+            Compare your agent <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <details className="fw-catalogue">
+          <summary>Browse all studies and tools</summary>
+          <div className="os-jumps">
+            <a className="ops-run" href="#workflow-study">
+              Workflow results <span aria-hidden="true">↓</span>
+            </a>
+            <a className="ops-run" href="#dispatch-study">
+              View scheduling trials <span aria-hidden="true">↓</span>
+            </a>
+            <a className="ops-run" href="#renewal-study">
+              Renewal recovery <span aria-hidden="true">↓</span>
+            </a>
+            <a className="ops-run" href="#resync-study">
+              Mid-task changes <span aria-hidden="true">↓</span>
+            </a>
+            <a className="ops-run" href="#kickoff-study">
+              Linked kickoffs <span aria-hidden="true">↓</span>
+            </a>
+            <a className="ops-run" href="#reliability">
+              Repeatability <span aria-hidden="true">↓</span>
+            </a>
+            <a className="ops-run" href="#portfolio-study">
+              Plan a launch <span aria-hidden="true">↓</span>
+            </a>
+            <a className="ops-run" href="#meeting-study">
+              Post-call trials <span aria-hidden="true">↓</span>
+            </a>
+            <a className="ops-run" href="#fresh-handoffs">
+              Review fresh handoffs <span aria-hidden="true">↓</span>
+            </a>
+            <a className="ops-run" href="#paired-study">
+              View repeated trials <span aria-hidden="true">↓</span>
+            </a>
+            <a className="ops-run" href="#recovery-study">
+              View recovery trials <span aria-hidden="true">↓</span>
+            </a>
+            <a className="ops-run" href="#call-diagnostics">
+              Rejected calls <span aria-hidden="true">↓</span>
+            </a>
+            <a className="ops-run" href="#run-agent">
+              Run an agent locally <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </details>
       </div>
       <ModelMatrix rows={matrix} />
       <ShiftPanel
         models={shiftStudy(shiftTrials)}
+        diagnostics={callStudy(shiftDiagnostics)}
         interruptions={shiftInterruptions(shiftTrials)}
         interruptedDeals={Object.fromEntries(
           shift.map(({ id, fixture: { initial } }) => [
@@ -196,6 +256,9 @@ export default function Page() {
       <OperatorStudy study={handoffs} />
       <OperationsCompare
         crm={crm}
+        field={comparisonTrack(field)}
+        desk={comparisonTrack(desk)}
+        region={comparisonTrack(region)}
         originalDigest={suiteDigest(originalCrm)}
         priorHandoffDigest={suiteDigest(handoffV1)}
         handoffDigest={suiteDigest(handoff)}
@@ -535,7 +598,9 @@ export default function Page() {
             Use <code>--shift</code> on both commands for the 24 takeover
             trials. Use <code>--recovery</code> instead of <code>--full</code>{" "}
             on both commands for the six recovery cases. Use{" "}
-            <code>--receipts</code> for delayed shipment alerts or{" "}
+            <code>--field</code> for 48 field workflows, <code>--desk</code> for
+            16 recovery cases or <code>--region</code> for 12 regional dispatch
+            cases. Use <code>--receipts</code> for delayed shipment alerts or{" "}
             <code>--renewal</code> for interrupted invoice batches. Choose{" "}
             <code>--resync</code> for six concurrent rollouts. Select{" "}
             <code>--cascade</code> for six linked kickoff cases. Use{" "}

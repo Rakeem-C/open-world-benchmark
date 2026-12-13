@@ -158,6 +158,9 @@ function CompareFirst({ cases, card }: { cases: CrmReference[]; card: Card }) {
 }
 export function OperationsCompare({
   crm,
+  field,
+  desk,
+  region,
   receipts,
   originalDigest,
   priorHandoffDigest,
@@ -186,6 +189,9 @@ export function OperationsCompare({
   screenedDigest: string;
   receipts: { digest: string; cases: CrmReference[] };
   crm: { digest: string; cases: CrmReference[] };
+  field: { digest: string; cases: CaseInfo[] };
+  desk: { digest: string; cases: CaseInfo[] };
+  region: { digest: string; cases: CaseInfo[] };
   version: string;
   digest: string;
   starterDigest?: string;
@@ -252,6 +258,9 @@ export function OperationsCompare({
         );
       const suite = [
         ...comparable,
+        field,
+        desk,
+        region,
         restart,
         dispatch,
         { ...queue, digest: queueArchive },
@@ -311,7 +320,11 @@ export function OperationsCompare({
         time limits and attempt counts.{" "}
         <a href="#crm-run">Run all {crm.cases.length} CRM cases</a> to compare
         first attempts with the public trials.{" "}
-        <a href="#dispatch">Try the dispatch suite</a>.
+        <a href="#dispatch">Try the dispatch suite</a> for scheduling. For
+        longer shifts use <code>--field</code>, <code>--desk</code> or{" "}
+        <code>--region</code>. The two route studies count only optimal passes
+        here. Record, action and handoff checks evaluate the chosen route.{" "}
+        <a href="/workflows#DSK-01">Explore the margin study</a>.
       </p>
       <details className="oc-method" id="shift-takeover">
         <summary>Can a new operator finish an interrupted rollout?</summary>
@@ -370,6 +383,11 @@ export function OperationsCompare({
                   {slot.card.suiteDigest === handoffDigest &&
                     "Stricter handoff · "}
                   {slot.card.suiteDigest === crm.digest && "All CRM · "}
+                  {slot.card.suiteDigest === field.digest &&
+                    "Field operations · "}
+                  {slot.card.suiteDigest === desk.digest && "Route recovery · "}
+                  {slot.card.suiteDigest === region.digest &&
+                    "Regional dispatch · "}
                   {slot.card.suiteDigest === receipts.digest &&
                     "Shipment alerts · "}
                   {slot.card.suiteDigest === archived.digest &&
