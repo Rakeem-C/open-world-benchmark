@@ -1,3 +1,6 @@
+import { cascade } from "../operations/cascade";
+import { cascadeStudy } from "../operations/cascade-study";
+import cascadeData from "../../public/crm-cascade.json";
 import { judgmentRounds, reliability } from "../operations/judgment-repeats";
 import additional from "../../public/crm-judgment-repeats.json";
 import { judgment } from "../operations/judgment";
@@ -23,6 +26,7 @@ const plan = [
   ...meeting,
   ...portfolio,
   ...judgment,
+  ...cascade,
 ];
 const targets = new Map(
   byWriteCount(plan).flatMap((b) => b.cases.map((c) => [c.id, c] as const)),
@@ -62,6 +66,7 @@ import queueData from "../../public/crm-queue.json";
 import dispatchData from "../../public/crm-dispatch.json";
 import recoveryData from "../../public/crm-recovery.json";
 
+export const cascadeResults = cascadeStudy(cascadeData);
 export const rounds = judgmentRounds(judgmentData, additional);
 export const judgmentResults = rounds[0];
 export const portfolioResults = portfolioStudy(portfolioData);
@@ -249,6 +254,7 @@ function buildMatrix() {
         meetingResults[i].identity.model,
         portfolioResults[i].identity.model,
         judgmentResults[i].identity.model,
+        cascadeResults[i].identity.model,
       ].some((m) => m !== id)
     )
       throw Error("Mismatched model order");
@@ -348,6 +354,15 @@ function buildMatrix() {
         .slice(1)
         .flatMap((r, k) => r[i].rows.map((a) => ({ ...a, repeat: k + 2 }))),
     ),
+  );
+  add(
+    "Linked kickoff scheduling",
+    "Scheduling",
+    "Public · 3 pairs × 2 versions",
+    "kickoff-study",
+    "Keep existing clients booked and compare the total value of feasible new contracts. Move the fewest clients when competing schedules tie.",
+    "crm-cascade",
+    cascadeResults.map((m) => m.rows),
   );
   for (const workflow of new Set(
     published.models[0].rows.map((r) => r.workflow),

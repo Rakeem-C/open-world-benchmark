@@ -1,3 +1,5 @@
+import { cascade } from "../src/operations/cascade";
+import { cascadeStudy } from "../src/operations/cascade-study";
 import { judgment } from "../src/operations/judgment";
 import {
   judgmentRounds,
@@ -85,9 +87,9 @@ try {
   );
   const targetValues = () =>
     decision.locator(".cm-targets td").allTextContents();
-  assert.deepEqual(await targetValues(), ["25/27", "27/27", "19/20", "20/20"]);
+  assert.deepEqual(await targetValues(), ["27/29", "29/29", "23/24", "24/24"]);
   await selectGroup("All public runs");
-  assert.deepEqual(await targetValues(), ["54/56", "56/56", "34/36", "36/36"]);
+  assert.deepEqual(await targetValues(), ["56/58", "58/58", "38/40", "40/40"]);
   await selectGroup("4+ writes");
   checks.push(
     "Execution and stop rates match the public reference plans in both bands",
@@ -160,7 +162,7 @@ try {
   )
     .trim()
     .split(/\r?\n/);
-  assert.equal(lines.length, 35);
+  assert.equal(lines.length, 37);
   assert.ok(lines[0].includes("Attempt review"));
   for (const [j, row] of matrix.entries())
     for (const f of row.failures)
@@ -181,9 +183,49 @@ try {
     style: "header{position:static!important}",
   });
   checks.push(
-    "All 17 workflow groups match source results and all 34 CSV rows download",
+    "All 18 workflow groups match source results and all 36 CSV rows download",
   );
 
+  const kickoff = page.locator("#kickoff-study");
+  const kc = cascadeStudy(
+    await (await page.request.get(base + "/crm-cascade.json")).json(),
+  );
+  const choicesK = kickoff.locator(".cas-nav button"),
+    versionsK = kickoff.locator(".cas-switch button");
+  for (const [j, r] of kc[0].rows.entries()) {
+    await choicesK.nth(Math.floor(j / 2)).click();
+    await versionsK.nth(j % 2).click();
+    assert.deepEqual(await kickoff.locator("tbody td").allTextContents(), [
+      ...r.before,
+      ...r.target,
+      ...kc.flatMap((m) => m.rows[j].actual),
+    ]);
+    assert.ok((await kickoff.innerText()).includes(r.expected));
+    await kickoff
+      .getByText("Review the request and account evidence", { exact: true })
+      .click();
+    assert.ok((await kickoff.innerText()).includes(r.request));
+    for (const [i, m] of kc.entries()) {
+      const card = kickoff.locator("article").nth(i);
+      assert.equal(
+        await card.locator(".cas-report").textContent(),
+        m.rows[j].summary,
+      );
+      await card.locator("summary").click();
+      assert.deepEqual(
+        await card.locator("li code").allTextContents(),
+        m.rows[j].trace,
+      );
+    }
+  }
+  await choicesK.first().click();
+  await kickoff.screenshot({
+    path: output + "/cascade.png",
+    style: "header{position:static!important}",
+  });
+  checks.push(
+    "Six linked schedules, saved calendars, reports and 12 action histories match replay",
+  );
   const jd = page.locator("#judgment-study");
   const allRounds = judgmentRounds(
     await (await page.request.get(base + "/crm-judgment.json")).json(),
@@ -741,6 +783,7 @@ try {
       meeting,
       portfolio,
       judgment,
+      cascade,
     ].find((plan) => suiteDigest(plan) === file.suiteDigest);
     if (suite) {
       assert.equal(caseCount, suite.length);
@@ -768,13 +811,15 @@ try {
             ? "Queue"
             : suite === dispatch
               ? "Dispatch"
-              : suite === judgment
-                ? "Judgment"
-                : suite === portfolio
-                  ? "Portfolio"
-                  : suite === meeting
-                    ? "Meeting"
-                    : "Recovery";
+              : suite === cascade
+                ? "Kickoffs"
+                : suite === judgment
+                  ? "Judgment"
+                  : suite === portfolio
+                    ? "Portfolio"
+                    : suite === meeting
+                      ? "Meeting"
+                      : "Recovery";
       await page
         .locator(".oc-slots")
         .getByText(new RegExp(label + " · " + suite.length + " cases"))
@@ -973,6 +1018,20 @@ try {
   await permissions.screenshot({ path: output + "/permissions-mobile.png" });
   checks.push("Expanded permission pairs fit mobile screens");
 
+  await page.goto(base + "/#kickoff-study");
+  await choicesK.last().click();
+  await versionsK.last().click();
+  await kickoff.locator("article summary").first().click();
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await kickoff.screenshot({
+    path: output + "/cascade-mobile.png",
+    style: "header{position:static!important}",
+  });
+  checks.push("Expanded linked schedule and action trace fit 390px");
   await page.goto(base + "/#reliability");
   await linesOfEvidence.first().locator("summary").click();
   assert.ok(

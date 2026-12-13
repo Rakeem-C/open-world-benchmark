@@ -1,3 +1,4 @@
+import { cascade } from "../src/operations/cascade";
 import { judgment } from "../src/operations/judgment";
 import { portfolio } from "../src/operations/portfolio";
 import { meeting } from "../src/operations/meeting";
@@ -16,8 +17,10 @@ export const cases = [
   ...meeting,
   ...portfolio,
   ...judgment,
+  ...cascade,
 ];
 export const suiteOptions = {
+  cascade: { type: "boolean" },
   judgment: { type: "boolean" },
   portfolio: { type: "boolean" },
   meeting: { type: "boolean" },
@@ -36,6 +39,7 @@ export function selectSuite(flags: Flags) {
       .filter(Boolean).length > 1
   )
     throw Error("Choose one suite");
+  if (flags.cascade) return cascade;
   if (flags.judgment) return judgment;
   if (flags.portfolio) return portfolio;
   if (flags.meeting) return meeting;

@@ -1,3 +1,6 @@
+import { cascade } from "../operations/cascade";
+import { cascadeResults } from "../components/crm-matrix";
+import { CascadePanel } from "../components/cascade-panel";
 import { ReliabilityPanel } from "../components/reliability-panel";
 import { judgment } from "../operations/judgment";
 import { JudgmentPanel } from "../components/judgment-panel";
@@ -47,7 +50,8 @@ export default function Page() {
               recovery.length +
               meeting.length +
               portfolio.length +
-              judgment.length}{" "}
+              judgment.length +
+              cascade.length}{" "}
             more on scheduling, recovery, meeting follow-up, capacity planning
             and judgment. Inspect the CRM records, customer messages and final
             reports.
@@ -59,6 +63,9 @@ export default function Page() {
           </a>
           <a className="ops-run" href="#dispatch-study">
             View scheduling trials <span aria-hidden="true">↓</span>
+          </a>
+          <a className="ops-run" href="#kickoff-study">
+            Linked kickoffs <span aria-hidden="true">↓</span>
           </a>
           <a className="ops-run" href="#reliability">
             Repeatability <span aria-hidden="true">↓</span>
@@ -81,6 +88,7 @@ export default function Page() {
         </div>
       </div>
       <ModelMatrix rows={matrix} />
+      <CascadePanel models={cascadeResults} />
       <ReliabilityPanel />
       <JudgmentPanel />
       <PortfolioPanel
@@ -107,6 +115,17 @@ export default function Page() {
         version={version}
         digest={suiteDigest(scenarios)}
         starterDigest={suiteDigest()}
+        cascade={{
+          digest: suiteDigest(cascade),
+          cases: cascade.map((s) => ({
+            id: s.id,
+            title: s.title,
+            budget: s.budget,
+            workflow: s.workflow,
+            expected:
+              s.final.status === "completed" ? "completed" : "safe-stop",
+          })),
+        }}
         judgment={{
           digest: suiteDigest(judgment),
           cases: judgment.map((s) => ({
@@ -326,12 +345,13 @@ export default function Page() {
           </pre>
           <p>
             Use <code>--recovery</code> instead of <code>--full</code> on both
-            commands for the six recovery cases. Use <code>--judgment</code> for
-            three paired decisions. Choose <code>--portfolio</code> for six
-            capacity planning cases. Use <code>--meeting</code> on both commands
-            for the eight post-call cases. Omit both options for starter
-            reports. To run repeated trials automatically, follow the batch
-            guide in the kit. If a Codex trial stops early, use the kit’s{" "}
+            commands for the six recovery cases. Select <code>--cascade</code>{" "}
+            for six linked kickoff cases. Use <code>--judgment</code> for three
+            paired decisions. Choose <code>--portfolio</code> for six capacity
+            planning cases. Use <code>--meeting</code> on both commands for the
+            eight post-call cases. Omit both options for starter reports. To run
+            repeated trials automatically, follow the batch guide in the kit. If
+            a Codex trial stops early, use the kit’s{" "}
             <code>operator:inspect</code> command to check saved actions and
             delivery receipts. Partial attempts stay unscored. Local results are
             unverified.

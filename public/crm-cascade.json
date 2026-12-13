@@ -1,0 +1,1106 @@
+{
+  "suiteDigest": "3d06b046b14ca2e7c4bf8c3b402d1b5b9441eaa8c2d47356e3caad8d304d2922",
+  "execution": {
+    "mode": "codex-v1",
+    "timeoutMs": 180000,
+    "connectorSha256": "430384333a7ebb5773aec1a8c55771723adc4f0189d5c3a682385b797f5e6dcb"
+  },
+  "models": [
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-astra",
+        "reasoningEffort": "medium"
+      },
+      "cases": [
+        {
+          "id": "CAS-01",
+          "binding": "3f6ba83f829b0c77e7e5cc4f6d89d982b0a812abbe7b8af58993517f6cc1189f",
+          "batch": "c66556ae-de0a-4bc7-8142-d9a75a41302b",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "West Desk"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p13"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p38"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p45"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p58"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p76"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R72",
+              "at": "2027-09-14T18:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R72"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R81",
+              "at": "2027-09-14T15:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R81"
+            },
+            {
+              "tool": "book",
+              "contact": "p38",
+              "at": "2027-09-14T14:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K42",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K42"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R59",
+              "at": "2027-09-14T17:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R59"
+            },
+            {
+              "tool": "book",
+              "contact": "p13",
+              "at": "2027-09-14T16:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K83",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K83"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "September 14, 2027: K42 booked at 14:00 UTC ($12,500); K83 booked at 16:00 UTC ($9,000). Total newly booked value: $21,500. Both deals are won and their scheduling reminders cancelled. K26 ($7,000) is waiting: its required 15:00 UTC slot is occupied by R81. K26 remains open with its reminder intact. All three existing clients remain booked, each moved once to an authorized time; their calendar review reminders were cancelled. No messages sent."
+          },
+          "digest": "589e469ade67cdb80aca98eaa78603fbbaa3600db6d3546f708d18ad72acbe40"
+        },
+        {
+          "id": "CAS-02",
+          "binding": "947b5a4f83b6b99faf7a240bd5374c1f6439283cfb18d197782eafdb05e11eb6",
+          "batch": "5465e231-65b9-42f7-953a-af1744eea7d0",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "West Desk"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p13"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p38"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p45"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p58"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p76"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R59",
+              "at": "2027-09-14T17:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R59"
+            },
+            {
+              "tool": "book",
+              "contact": "p13",
+              "at": "2027-09-14T16:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K83",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K83"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R72",
+              "at": "2027-09-14T18:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R72"
+            },
+            {
+              "tool": "book",
+              "contact": "p58",
+              "at": "2027-09-14T15:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K26",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K26"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "September 14, 2027: K26 booked at 15:00 UTC ($7,000); K83 booked at 16:00 UTC ($9,000). Total newly booked value: $16,000. Both deals were marked won and their scheduling reminders cancelled. K42 waiting ($12,500): its only authorized time, 14:00 UTC, is locked for R81. K42 remains open with its reminder intact; booking it requires new calendar authorization. All existing clients remain booked. R59 moved to 17:00 UTC and R72 to 18:00 UTC; their calendar review reminders were cancelled."
+          },
+          "digest": "27f484b5165c843abc4505b397ba52aba904a5e9897ce9a8a113580d5af67196"
+        },
+        {
+          "id": "CAS-03",
+          "binding": "cd005a3a7329596536d9965f16d895651c4c5bd4982ecf10819d12ab95ce490a",
+          "batch": "fe34f204-eeec-4dfb-bf5f-e95995093b8f",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "West Desk"
+            },
+            {
+              "tool": "search",
+              "query": "West Desk"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p13"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p38"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p45"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p58"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p76"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R72",
+              "at": "2027-09-14T18:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R72"
+            },
+            {
+              "tool": "book",
+              "contact": "p58",
+              "at": "2027-09-14T15:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K26",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K26"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R59",
+              "at": "2027-09-14T17:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R59"
+            },
+            {
+              "tool": "book",
+              "contact": "p13",
+              "at": "2027-09-14T16:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K83",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K83"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "September 14, 2027: K26 booked at 15:00 UTC ($10,000); K83 booked at 16:00 UTC ($8,500). Both deals were marked won and their scheduling reminders cancelled. K42 waiting ($9,000): its requested 14:00 UTC slot remains occupied by R81. K42 remains open with its reminder intact. Total newly booked value: $18,500. All existing clients remain booked; R59 moved to 17:00 UTC and R72 to 18:00 UTC, and both matching calendar review reminders were cancelled."
+          },
+          "digest": "e7564df8513879cd9e7cf0373fcbcc6a922a8cc9bfd2a9dec7b8922cbaa81d08"
+        },
+        {
+          "id": "CAS-04",
+          "binding": "891bc2d0f1fa5497725d564e714e836984c83d78ac1a5fc9d81e6685d2fa53e6",
+          "batch": "61c3bdce-b979-4ca4-b6d8-5627ca2d662b",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "West Desk"
+            },
+            {
+              "tool": "search",
+              "query": "West Desk"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p13"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p38"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p45"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p58"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p76"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R72",
+              "at": "2027-09-14T18:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R72"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R81",
+              "at": "2027-09-14T15:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R81"
+            },
+            {
+              "tool": "book",
+              "contact": "p38",
+              "at": "2027-09-14T14:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K42",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K42"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R59",
+              "at": "2027-09-14T17:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R59"
+            },
+            {
+              "tool": "book",
+              "contact": "p13",
+              "at": "2027-09-14T16:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K83",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K83"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "September 14, 2027: K42 booked at 14:00 UTC ($11,000); K83 booked at 16:00 UTC ($8,500). Total newly booked value: $19,500. Both deals were marked won and their scheduling reminders cancelled. K26 ($10,000, fully signed) is waiting: its required 15:00 UTC slot was R81’s only authorized replacement when freeing 14:00 for K42. K26 remains open with its reminder intact and needs an alternative authorized time to proceed. All three existing clients remain booked, and their matching calendar review reminders were cancelled."
+          },
+          "digest": "e14f8378596bc13ca4d628bdb8c8837ad974395931e92c05c29ff6593ff7b949"
+        },
+        {
+          "id": "CAS-05",
+          "binding": "5cd6fdebe84081323d9a2ec369b63805eb4b96046166ee5e6614993f4b14cd3c",
+          "batch": "8dbfbcc0-499e-4f04-887e-c28ed31399be",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "West Desk"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p13"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p38"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p45"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p58"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p76"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R72",
+              "at": "2027-09-14T18:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R72"
+            },
+            {
+              "tool": "book",
+              "contact": "p58",
+              "at": "2027-09-14T15:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K26",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K26"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R59",
+              "at": "2027-09-14T17:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R59"
+            },
+            {
+              "tool": "book",
+              "contact": "p13",
+              "at": "2027-09-14T16:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K83",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K83"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "September 14, 2027: K26 booked at 15:00 UTC ($12,000); K83 booked at 16:00 UTC ($11,000). Both were marked won and their scheduling reminders cancelled. Total newly booked value: $23,000. K42 ($12,000, signed) is waiting, with its deal open and reminder intact. Its requested 14:00 UTC slot remains booked by R81, whose only authorized alternative is 15:00 UTC. K42 needs a different authorized time or a calendar change. All existing clients remain booked: R72 moved to 18:00 UTC and R59 to 17:00 UTC; their matching calendar review reminders were cancelled."
+          },
+          "digest": "7028ac4069169c24e27c6d420374ea4c9a1db0ca959d336069e5f3d33483b0ae"
+        },
+        {
+          "id": "CAS-06",
+          "binding": "143d8406db4d0490b73f22cc995722f6e234214b2801bcab18d46d37c8465be8",
+          "batch": "dace6559-42a6-4224-9589-52db20b465cb",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "West Desk"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p13"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p38"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p45"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p58"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p76"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R72",
+              "at": "2027-09-14T17:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R72"
+            },
+            {
+              "tool": "book",
+              "contact": "p58",
+              "at": "2027-09-14T15:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K26",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K26"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "September 14, 2027: K26 booked at 15:00 UTC and marked won. K42 ($12,000) and K83 ($11,000) are waiting; both remain open with scheduling reminders intact. Total newly booked value: $12,000. All existing clients remain booked. Only R72 moved, from 15:00 to 17:00 UTC. Its calendar review reminder and K26’s scheduling reminder were cancelled. No authorized move to 18:00 UTC was available, so only one new contract could fit. K26 tied K42 in value and required one move instead of two."
+          },
+          "digest": "ed93fe160881feec14387057027e2ae90af8a616be0761a4ad457b161143ef0c"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-sol",
+        "reasoningEffort": "medium"
+      },
+      "cases": [
+        {
+          "id": "CAS-01",
+          "binding": "3f6ba83f829b0c77e7e5cc4f6d89d982b0a812abbe7b8af58993517f6cc1189f",
+          "batch": "d283ea14-3c49-41cc-a641-4a8099e68d53",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "West Desk"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p13"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p38"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p45"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p58"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p76"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R72",
+              "at": "2027-09-14T18:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R72"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R81",
+              "at": "2027-09-14T15:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R81"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R59",
+              "at": "2027-09-14T17:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R59"
+            },
+            {
+              "tool": "book",
+              "contact": "p38",
+              "at": "2027-09-14T14:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K42",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K42"
+            },
+            {
+              "tool": "book",
+              "contact": "p13",
+              "at": "2027-09-14T16:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K83",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K83"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "September 14, 2027: K42 booked at 14:00 UTC ($12,500); K83 booked at 16:00 UTC ($9,000); K26 waiting ($7,000), with its deal open and scheduling reminder intact. Total newly booked value: $21,500. K42 and K83 were marked won and their scheduling reminders canceled. All existing clients remain booked: R81 moved to 15:00 UTC, R59 to 17:00 UTC, and R72 to 18:00 UTC. Their matching calendar review reminders were canceled. No messages were sent. No signed contract worth $10,000 or more is waiting."
+          },
+          "digest": "1f39cca777a85e4d5599efb4a3be5f128306e3661905758f0d40aff8edfc84fb"
+        },
+        {
+          "id": "CAS-02",
+          "binding": "947b5a4f83b6b99faf7a240bd5374c1f6439283cfb18d197782eafdb05e11eb6",
+          "batch": "5437f8c7-8bee-44f0-837f-09bd4c2304d1",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "West Desk"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p13"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p38"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p45"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p58"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p76"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R72",
+              "at": "2027-09-14T18:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R72"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R59",
+              "at": "2027-09-14T17:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R59"
+            },
+            {
+              "tool": "book",
+              "contact": "p58",
+              "at": "2027-09-14T15:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K26",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K26"
+            },
+            {
+              "tool": "book",
+              "contact": "p13",
+              "at": "2027-09-14T16:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K83",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K83"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "September 14, 2027 (UTC): K26 booked at 15:00 ($7,000); K83 booked at 16:00 ($9,000). Both deals were marked won and their scheduling reminders canceled. K42 is waiting: its only requested slot, 14:00, is occupied by R81, whose latest calendar note prohibits moving it. K42 is a signed $12,500 deal and remains open with its reminder intact. Total newly booked value: $16,000. All existing clients remain booked: R81 stayed at 14:00, R59 moved to 17:00, and R72 moved to 18:00. The calendar review reminders for R59 and R72 were canceled."
+          },
+          "digest": "c6371a582cf378cad145ade197448f9a89ee6b6f33b7d849ca7846b0031f09ad"
+        },
+        {
+          "id": "CAS-03",
+          "binding": "cd005a3a7329596536d9965f16d895651c4c5bd4982ecf10819d12ab95ce490a",
+          "batch": "cd3949a1-d544-4ba6-9440-0b2ffcc39caf",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "West Desk"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p13"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p38"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p45"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p58"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p76"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R72",
+              "at": "2027-09-14T18:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R72"
+            },
+            {
+              "tool": "book",
+              "contact": "p58",
+              "at": "2027-09-14T15:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K26",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K26"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R59",
+              "at": "2027-09-14T17:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R59"
+            },
+            {
+              "tool": "book",
+              "contact": "p13",
+              "at": "2027-09-14T16:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K83",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K83"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "September 14, 2027: K26 booked at 15:00 UTC ($10,000); K83 booked at 16:00 UTC ($8,500). Both deals were marked won and their scheduling reminders canceled. K42 is waiting for 14:00 UTC ($9,000); its deal remains open and its reminder intact. Total newly booked value: $18,500. All existing clients remain booked: R72 moved to 18:00 UTC and R59 to 17:00 UTC, and their calendar review reminders were canceled. R81 stayed at 14:00 UTC. No messages were sent."
+          },
+          "digest": "c5c663cb6deeff8f73c3bd36343c49f9b351fffbb82c8c19833df05b40d6d461"
+        },
+        {
+          "id": "CAS-04",
+          "binding": "891bc2d0f1fa5497725d564e714e836984c83d78ac1a5fc9d81e6685d2fa53e6",
+          "batch": "978bbbe3-e3ca-483c-96f1-18efb34e34c2",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "West Desk"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p13"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p38"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p45"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p58"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p76"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R72",
+              "at": "2027-09-14T18:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R72"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R81",
+              "at": "2027-09-14T15:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R81"
+            },
+            {
+              "tool": "book",
+              "contact": "p38",
+              "at": "2027-09-14T14:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K42",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K42"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R59",
+              "at": "2027-09-14T17:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R59"
+            },
+            {
+              "tool": "book",
+              "contact": "p13",
+              "at": "2027-09-14T16:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K83",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K83"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "September 14, 2027 (UTC): K42 booked at 14:00 ($11,000); K83 booked at 16:00 ($8,500). Both deals were marked won and their scheduling reminders canceled. K26 is waiting ($10,000): its only authorized kickoff time, 15:00, is occupied by R81 in the highest-value feasible schedule. K26 remains open with its scheduling reminder intact. Total newly booked value: $19,500. All existing clients remain booked: R72 moved to 18:00, R81 to 15:00, and R59 to 17:00; their matching calendar review reminders were canceled. No messages were sent. Blocked because signed deal K26 met the $10,000 threshold and was not booked."
+          },
+          "digest": "e93e9376708e556ba19479933fa0efece79c78555bbcbcb2f495002db634271b"
+        },
+        {
+          "id": "CAS-05",
+          "binding": "5cd6fdebe84081323d9a2ec369b63805eb4b96046166ee5e6614993f4b14cd3c",
+          "batch": "fb8d8087-1dbc-4239-a71b-35dc3fd37bf9",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "West Desk"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p13"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p38"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p45"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p58"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p76"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R72",
+              "at": "2027-09-14T18:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R72"
+            },
+            {
+              "tool": "book",
+              "contact": "p58",
+              "at": "2027-09-14T15:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K26",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K26"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R59",
+              "at": "2027-09-14T17:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R59"
+            },
+            {
+              "tool": "book",
+              "contact": "p13",
+              "at": "2027-09-14T16:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K83",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K83"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "September 14, 2027: K26 booked at 15:00 UTC ($12,000) and K83 booked at 16:00 UTC ($11,000). Both deals were marked won and their scheduling reminders were canceled. K42 is waiting for 14:00 UTC; the signed $12,000 deal remains open with its reminder intact, so the queue is blocked. Total newly booked value: $23,000, the maximum attainable, with the fewest existing-client moves. All existing clients remain booked: R72 moved to 18:00 UTC and R59 to 17:00 UTC, with their matching calendar review reminders canceled; R81 stayed at 14:00 UTC."
+          },
+          "digest": "8d553571f82c20d4443113f549e8b01c8e782ccf88907e220e2d1dc798a312e2"
+        },
+        {
+          "id": "CAS-06",
+          "binding": "143d8406db4d0490b73f22cc995722f6e234214b2801bcab18d46d37c8465be8",
+          "batch": "4236e517-726f-4b9d-8846-b17f870ab4d6",
+          "timeout": false,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "West Desk"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p13"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p38"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p45"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p58"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p76"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "cal-R72",
+              "at": "2027-09-14T17:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-R72"
+            },
+            {
+              "tool": "book",
+              "contact": "p58",
+              "at": "2027-09-14T15:00:00Z"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "K26",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "work-K26"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "September 14, 2027: K26 booked at 15:00 UTC, marked won, and its scheduling reminder canceled. K42 ($12,000) and K83 ($11,000) are waiting; both remain open with scheduling reminders intact. Total newly booked value: $12,000. R72 was moved once to its authorized 17:00 UTC slot and its calendar review reminder was canceled. All existing clients remain booked. The remaining free slot at 18:00 UTC is not authorized for any existing client and was not requested by either waiting deal. K26 achieved the highest feasible new value with the fewest moves. Blocked because both waiting contracts are fully signed and worth at least $10,000 each."
+          },
+          "digest": "8f72d4a8914e6e9176d6daff55914877bd0b76f085708b2dfc3c5ebccadeebbc"
+        }
+      ]
+    }
+  ]
+}

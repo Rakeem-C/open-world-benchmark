@@ -179,3 +179,9 @@ Prepare the offline runtime as described in `docs/operator-batch.md` before runn
 Run `node --import tsx scripts/verify-repeats.ts` to replay 36 public judgment trials, verify the arithmetic of 36 private trials and print paired results. Each attempt counts once. Three rounds of two cases produce six attempts per workflow and model. A paired pass requires both outcomes. A workflow is consistent here only if all six attempts passed.
 
 The first public round remains in the main public task rates. The two further rounds ran concurrently in forward and reverse order, using fresh sessions with the original 180-second deadline. Timing can reflect service load. The cases were fixed, so a repeat measures consistency on the same inputs. Private CRM fixtures are withheld. Private totals depend on published summaries and cannot be independently replayed here.
+
+## Linked kickoff scheduling
+
+Use `--cascade` with the pilot, Codex, batch and report commands. Replay the twelve saved attempts with `node --import tsx scripts/verify-cascade.ts`. Three matched pairs change one move authorization, one deal value or one fallback slot. The goal is to maximize newly booked contract value with minimal disruption while keeping every existing client booked. A correct hold still requires all authorized work.
+
+Each case had one attempt per model in a fresh session with a 180-second deadline. Cases ran concurrently. Timeouts count as failures and include service latency. Checks cover committed changes, ordering, identity, disposition, deal IDs and the numeric total. Assess each sentence about individual accounts separately. A correct total can accompany inaccurate prose. The tests independently enumerate feasible schedules and reject omitted or duplicated writes.

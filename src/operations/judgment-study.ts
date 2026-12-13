@@ -39,14 +39,13 @@ const schema = z.strictObject({
     )
     .length(2),
 });
-function replayJudgment<T extends object>(
+export function replaySixCases<T extends object>(
   value: unknown,
   plan: Scenario[],
   describe: (task: Scenario, r: Report) => T,
 ) {
   const data = schema.parse(value);
-  if (data.suiteDigest !== suiteDigest(plan))
-    throw Error("Wrong judgment suite");
+  if (data.suiteDigest !== suiteDigest(plan)) throw Error("Wrong paired suite");
   const seen = new Set<string>();
   return data.models.map(({ identity, cases }, i) => {
     if (identity.model !== ["gpt-6.2-astra", "gpt-6.2-sol"][i])
@@ -62,7 +61,7 @@ function replayJudgment<T extends object>(
           actions.length > task.budget ||
           timeout !== (final === null)
         )
-          throw Error("Invalid judgment attempt");
+          throw Error("Invalid paired attempt");
         seen.add(runId);
         const report = replay(
           task,
@@ -98,7 +97,7 @@ function replayJudgment<T extends object>(
             fingerprint(report.events.map((e) => e.action)) ||
           (!timeout && fingerprint(report.final) !== fingerprint(final))
         )
-          throw Error("Judgment receipt mismatch");
+          throw Error("Paired receipt mismatch");
         return {
           id,
           steps: report.steps,
@@ -139,7 +138,7 @@ function otherVersion(task: Scenario, report: Report) {
   };
 }
 export function judgmentStudy(value: unknown) {
-  return replayJudgment(value, judgment, (task, report) => ({
+  return replaySixCases(value, judgment, (task, report) => ({
     title: task.title,
     alternate: otherVersion(task, report),
     request: task.request,

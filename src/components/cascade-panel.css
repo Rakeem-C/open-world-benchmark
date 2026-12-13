@@ -1,0 +1,85 @@
+.cas-nav,
+.cas-switch {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0 12px;
+}
+.cas button {
+  font: inherit;
+  color: #23473d;
+  background: white;
+  border: 1px solid #b6ccc2;
+  border-radius: 8px;
+  padding: 9px 14px;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: left;
+}
+.cas .cas-nav button[aria-pressed="true"] {
+  color: white;
+  background: #124c3c;
+  border-color: #124c3c;
+}
+.cas-switch button {
+  flex: 1;
+}
+.cas .cas-switch button[aria-pressed="true"] {
+  background: #def6ec;
+  box-shadow: inset 0 0 0 1px #117658;
+  border-color: #117658;
+}
+.cas table {
+  min-width: 0;
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+  table-layout: fixed;
+  font-size: 14px;
+}
+.cas table :is(th, td) {
+  text-align: center;
+  padding: 9px 2px;
+  border-bottom: 1px solid #d5e3da;
+  white-space: normal;
+  color: #27453e;
+  background: white;
+  font-variant-numeric: tabular-nums;
+}
+.cas table th:first-child {
+  text-align: left;
+}
+.cas table td[data-new="true"] {
+  background: #e6f8f1;
+  color: #145642;
+  font-weight: 650;
+}
+.cas table td[data-diff="true"] {
+  background: #fff0d5;
+  color: #833d0c;
+  font-weight: 650;
+}
+.cas .mtg-runs {
+  margin-top: 16px;
+}
+.cas .cas-report {
+  white-space: pre-line;
+}
+.cas details > p {
+  white-space: pre-line;
+}
+@media (max-width: 620px) {
+  .cas table :is(th, td) {
+    font-size: 12px;
+  }
+  .cas button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .cas-nav {
+    gap: 4px;
+  }
+  .cas-switch {
+    flex-direction: column;
+  }
+}
