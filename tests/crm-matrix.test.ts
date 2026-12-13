@@ -7,7 +7,7 @@ import {
 } from "../src/components/crm-matrix";
 
 test("workflow comparison accounts for each published attempt once and keeps repeat designs separate", () => {
-  assert.equal(matrix.length, 14);
+  assert.equal(matrix.length, 15);
   assert.equal(new Set(matrix.map((s) => s.name)).size, matrix.length);
   for (const i of [0, 1]) {
     const bySource: Record<string, number> = {};
@@ -27,6 +27,7 @@ test("workflow comparison accounts for each published attempt once and keeps rep
       "crm-dispatch": 8,
       "crm-recovery": 6,
       "crm-meeting": 8,
+      "crm-portfolio": 6,
     });
   }
   const review = matrix.filter((s) =>
@@ -80,8 +81,8 @@ test("a critical business failure is never reduced to a missed check or a format
 
 test("reference bands separate execution from stops and keep failed attempts in their assigned group", () => {
   for (const [i, expected] of [
-    [0, [48, 29, 19, 16]],
-    [1, [50, 29, 21, 16]],
+    [0, [51, 32, 22, 19]],
+    [1, [53, 32, 24, 19]],
   ] as const) {
     const sum = { totals: [0, 0, 0, 0], extended: [0, 0, 0, 0] };
     for (const row of matrix) {
@@ -106,8 +107,8 @@ test("reference bands separate execution from stops and keep failed attempts in 
         );
       }
     }
-    assert.deepEqual(sum.totals, [50, expected[0], 30, expected[1]]);
-    assert.deepEqual(sum.extended, [21, expected[2], 17, expected[3]]);
+    assert.deepEqual(sum.totals, [53, expected[0], 33, expected[1]]);
+    assert.deepEqual(sum.extended, [24, expected[2], 20, expected[3]]);
   }
   assert.throws(
     () => scoreTargets([{ verdict: "completed", id: "missing" }]),

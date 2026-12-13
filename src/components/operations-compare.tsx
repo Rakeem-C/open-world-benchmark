@@ -39,6 +39,7 @@ export function OperationsCompare({
   version,
   digest,
   starterDigest,
+  portfolio,
   meeting,
   restart,
   queue,
@@ -48,6 +49,7 @@ export function OperationsCompare({
   version: string;
   digest: string;
   starterDigest?: string;
+  portfolio: { digest: string; cases: CaseInfo[] };
   meeting: { digest: string; cases: CaseInfo[] };
   restart: { digest: string; cases: CaseInfo[] };
   queue: { digest: string; cases: CaseInfo[] };
@@ -82,7 +84,7 @@ export function OperationsCompare({
           data.suiteDigest !== restart.digest)
       )
         throw Error("Invalid offline control.");
-      const suite = [restart, dispatch, queue, meeting].find(
+      const suite = [restart, dispatch, queue, meeting, portfolio].find(
         (candidate) => candidate.digest === data?.suiteDigest,
       );
       const card = suite
@@ -144,6 +146,7 @@ export function OperationsCompare({
               <>
                 <small>
                   {slot.control && "Scripted control · "}
+                  {slot.card.suiteDigest === portfolio.digest && "Portfolio · "}
                   {slot.card.suiteDigest === meeting.digest && "Meeting · "}
                   {slot.card.suiteDigest === restart.digest && "Recovery · "}
                   {slot.card.suiteDigest === queue.digest && "Queue · "}

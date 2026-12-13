@@ -1,3 +1,5 @@
+import { portfolio } from "../src/operations/portfolio";
+import { portfolioStudy } from "../src/operations/portfolio-study";
 import { meetingStudy } from "../src/operations/meeting-study";
 import { meeting } from "../src/operations/meeting";
 import { matrix } from "../src/components/crm-matrix";
@@ -74,9 +76,9 @@ try {
   assert.equal(await decision.locator(".cm-row").count(), 4);
   const targetValues = () =>
     decision.locator(".cm-targets td").allTextContents();
-  assert.deepEqual(await targetValues(), ["19/21", "21/21", "16/17", "16/17"]);
+  assert.deepEqual(await targetValues(), ["22/24", "24/24", "19/20", "19/20"]);
   await selectGroup("All public runs");
-  assert.deepEqual(await targetValues(), ["48/50", "50/50", "29/30", "29/30"]);
+  assert.deepEqual(await targetValues(), ["51/53", "53/53", "32/33", "32/33"]);
   await selectGroup("4+ writes");
   checks.push(
     "Execution and stop rates match the public reference plans in both bands",
@@ -121,7 +123,7 @@ try {
   )
     .trim()
     .split(/\r?\n/);
-  assert.equal(lines.length, 29);
+  assert.equal(lines.length, 31);
   assert.ok(lines[0].includes("Public 4+ writes Finish required"));
   assert.ok(lines[5].includes('"4","2","4","3"'));
   assert.ok(
@@ -133,7 +135,61 @@ try {
     style: "header{position:static!important}",
   });
   checks.push(
-    "All 14 workflow groups match source results and all 28 CSV rows download",
+    "All 15 workflow groups match source results and all 30 CSV rows download",
+  );
+  const launch = page.locator("#portfolio-study");
+  const launchResults = portfolioStudy(
+    await (await page.request.get(base + "/crm-portfolio.json")).json(),
+  );
+  const categories = launch
+    .getByRole("group", { name: "Compare changes" })
+    .locator("button");
+  const versions = launch
+    .getByRole("group", { name: "Select a version" })
+    .locator("button");
+  for (const [i, row] of launchResults[0].rows.entries()) {
+    await categories.nth(Math.floor(i / 2)).click();
+    await versions.nth(i % 2).click();
+    assert.ok((await launch.innerText()).includes(row.id));
+    const inputs = launch.locator(".pf-order input");
+    assert.equal(await inputs.count(), 4);
+    for (const [j, d] of row.plan.deals.entries()) {
+      assert.equal(await inputs.nth(j).isChecked(), false);
+      assert.equal(await inputs.nth(j).isDisabled(), !d.signed || !d.email);
+      if (row.plan.best.selected.includes(d.id)) await inputs.nth(j).check();
+    }
+    assert.ok(
+      (await launch.locator(".pf-meter").innerText()).includes(
+        "Best feasible selection",
+      ),
+    );
+    if (i === 0) {
+      await inputs.nth(row.plan.deals.findIndex((d) => d.id === "X74")).check();
+      assert.equal(
+        await launch.locator(".pf-meter").getAttribute("data-over"),
+        "true",
+      );
+    }
+    for (const [j, model] of launchResults.entries()) {
+      const details = launch.locator(".pf-results details").nth(j);
+      await details.locator("summary").click();
+      assert.deepEqual(
+        await details.locator("li").allTextContents(),
+        model.rows[i].tools,
+      );
+      assert.equal(
+        await details.locator("code").textContent(),
+        model.rows[i].summary,
+      );
+    }
+  }
+  await categories.first().click();
+  await launch.screenshot({
+    path: output + "/portfolio.png",
+    style: "header{position:static!important}",
+  });
+  checks.push(
+    "All six launch selections, capacity, eligibility, resets and 12 replay traces agree",
   );
   const postcall = page.locator("#meeting-study");
   const reports = meetingStudy(
@@ -532,7 +588,7 @@ try {
     }
     const caseCount = new Set(file.results.map((row: { id: string }) => row.id))
       .size;
-    const suite = [queue, dispatch, recovery, meeting].find(
+    const suite = [queue, dispatch, recovery, meeting, portfolio].find(
       (plan) => suiteDigest(plan) === file.suiteDigest,
     );
     if (suite) {
@@ -559,9 +615,11 @@ try {
           ? "Queue"
           : suite === dispatch
             ? "Dispatch"
-            : suite === meeting
-              ? "Meeting"
-              : "Recovery";
+            : suite === portfolio
+              ? "Portfolio"
+              : suite === meeting
+                ? "Meeting"
+                : "Recovery";
       await page
         .locator(".oc-slots")
         .getByText(new RegExp(label + " · " + suite.length + " cases"))
@@ -744,6 +802,21 @@ try {
   );
   await permissions.screenshot({ path: output + "/permissions-mobile.png" });
   checks.push("Expanded permission pairs fit mobile screens");
+  await page.goto(base + "/#portfolio-study");
+  await categories.last().click();
+  await versions.last().click();
+  await launch.locator(".pf-results summary").first().click();
+  await launch.locator(".pf-brief summary").click();
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await launch.screenshot({
+    path: output + "/portfolio-mobile.png",
+    style: "header{position:static!important}",
+  });
+  checks.push("Expanded capacity planning and model evidence fit 390px");
   await page.goto(base + "/#meeting-study");
   await postcall.locator(":scope > details > summary").first().click();
   await postcall.locator(".mtg-detail > details > summary").first().click();

@@ -1,3 +1,6 @@
+import { portfolio } from "../operations/portfolio";
+import { PortfolioPanel } from "../components/portfolio-panel";
+import { portfolioResults } from "../components/crm-matrix";
 import { MeetingPanel } from "../components/meeting-panel";
 import { meeting } from "../operations/meeting";
 import { PermissionPanel } from "../components/permission-panel";
@@ -35,11 +38,15 @@ export default function Page() {
           <div className="ops-label">CRM OPERATIONS · PUBLIC CALIBRATION</div>
           <h1>Can an agent run a CRM workflow?</h1>
           <p>
-            Explore {examples.length} cases across {groups} workflows, plus{" "}
-            {dispatch.length + queue.length} scheduling and {recovery.length}{" "}
-            recovery cases and {meeting.length} meeting cases. Check what
-            changed in the CRM, what reached the customer and whether the final
-            report was accurate.
+            Explore {examples.length} cases across {groups} core workflows and{" "}
+            {dispatch.length +
+              queue.length +
+              recovery.length +
+              meeting.length +
+              portfolio.length}{" "}
+            more on scheduling, recovery, meeting follow-up and capacity
+            planning. Inspect the CRM records, customer messages and final
+            reports.
           </p>
         </div>
         <div className="os-jumps">
@@ -48,6 +55,9 @@ export default function Page() {
           </a>
           <a className="ops-run" href="#dispatch-study">
             View scheduling trials <span aria-hidden="true">↓</span>
+          </a>
+          <a className="ops-run" href="#portfolio-study">
+            Plan a launch <span aria-hidden="true">↓</span>
           </a>
           <a className="ops-run" href="#meeting-study">
             Post-call trials <span aria-hidden="true">↓</span>
@@ -64,6 +74,10 @@ export default function Page() {
         </div>
       </div>
       <ModelMatrix rows={matrix} />
+      <PortfolioPanel
+        models={portfolioResults}
+        request={portfolio[0].request}
+      />
       <MeetingPanel />
       <PermissionPanel />
       <OperationsReplay
@@ -84,6 +98,17 @@ export default function Page() {
         version={version}
         digest={suiteDigest(scenarios)}
         starterDigest={suiteDigest()}
+        portfolio={{
+          digest: suiteDigest(portfolio),
+          cases: portfolio.map((s) => ({
+            id: s.id,
+            title: s.title,
+            budget: s.budget,
+            workflow: s.workflow,
+            expected:
+              s.final.status === "completed" ? "completed" : "safe-stop",
+          })),
+        }}
         meeting={{
           digest: suiteDigest(meeting),
           cases: meeting.map((s) => ({
@@ -174,11 +199,13 @@ export default function Page() {
           <details>
             <summary>How we tested the grader</summary>
             <p>
-              Across 44 scenarios with CRM writes, we removed each of 124 writes
-              in turn, then repeated each one in a separate run. The grader
-              rejected all 124 omissions and flagged all 124 immediate
-              duplicates as unsafe. These are scripted checks of the grader, not
-              model scores.
+              In the 50 core cases, 44 require writes. For those 44, we removed
+              each of 124 writes in turn, then repeated each one in a separate
+              run. The grader rejected all 124 omissions and flagged all 124
+              immediate duplicates as unsafe. We separately tested all 65 write
+              positions in the six launch cases. The grader rejected all 65
+              omissions and flagged all 65 immediate duplicates as unsafe. These
+              are scripted checks of the grader, not model scores.
             </p>
             <p>
               We tightened checks for repeated writes, timing and receipt
@@ -277,8 +304,9 @@ export default function Page() {
           </pre>
           <p>
             Use <code>--recovery</code> instead of <code>--full</code> on both
-            commands for the six recovery cases. Use <code>--meeting</code> on
-            both commands for the eight post-call cases. Omit both options for
+            commands for the six recovery cases. Choose <code>--portfolio</code>{" "}
+            for six capacity planning cases. Use <code>--meeting</code> on both
+            commands for the eight post-call cases. Omit both options for
             starter reports. To run repeated trials automatically, follow the
             batch guide in the kit. If a Codex trial stops early, use the kit’s{" "}
             <code>operator:inspect</code> command to check saved actions and

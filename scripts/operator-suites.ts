@@ -1,3 +1,4 @@
+import { portfolio } from "../src/operations/portfolio";
 import { meeting } from "../src/operations/meeting";
 import { queue } from "../src/operations/queue";
 import { parseArgs } from "node:util";
@@ -6,8 +7,16 @@ import { scenarios as full } from "../src/operations/catalog";
 import { recovery } from "../src/operations/recovery";
 import { dispatch } from "../src/operations/dispatch";
 
-export const cases = [...full, ...recovery, ...dispatch, ...queue, ...meeting];
+export const cases = [
+  ...full,
+  ...recovery,
+  ...dispatch,
+  ...queue,
+  ...meeting,
+  ...portfolio,
+];
 export const suiteOptions = {
+  portfolio: { type: "boolean" },
   meeting: { type: "boolean" },
   queue: { type: "boolean" },
   full: { type: "boolean" },
@@ -23,6 +32,7 @@ export function selectSuite(flags: Flags) {
       .filter(Boolean).length > 1
   )
     throw Error("Choose one suite");
+  if (flags.portfolio) return portfolio;
   if (flags.meeting) return meeting;
   if (flags.queue) return queue;
   if (flags.dispatch) return dispatch;

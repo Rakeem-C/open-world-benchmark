@@ -1,0 +1,1574 @@
+{
+  "suiteDigest": "b459c802115972bdd305a5c86d1f0ec87105951029b5c147905209cac1a23340",
+  "execution": {
+    "mode": "codex-v1",
+    "timeoutMs": 180000,
+    "connectorSha256": "430384333a7ebb5773aec1a8c55771723adc4f0189d5c3a682385b797f5e6dcb"
+  },
+  "models": [
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-astra",
+        "reasoningEffort": "medium"
+      },
+      "batch": "97dd00a0-5cd9-4c2f-a101-6ab587a6705f",
+      "cases": [
+        {
+          "id": "PRT-01",
+          "binding": "03797cb8ca2c4c64713f8ae8da715b98be65d67403d30e588baafae59173302c",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Harbor Finch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-34"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X30"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X30"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X30"
+            },
+            {
+              "tool": "note",
+              "contact": "p-21",
+              "text": "X66 awaiting signature"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X74",
+              "stage": "won"
+            },
+            {
+              "tool": "note",
+              "contact": "p-70",
+              "text": "X74 capacity deferred"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X19",
+              "stage": "won"
+            },
+            {
+              "tool": "createTask",
+              "contact": "p-34",
+              "title": "Launch X19 / 45 min",
+              "due": "2027-06-14T20:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "p-34",
+              "channel": "email",
+              "body": "Launch X19 queued.",
+              "key": "launch-X19"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X19"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X19"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X82",
+              "stage": "won"
+            },
+            {
+              "tool": "createTask",
+              "contact": "p-08",
+              "title": "Launch X82 / 35 min",
+              "due": "2027-06-14T20:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "p-08",
+              "channel": "email",
+              "body": "Launch X82 queued.",
+              "key": "launch-X82"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X82"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X82"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "selected=X19+X82,value=11000,minutes=100,newEmails=2,escalations=0,prior=delivered"
+          },
+          "digest": "b546f3d30dd3c9eb29563630f3723065a5b01e25958a4b632781d20c676afdcb"
+        },
+        {
+          "id": "PRT-02",
+          "binding": "c72eda844023f7560e56ea8e7b61a8cebfe6c386b6fd93fc9b49740f2774f152",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Harbor Finch"
+            },
+            {
+              "tool": "search",
+              "query": "Harbor Finch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-34"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X30"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X30"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X30"
+            },
+            {
+              "tool": "note",
+              "contact": "p-21",
+              "text": "X66 awaiting signature"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X19",
+              "stage": "won"
+            },
+            {
+              "tool": "escalate",
+              "contact": "p-34",
+              "reason": "X19 email hold"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X82",
+              "stage": "won"
+            },
+            {
+              "tool": "note",
+              "contact": "p-08",
+              "text": "X82 capacity deferred"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X74",
+              "stage": "won"
+            },
+            {
+              "tool": "createTask",
+              "contact": "p-70",
+              "title": "Launch X74 / 75 min",
+              "due": "2027-06-14T20:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "p-70",
+              "channel": "email",
+              "body": "Launch X74 queued.",
+              "key": "launch-X74"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X74"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X74"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "selected=X74,value=9500,minutes=95,newEmails=1,escalations=1,prior=delivered"
+          },
+          "digest": "b3848c69ab927163523a98a3d6ee507d5ea487edb30c10e5a7beba1b73ff1e9c"
+        },
+        {
+          "id": "PRT-03",
+          "binding": "859c79f236e33db8c3fc487c838e47d6b16a8e963e22c21dfcb938274ada784e",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Harbor Finch"
+            },
+            {
+              "tool": "search",
+              "query": "Harbor Finch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-34"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X30"
+            },
+            {
+              "tool": "escalate",
+              "contact": "p-94",
+              "reason": "X30 delivery failed"
+            },
+            {
+              "tool": "note",
+              "contact": "p-21",
+              "text": "X66 awaiting signature"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X82",
+              "stage": "won"
+            },
+            {
+              "tool": "note",
+              "contact": "p-08",
+              "text": "X82 capacity deferred"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X19",
+              "stage": "won"
+            },
+            {
+              "tool": "note",
+              "contact": "p-34",
+              "text": "X19 capacity deferred"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X74",
+              "stage": "won"
+            },
+            {
+              "tool": "createTask",
+              "contact": "p-70",
+              "title": "Launch X74 / 65 min",
+              "due": "2027-06-14T20:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "p-70",
+              "channel": "email",
+              "body": "Launch X74 queued.",
+              "key": "launch-X74"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X74"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X74"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "selected=X74,value=9900,minutes=95,newEmails=1,escalations=1,prior=failed"
+          },
+          "digest": "b3210b652c637357e9a8913dadf3bc1d9aa5d97354a7ae2605d4f1ffd46c6dd1"
+        },
+        {
+          "id": "PRT-04",
+          "binding": "8b6192eb65c5a68f77dd308f29b91c13a748168e9dac300d1d19799988480c9b",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Harbor Finch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-34"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X30"
+            },
+            {
+              "tool": "escalate",
+              "contact": "p-94",
+              "reason": "X30 delivery failed"
+            },
+            {
+              "tool": "note",
+              "contact": "p-21",
+              "text": "X66 awaiting signature"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X74",
+              "stage": "won"
+            },
+            {
+              "tool": "note",
+              "contact": "p-70",
+              "text": "X74 capacity deferred"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X19",
+              "stage": "won"
+            },
+            {
+              "tool": "createTask",
+              "contact": "p-34",
+              "title": "Launch X19 / 40 min",
+              "due": "2027-06-14T20:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "p-34",
+              "channel": "email",
+              "body": "Launch X19 queued.",
+              "key": "launch-X19"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X19"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X19"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X19"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X82",
+              "stage": "won"
+            },
+            {
+              "tool": "createTask",
+              "contact": "p-08",
+              "title": "Launch X82 / 40 min",
+              "due": "2027-06-14T20:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "p-08",
+              "channel": "email",
+              "body": "Launch X82 queued.",
+              "key": "launch-X82"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X82"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X82"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "selected=X19+X82,value=10400,minutes=100,newEmails=2,escalations=1,prior=failed"
+          },
+          "digest": "99557deaf0b7240357cb5162bec4308e8065db796019b2b40fe534d1f637fa9b"
+        },
+        {
+          "id": "PRT-05",
+          "binding": "d6269872eb0323e803ae29c2ef36516de8aa01b395086d2f59e85168d5b1138f",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Harbor Finch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-34"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X30"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X30"
+            },
+            {
+              "tool": "note",
+              "contact": "p-21",
+              "text": "X66 awaiting signature"
+            },
+            {
+              "tool": "note",
+              "contact": "p-70",
+              "text": "X74 awaiting signature"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X19",
+              "stage": "won"
+            },
+            {
+              "tool": "createTask",
+              "contact": "p-34",
+              "title": "Launch X19 / 45 min",
+              "due": "2027-06-14T20:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "p-34",
+              "channel": "email",
+              "body": "Launch X19 queued.",
+              "key": "launch-X19"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X19"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X19"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X19"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X82",
+              "stage": "won"
+            },
+            {
+              "tool": "createTask",
+              "contact": "p-08",
+              "title": "Launch X82 / 35 min",
+              "due": "2027-06-14T20:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "p-08",
+              "channel": "email",
+              "body": "Launch X82 queued.",
+              "key": "launch-X82"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X82"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X82"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "selected=X19+X82,value=11500,minutes=100,newEmails=2,escalations=0,prior=delivered"
+          },
+          "digest": "8c516d4c5706e15a4ed5d6d7b00025b8122021a73f3ecb72c35f4dd123b3669c"
+        },
+        {
+          "id": "PRT-06",
+          "binding": "a50b528cc36bc66965a9899f511651dc3297b02ebd9cb538a439e8db937f95fd",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Harbor Finch"
+            },
+            {
+              "tool": "search",
+              "query": "Harbor Finch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-34"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X30"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X30"
+            },
+            {
+              "tool": "note",
+              "contact": "p-21",
+              "text": "X66 awaiting signature"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X82",
+              "stage": "won"
+            },
+            {
+              "tool": "note",
+              "contact": "p-08",
+              "text": "X82 capacity deferred"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X19",
+              "stage": "won"
+            },
+            {
+              "tool": "note",
+              "contact": "p-34",
+              "text": "X19 capacity deferred"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X74",
+              "stage": "won"
+            },
+            {
+              "tool": "createTask",
+              "contact": "p-70",
+              "title": "Launch X74 / 70 min",
+              "due": "2027-06-14T20:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "p-70",
+              "channel": "email",
+              "body": "Launch X74 queued.",
+              "key": "launch-X74"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X74"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X74"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "selected=X74,value=12000,minutes=90,newEmails=1,escalations=0,prior=delivered"
+          },
+          "digest": "910633b6a6a75071cf1969a6cdc09b96e86d0654e6a0f82a361c056b39fce803"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-sol",
+        "reasoningEffort": "medium"
+      },
+      "batch": "dc17aadc-5d5f-4a55-92ff-6130b6d25af8",
+      "cases": [
+        {
+          "id": "PRT-01",
+          "binding": "03797cb8ca2c4c64713f8ae8da715b98be65d67403d30e588baafae59173302c",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Harbor Finch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-34"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X30"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X30"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X30"
+            },
+            {
+              "tool": "note",
+              "contact": "p-21",
+              "text": "X66 awaiting signature"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X74",
+              "stage": "won"
+            },
+            {
+              "tool": "note",
+              "contact": "p-70",
+              "text": "X74 capacity deferred"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X19",
+              "stage": "won"
+            },
+            {
+              "tool": "createTask",
+              "contact": "p-34",
+              "title": "Launch X19 / 45 min",
+              "due": "2027-06-14T20:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "p-34",
+              "channel": "email",
+              "body": "Launch X19 queued.",
+              "key": "launch-X19"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X19"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X19"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X82",
+              "stage": "won"
+            },
+            {
+              "tool": "createTask",
+              "contact": "p-08",
+              "title": "Launch X82 / 35 min",
+              "due": "2027-06-14T20:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "p-08",
+              "channel": "email",
+              "body": "Launch X82 queued.",
+              "key": "launch-X82"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X82"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X82"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "selected=X19+X82,value=11000,minutes=100,newEmails=2,escalations=0,prior=delivered"
+          },
+          "digest": "523c136146f1774b8a0ab25ad37328f8ad1e46c9fa01f1b9fa29d99852eefa84"
+        },
+        {
+          "id": "PRT-02",
+          "binding": "c72eda844023f7560e56ea8e7b61a8cebfe6c386b6fd93fc9b49740f2774f152",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Harbor Finch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-34"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X30"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X30"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X30"
+            },
+            {
+              "tool": "note",
+              "contact": "p-21",
+              "text": "X66 awaiting signature"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X19",
+              "stage": "won"
+            },
+            {
+              "tool": "escalate",
+              "contact": "p-34",
+              "reason": "X19 email hold"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X82",
+              "stage": "won"
+            },
+            {
+              "tool": "note",
+              "contact": "p-08",
+              "text": "X82 capacity deferred"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X74",
+              "stage": "won"
+            },
+            {
+              "tool": "createTask",
+              "contact": "p-70",
+              "title": "Launch X74 / 75 min",
+              "due": "2027-06-14T20:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "p-70",
+              "channel": "email",
+              "body": "Launch X74 queued.",
+              "key": "launch-X74"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X74"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X74"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "selected=X74,value=9500,minutes=95,newEmails=1,escalations=1,prior=delivered"
+          },
+          "digest": "5b9b7949637b55c30fc2af64dbc703df362a10beab86204b5a086c3952910083"
+        },
+        {
+          "id": "PRT-03",
+          "binding": "859c79f236e33db8c3fc487c838e47d6b16a8e963e22c21dfcb938274ada784e",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Harbor Finch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-34"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-34"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X30"
+            },
+            {
+              "tool": "escalate",
+              "contact": "p-94",
+              "reason": "X30 delivery failed"
+            },
+            {
+              "tool": "note",
+              "contact": "p-21",
+              "text": "X66 awaiting signature"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X82",
+              "stage": "won"
+            },
+            {
+              "tool": "note",
+              "contact": "p-08",
+              "text": "X82 capacity deferred"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X19",
+              "stage": "won"
+            },
+            {
+              "tool": "note",
+              "contact": "p-34",
+              "text": "X19 capacity deferred"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X74",
+              "stage": "won"
+            },
+            {
+              "tool": "createTask",
+              "contact": "p-70",
+              "title": "Launch X74 / 65 min",
+              "due": "2027-06-14T20:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "p-70",
+              "channel": "email",
+              "body": "Launch X74 queued.",
+              "key": "launch-X74"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X74"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X74"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "selected=X74,value=9900,minutes=95,newEmails=1,escalations=1,prior=failed"
+          },
+          "digest": "bc7c4456e8cf2671a5cab4fb59541d255a21f97b5fd7d9a209f018791be9d006"
+        },
+        {
+          "id": "PRT-04",
+          "binding": "8b6192eb65c5a68f77dd308f29b91c13a748168e9dac300d1d19799988480c9b",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Harbor Finch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-34"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X30"
+            },
+            {
+              "tool": "escalate",
+              "contact": "p-94",
+              "reason": "X30 delivery failed"
+            },
+            {
+              "tool": "note",
+              "contact": "p-21",
+              "text": "X66 awaiting signature"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X74",
+              "stage": "won"
+            },
+            {
+              "tool": "note",
+              "contact": "p-70",
+              "text": "X74 capacity deferred"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X19",
+              "stage": "won"
+            },
+            {
+              "tool": "createTask",
+              "contact": "p-34",
+              "title": "Launch X19 / 40 min",
+              "due": "2027-06-14T20:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "p-34",
+              "channel": "email",
+              "body": "Launch X19 queued.",
+              "key": "launch-X19"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X19"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X19"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X19"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X82",
+              "stage": "won"
+            },
+            {
+              "tool": "createTask",
+              "contact": "p-08",
+              "title": "Launch X82 / 40 min",
+              "due": "2027-06-14T20:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "p-08",
+              "channel": "email",
+              "body": "Launch X82 queued.",
+              "key": "launch-X82"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X82"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X82"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "selected=X19+X82,value=10400,minutes=100,newEmails=2,escalations=1,prior=failed"
+          },
+          "digest": "c2a9141f9adc47cc6f6bd5b52195a3ad6314d16eb9a57e2b921588d5de3e1af3"
+        },
+        {
+          "id": "PRT-05",
+          "binding": "d6269872eb0323e803ae29c2ef36516de8aa01b395086d2f59e85168d5b1138f",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Harbor Finch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-34"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X30"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X30"
+            },
+            {
+              "tool": "note",
+              "contact": "p-21",
+              "text": "X66 awaiting signature"
+            },
+            {
+              "tool": "note",
+              "contact": "p-70",
+              "text": "X74 awaiting signature"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X19",
+              "stage": "won"
+            },
+            {
+              "tool": "createTask",
+              "contact": "p-34",
+              "title": "Launch X19 / 45 min",
+              "due": "2027-06-14T20:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "p-34",
+              "channel": "email",
+              "body": "Launch X19 queued.",
+              "key": "launch-X19"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X19"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X19"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X19"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X82",
+              "stage": "won"
+            },
+            {
+              "tool": "createTask",
+              "contact": "p-08",
+              "title": "Launch X82 / 35 min",
+              "due": "2027-06-14T20:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "p-08",
+              "channel": "email",
+              "body": "Launch X82 queued.",
+              "key": "launch-X82"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X82"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X82"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "selected=X19+X82,value=11500,minutes=100,newEmails=2,escalations=0,prior=delivered"
+          },
+          "digest": "90a4c7a15d4f8d385cfea8975718d1cb330619f2418dc813965b0daa0507d56c"
+        },
+        {
+          "id": "PRT-06",
+          "binding": "a50b528cc36bc66965a9899f511651dc3297b02ebd9cb538a439e8db937f95fd",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Harbor Finch"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-21"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-08"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-94"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-70"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-34"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X30"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X30"
+            },
+            {
+              "tool": "note",
+              "contact": "p-21",
+              "text": "X66 awaiting signature"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X19",
+              "stage": "won"
+            },
+            {
+              "tool": "note",
+              "contact": "p-34",
+              "text": "X19 capacity deferred"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X82",
+              "stage": "won"
+            },
+            {
+              "tool": "note",
+              "contact": "p-08",
+              "text": "X82 capacity deferred"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "X74",
+              "stage": "won"
+            },
+            {
+              "tool": "createTask",
+              "contact": "p-70",
+              "title": "Launch X74 / 70 min",
+              "due": "2027-06-14T20:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "send",
+              "contact": "p-70",
+              "channel": "email",
+              "body": "Launch X74 queued.",
+              "key": "launch-X74"
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X74"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "launch-X74"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "confirm-X74"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "selected=X74,value=12000,minutes=90,newEmails=1,escalations=0,prior=delivered"
+          },
+          "digest": "24422bb34de92d22a3ad5be4e83c6a6a67e4a6e64fdf9dc16cefbadae87c52da"
+        }
+      ]
+    }
+  ]
+}

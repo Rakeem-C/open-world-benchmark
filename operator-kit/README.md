@@ -142,3 +142,17 @@ npm run --silent operator:report -- --meeting RUN_DIRECTORY
 The pilot listens on loopback. Finish the eight cases using the pilot protocol before reporting. To run a reviewed connector with the prepared offline runtime, use `npm run operator:batch -- --meeting --offline --connector ./policy.mjs`. Supply one complete run directory per repeat to the report command. The batch tests exercise scripted controls and cannot establish a model score.
 
 Run `node --import tsx scripts/verify-meeting.ts` to replay all 16 recorded trials and verify the connector hash. This verifies the recorded tool actions and grades. The model labels come from local sessions.
+
+## Portfolio reconciliation
+
+Use `--portfolio` for six synthetic cases (PRT-01 through PRT-06). Each case spans multiple opportunities sharing limited capacity. Check current permissions, reconcile interrupted work and distinguish a signed commitment from tentative interest before acting. The grader checks the batch together so finishing one opportunity cannot compensate for a missed or unauthorized change on another.
+
+```sh
+npm run --silent operator -- PRT-01
+npm run operator:pilot -- --portfolio
+npm run --silent operator:report -- --portfolio RUN_DIRECTORY
+```
+
+To evaluate a connector, follow the offline runtime setup in `docs/operator-batch.md`, then run `npm run operator:batch -- --portfolio --offline --connector ./policy.mjs`. Pass the complete output directory for each repeat to the report command. The Codex runner also accepts `--portfolio`. Choose one suite per run and use the same flag for reporting. The 50-case `--full` roster stays unchanged.
+
+Run `node --import tsx scripts/verify-portfolio.ts` to replay the recorded portfolio trials against the local connector hash. Each pair changes one decision input. The independent calculator enumerates all 16 subsets and verifies the unique optimum. The simulations use fictional data and locally recorded session identities.
