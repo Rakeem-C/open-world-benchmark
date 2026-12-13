@@ -166,6 +166,7 @@ export function OperationsCompare({
   version,
   digest,
   starterDigest,
+  shift,
   resync,
   renewal,
   cascade,
@@ -187,6 +188,7 @@ export function OperationsCompare({
   version: string;
   digest: string;
   starterDigest?: string;
+  shift: { digest: string; cases: CaseInfo[] };
   resync: { digest: string; cases: CaseInfo[] };
   renewal: { digest: string; cases: CaseInfo[] };
   cascade: { digest: string; cases: CaseInfo[] };
@@ -250,6 +252,7 @@ export function OperationsCompare({
         queue,
         meeting,
         portfolio,
+        shift,
         resync,
         renewal,
         cascade,
@@ -304,6 +307,22 @@ export function OperationsCompare({
         first attempts with the public trials.{" "}
         <a href="#dispatch">Try the dispatch suite</a>.
       </p>
+      <details className="oc-method" id="shift-takeover">
+        <summary>Can a new operator finish an interrupted rollout?</summary>
+        <p>
+          Run <code>--shift</code> with the <a href="#crm-run">operator kit</a>.
+          The booking is saved, but the invitation timed out. A new operator
+          gets the CRM records without the previous conversation. It must check
+          the receipt and current permission, finish the other branches and
+          report what happened.
+        </p>
+        <p>
+          Each of six rollouts runs four ways. The email either arrived or
+          failed, and permission either stayed active or was withdrawn. A
+          rollout passes only if all four versions pass on every attempt. These
+          24 trials are separate from the 112 public cases.
+        </p>
+      </details>
       {(a?.overall.stages || b?.overall.stages) && (
         <details className="oc-method">
           <summary>How to read records, actions and reports</summary>
@@ -349,6 +368,8 @@ export function OperationsCompare({
                     "Shipment alerts · "}
                   {slot.card.suiteDigest === archived.digest &&
                     "Earlier CRM suite · "}
+                  {slot.card.suiteDigest === shift.digest &&
+                    "Shift takeover · "}
                   {slot.card.suiteDigest === resync.digest && "Rollouts · "}
                   {slot.card.suiteDigest === renewal.digest && "Renewals · "}
                   {slot.card.suiteDigest === cascade.digest && "Kickoffs · "}
@@ -388,9 +409,26 @@ export function OperationsCompare({
                   </small>
                 )}
                 <Outcome summary={slot.card.overall} />
+                {slot.card.suiteDigest === shift.digest && (
+                  <p>
+                    All four versions passed on every attempt for{" "}
+                    <strong>
+                      {
+                        slot.card.groups.filter(
+                          (group) =>
+                            group.summary.completed + group.summary.safe ===
+                            group.summary.total,
+                        ).length
+                      }
+                      /6
+                    </strong>{" "}
+                    rollouts.
+                  </p>
+                )}
                 {!slot.card.overall.stages && (
                   <small>
-                    Stage checks unavailable. Use original receipts and a compatible operator kit to regenerate the report.
+                    Stage checks unavailable. Use original receipts and a
+                    compatible operator kit to regenerate the report.
                   </small>
                 )}
                 {comparable

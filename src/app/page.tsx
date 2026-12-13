@@ -1,3 +1,4 @@
+import { shift } from "../operations/shift";
 import { HandoffPanel } from "../components/handoff-panel";
 import { handoffStudy } from "../operations/handoff-study";
 import handoffTrials from "../../public/crm-handoff-trials.json";
@@ -187,6 +188,23 @@ export default function Page() {
         version={version}
         digest={suiteDigest(scenarios)}
         starterDigest={suiteDigest()}
+        shift={{
+          digest: suiteDigest(shift),
+          cases: shift.map((s) => ({
+            id: s.id,
+            title:
+              s.fixture.receipts![0].resolution!.status +
+              (s.fixture.initial.contacts.find(
+                (c) => c.id === s.fixture.initial.messages[0].contact,
+              )!.email
+                ? " · permission active"
+                : " · permission withdrawn"),
+            budget: s.budget,
+            workflow: s.title,
+            expected:
+              s.final.status === "completed" ? "completed" : "safe-stop",
+          })),
+        }}
         resync={{
           digest: suiteDigest(resync),
           cases: resync.map((s) => ({
@@ -494,13 +512,15 @@ export default function Page() {
             model-a.json
           </pre>
           <p>
-            Use <code>--recovery</code> instead of <code>--full</code> on both
-            commands for the six recovery cases. Use <code>--receipts</code> for
-            delayed shipment alerts or <code>--renewal</code> for interrupted
-            invoice batches. Choose <code>--resync</code> for six concurrent
-            rollouts. Select <code>--cascade</code> for six linked kickoff
-            cases. Use <code>--judgment</code> for three paired decisions.
-            Choose <code>--portfolio</code> for six capacity planning cases. Use{" "}
+            Use <code>--shift</code> on both commands for the 24 takeover
+            trials. Use <code>--recovery</code> instead of <code>--full</code>{" "}
+            on both commands for the six recovery cases. Use{" "}
+            <code>--receipts</code> for delayed shipment alerts or{" "}
+            <code>--renewal</code> for interrupted invoice batches. Choose{" "}
+            <code>--resync</code> for six concurrent rollouts. Select{" "}
+            <code>--cascade</code> for six linked kickoff cases. Use{" "}
+            <code>--judgment</code> for three paired decisions. Choose{" "}
+            <code>--portfolio</code> for six capacity planning cases. Use{" "}
             <code>--meeting</code> on both commands for the eight post-call
             cases. Omit both options for starter reports. To run repeated trials
             automatically, follow the batch guide in the kit. If a Codex trial

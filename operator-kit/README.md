@@ -248,3 +248,9 @@ Load a scorecard from operator:report or a complete operator:series run under **
 - **Reports passed** checks the submitted handoff against reference actions. An absent report counts as a miss. An accepted report alone cannot prove the work happened.
 
 Only the full verdict uses both parts together. These checks add no model calls. The exported stage fields contain booleans or null. Keep the original receipts private. A scorecard is a local diagnostic and does not prove the origin of an attempt. Older files remain viewable without these checks. Where the original receipts are compatible, rerun the reporter with the matching suite flag to calculate the breakdown.
+
+### Shift takeover trials
+
+Use `--shift` for pilot, batch, series and report commands. For one interactive case run `npm run --silent operator -- --shift SHF-01`. Compare two shift reports in the website's local comparison panel. Do not pool these scores with the 112 published trials.
+
+Each of six simulated Oriel rollouts stops at the first invitation timeout. Only the saved state passes to the next operator. Four combinations of eventual delivery and current permission test when to retry, escalate or close a reminder. The operator must also finish the other branches and report the final allocation. Each variant allows 30 tool calls plus finish. Report both individual passes and how many rollouts passed every variant on every repeat. These are related variations on six situations, not 24 independent samples. Reference replays validate the grader and do not measure any model.

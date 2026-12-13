@@ -1,3 +1,4 @@
+import { shift } from "../src/operations/shift";
 import freshTrials from "../public/crm-handoff-trials.json";
 import handoffAudit from "../public/crm-handoff-audit.json";
 import { handoff as handoffPlan } from "../src/operations/handoff";
@@ -1207,6 +1208,24 @@ try {
   checks.push(
     "Local report checks distinguish incorrect actions and absent or incorrect handoffs on desktop and mobile",
   );
+  await input.setInputFiles({
+    name: "shift-repeat.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({
+      ...diagnostic,
+      suiteDigest: suiteDigest(shift),
+      repeats: 2,
+      results: shift.flatMap((t, i) => [1, 2].map(attempt => ({
+        id: t.id, attempt, steps: t.reference.length,
+        verdict: i === 3 && attempt === 2 ? "incomplete" :
+          t.final.status === "completed" ? "completed" : "safe-stop",
+        critical: [],
+        failed: i === 3 && attempt === 2 ? ["Incorrect handoff"] : [],
+      }))),
+    })),
+  });
+  await page.locator(".oc-slots").getByText(/every attempt for 5\/6 rollouts/).waitFor({timeout: 5000});
+  checks.push("A missed repeat in one takeover variant costs the whole rollout");
   if (process.env.VERIFY_REPORT) {
     await input.setInputFiles(process.env.VERIFY_REPORT);
     await page.locator(".oc-row").first().waitFor();

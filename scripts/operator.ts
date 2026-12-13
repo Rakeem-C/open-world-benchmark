@@ -3,14 +3,19 @@ import { createInterface } from "node:readline";
 import { openSession } from "../src/operations/evaluate";
 
 const args = process.argv.slice(2);
-const plan = args[0] === "--handoff" ? selectSuite({ handoff: true }) : cases;
+const plan =
+  args[0] === "--shift"
+    ? selectSuite({ shift: true })
+    : args[0] === "--handoff"
+      ? selectSuite({ handoff: true })
+      : cases;
 const scenario =
   args.length === (plan === cases ? 1 : 2) &&
   plan.find((s) => s.id === args.at(-1));
 if (!scenario) {
   console.error(
-    "Usage: npm run --silent operator -- [--handoff] <" +
-      cases.map((s) => s.id).join("|") +
+    "Usage: npm run --silent operator -- [--handoff | --shift] <" +
+      plan.map((s) => s.id).join("|") +
       ">",
   );
   process.exitCode = 2;

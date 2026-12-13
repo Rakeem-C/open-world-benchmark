@@ -1,3 +1,4 @@
+import { shift } from "./shift";
 import { handoff, handoffV1 } from "./handoff";
 import { receipts } from "./receipts";
 import { renewal } from "./renewal";
@@ -50,6 +51,7 @@ export function inspectCheckpoint(value: unknown) {
     ...renewal,
     ...receipts,
     ...resync,
+    ...shift,
     ...handoff,
     ...handoffV1,
   ].find((s) => s.id === data.id && scenarioBinding(s) === data.binding);

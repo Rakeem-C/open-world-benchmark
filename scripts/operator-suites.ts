@@ -1,3 +1,4 @@
+import { shift } from "../src/operations/shift";
 import { handoff } from "../src/operations/handoff";
 import { screened } from "../src/operations/screened";
 import { receipts } from "../src/operations/receipts";
@@ -21,6 +22,7 @@ export const suiteOptions = {
   handoff: { type: "boolean" },
   screened: { type: "boolean" },
   crm: { type: "boolean" },
+  shift: { type: "boolean" },
   receipts: { type: "boolean" },
   renewal: { type: "boolean" },
   resync: { type: "boolean" },
@@ -43,6 +45,7 @@ export function selectSuite(flags: Flags) {
       .filter(Boolean).length > 1
   )
     throw Error("Choose one suite");
+  if (flags.shift) return shift;
   if (flags.receipts) return receipts;
   if (flags.handoff) return handoff;
   if (flags.screened) return screened;
