@@ -1,3 +1,4 @@
+import { handoff } from "../operations/handoff";
 import { screened } from "../operations/screened";
 import { receipts } from "../operations/receipts";
 import { originalCrm } from "../operations/public-roster";
@@ -169,6 +170,7 @@ export default function Page() {
       <OperationsCompare
         crm={crm}
         originalDigest={suiteDigest(originalCrm)}
+        handoffDigest={suiteDigest(handoff)}
         screenedDigest={suiteDigest(screened)}
         receipts={{
           digest: suiteDigest(receipts),
@@ -339,6 +341,16 @@ export default function Page() {
             </p>
             <a href="/crm-grader-audit.json" download>
               Download all 112 grader checks and write tests
+            </a>
+            <p>
+              Try <code>--handoff</code> for a separate 112-case run. It checks
+              for unsupported deletion claims and asks for more specific evidence
+              in ten reports. It rejects all tested denials, deletion claims and
+              report swaps. Other factual errors can still slip through. The
+              published model trials used the original instructions.
+            </p>
+            <a href="/crm-handoff-audit.json" download>
+              Download stricter report checks and transcript replay
             </a>
             <p>Core archive · The original 50 cases</p>
             <a href="/crm-write-audit.json" download>

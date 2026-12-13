@@ -126,6 +126,7 @@ export function OperationsCompare({
   crm,
   receipts,
   originalDigest,
+  handoffDigest,
   screenedDigest,
   version,
   digest,
@@ -143,6 +144,7 @@ export function OperationsCompare({
   cases,
 }: {
   originalDigest: string;
+  handoffDigest: string;
   screenedDigest: string;
   receipts: { digest: string; cases: CrmReference[] };
   crm: { digest: string; cases: CrmReference[] };
@@ -172,6 +174,7 @@ export function OperationsCompare({
   const comparable = [
     crm,
     archived,
+    { digest: handoffDigest, cases: crm.cases },
     receipts,
     {
       digest: screenedDigest,
@@ -282,6 +285,8 @@ export function OperationsCompare({
                   {slot.control && "Scripted control · "}
                   {slot.card.suiteDigest === screenedDigest &&
                     "Report checks · "}
+                  {slot.card.suiteDigest === handoffDigest &&
+                    "Stricter handoff · "}
                   {slot.card.suiteDigest === crm.digest && "All CRM · "}
                   {slot.card.suiteDigest === receipts.digest &&
                     "Shipment alerts · "}

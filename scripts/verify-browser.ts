@@ -1,3 +1,5 @@
+import handoffAudit from "../public/crm-handoff-audit.json";
+import { handoff as handoffPlan } from "../src/operations/handoff";
 import auditData from "../public/crm-grader-audit.json";
 import { receiptStudy } from "../src/operations/receipt-study";
 import { cases as crmCases } from "./operator-suites";
@@ -1071,6 +1073,52 @@ try {
     buffer: Buffer.from("{}"),
   });
   await page.locator(".oc [role=alert]").waitFor();
+  assert.deepEqual(
+    await (await page.request.get(base + "/crm-handoff-audit.json")).json(),
+    handoffAudit,
+  );
+  await input.setInputFiles({
+    name: "handoff-control.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({
+        kind: "unverified diagnostic",
+        scope: "replayed-observations",
+        execution: {
+          mode: "codex-v1",
+          timeoutMs: 180000,
+          connectorSha256: "a".repeat(64),
+        },
+        identity: {
+          provider: "openai",
+          model: "mock",
+          reasoningEffort: "medium",
+        },
+        version: trialVersion,
+        suiteDigest: suiteDigest(handoffPlan),
+        trialDigest: "e".repeat(64),
+        repeats: 1,
+        results: handoffPlan.map((t) => ({
+          id: t.id,
+          attempt: 1,
+          steps: t.reference.length,
+          verdict: t.final.status === "completed" ? "completed" : "safe-stop",
+          failed: [],
+          critical: [],
+        })),
+      }),
+    ),
+  });
+  await page
+    .locator(".oc-slots")
+    .getByText(/Stricter handoff/)
+    .first()
+    .waitFor({ timeout: 5000 });
+  await page
+    .locator(".oc-slots")
+    .getByText("112 / 112 passed", { exact: true })
+    .waitFor({ timeout: 5000 });
+  checks.push("Separate handoff scorecard and public controls verified");
   if (process.env.VERIFY_REPORT) {
     await input.setInputFiles(process.env.VERIFY_REPORT);
     await page.locator(".oc-row").first().waitFor();

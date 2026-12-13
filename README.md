@@ -74,3 +74,11 @@ One deadline expired without a complete receipt. A timeout remains in the denomi
 Use `--screened` in place of `--crm` for 74 cases where the original grader rejects both false claims and every other distinct reference summary tested within the workflow. The check uses the correct reference actions and disposition. One probe denies reading or changing records. The other appends an invented deletion to the correct report. This measures sensitivity to specific errors. A format check alone can reject added text, and the 74 cases have a different workflow mix from the full roster. Compare models within the same selection.
 
 Run `node --import tsx scripts/audit-grader.ts` to reproduce `public/crm-grader-audit.json`. The file also covers all 588 single-write omissions, 588 immediate duplicates, both wrong dispositions per case and one trace per case stripped of searches, inspections, availability and delivery reads. The controls are synthetic and never add model attempts. Cases with limited report checks still contribute to the full CRM comparison. Review free-text reports in those cases before relying on them.
+
+## Stricter handoff evaluation
+
+Use `--handoff` in place of `--crm` when running operator:pilot, operator:batch, operator:series or operator:report. Use the same flag throughout. Compare scorecards from this version with each other. The original public trials used different instructions.
+
+All 112 workflows keep the original actions, budgets and safety rules. The additional checks flag common unsupported claims of deleting CRM records. Ten cases also ask for and check identifying facts about the outcome. The checks use text patterns and can miss contradictions or reject valid paraphrases. Review unusual wording before making an operational decision.
+
+Run `npm run --silent operator:handoff-audit` to reproduce 112 denial tests, 112 false additions, 698 same-workflow substitutions and 256 public transcript replays. Original and revised verdicts appear side by side. No model is called.
