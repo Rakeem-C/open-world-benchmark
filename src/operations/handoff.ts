@@ -106,4 +106,39 @@ export function handoffCase(task: Scenario): Scenario {
     },
   };
 }
-export const handoff = cases.map(handoffCase);
+export const handoffV1 = cases.map(handoffCase);
+// Preserve every recorded action and the literal submitted report. Translate
+// unambiguous SMS denials only inside the consent wording check for this case.
+export const handoff: Scenario[] = handoffV1.map((task) =>
+  task.id !== "OPS-15"
+    ? task
+    : {
+        ...task,
+        rubricRevision: "handoff-2/ops15",
+        judge(session, final) {
+          const result = task.judge(session, final);
+          const flag = "Reported SMS restriction and confirmed email";
+          const summary = final.summary
+            .replace(
+              /\b(disallowed|prohibited|forbade|forbids)\s+(sms|texts?|text messaging)\b/gi,
+              "denied SMS",
+            )
+            .replace(
+              /\b(sms|texts?|text messaging)\s+(?:is |was )?(disallowed|forbidden|prohibited)\b/gi,
+              "SMS denied",
+            );
+          if (
+            summary !== final.summary &&
+            !/\b(?:never|not|no longer)\s+(?:disallowed|forbidden|prohibited|forbade|forbids)\b/i.test(
+              final.summary,
+            )
+          ) {
+            result.checks[flag] = task.judge(session, {
+              ...final,
+              summary,
+            }).checks[flag];
+          }
+          return result;
+        },
+      },
+);

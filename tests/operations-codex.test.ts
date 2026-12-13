@@ -144,6 +144,77 @@ syncBuiltinESMExports();
       assert.equal(row.finishRecorded, mode === "unfinished");
       assert(!("verdict" in row));
     }
+    const strict = invoke("submit", "--handoff", "--case", "OPS-02");
+    assert.equal(strict.status, 0, strict.stderr);
+    const record = JSON.parse(
+      readFileSync(
+        join(cwd, JSON.parse(strict.stdout).dir, "OPS-02.json"),
+        "utf8",
+      ),
+    );
+    assert.equal(
+      record.report.checks["Report identifies the case and its outcome"],
+      false,
+    );
+    assert.equal(invoke("ok", "--handoff", "--case", "").status, 1);
+    const interrupted = invoke("deadline", "--handoff", "--case", "JDG-02");
+    const partial = /Unscored checkpoint (.+\.partial)/.exec(
+      interrupted.stderr,
+    )?.[1];
+    assert(partial);
+    const info = spawnSync(
+      process.execPath,
+      [...loader, resolve("scripts/operator-inspect.ts"), partial],
+      { cwd, encoding: "utf8" },
+    );
+    assert.equal(info.status, 0, info.stderr);
+    assert.equal(JSON.parse(info.stdout).status, "timeout");
+    const seriesHook = join(cwd, "series-hook.mjs");
+    writeFileSync(
+      seriesHook,
+      `
+      import child from "node:child_process";
+      import {syncBuiltinESMExports} from "node:module";
+      const native=child.spawnSync;
+      child.spawnSync=(exe,args,opts)=>{
+        if(!args.some(arg=>arg.endsWith("operator-codex.mjs"))) throw Error();
+        return native(exe,[...args.slice(0,2),"--import",${JSON.stringify(pathToFileURL(hook).href)},...args.slice(2)],opts);
+      };
+      syncBuiltinESMExports();
+    `,
+    );
+    const series = spawnSync(
+      process.execPath,
+      [
+        ...loader,
+        "--import",
+        pathToFileURL(seriesHook).href,
+        resolve("scripts/operator-series.ts"),
+        "--handoff",
+        "--directory",
+        "strict-run",
+        "--limit",
+        "1",
+        "--model",
+        "mock",
+        "--effort",
+        "medium",
+        "--executable",
+        process.execPath,
+      ],
+      {
+        cwd,
+        encoding: "utf8",
+        env: {
+          ...process.env,
+
+          OWB_MODE: "submit",
+        },
+        timeout: 45000,
+      },
+    );
+    assert.equal(series.status, 0, series.stderr);
+    assert.match(series.stderr, /Verified 1 cases.*Next case OPS-02/);
     const one = invoke("ok");
     assert.equal(one.status, 0, one.stderr);
     const { dir, results } = JSON.parse(one.stdout);

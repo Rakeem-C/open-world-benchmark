@@ -53,10 +53,11 @@ function options() {
   if (
     tokens.length !== Object.keys(values).length ||
     [
-      values.case,
+      values.handoff ? undefined : values.case,
       values.starter,
       ...Object.keys(suiteOptions).map((k) => values[k]),
     ].filter((x) => x !== undefined).length > 1 ||
+    values.case === "" ||
     !isAbsolute(values.executable ?? "") ||
     !/^[a-zA-Z0-9._:-]{1,100}$/.test(values.model ?? "") ||
     !["none", "minimal", "low", "medium", "high", "xhigh", "ultra"].includes(
@@ -66,7 +67,9 @@ function options() {
     throw new Error();
   const plan =
     values.starter || Object.keys(suiteOptions).some((k) => values[k])
-      ? selectSuite(values)
+      ? selectSuite(values).filter(
+          (task) => !values.case || task.id === values.case,
+        )
       : cases.filter((s) => s.id === (values.case ?? "OPS-01"));
   if (!plan.length) throw new Error();
   return { ...values, plan };
@@ -427,7 +430,7 @@ try {
 } catch (error) {
   console.error(
     !opts
-      ? "Usage: --executable ABSOLUTE_PATH --model ID --effort LEVEL [--case OPS-01 | --starter | --full | --recovery | --dispatch]"
+      ? "Usage: --executable ABSOLUTE_PATH --model ID --effort LEVEL [--handoff [--case OPS-01] | --case OPS-01 | --starter | --full | --recovery | --dispatch]"
       : error instanceof TrialError
         ? error.message
         : "Trial failed",

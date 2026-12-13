@@ -1,0 +1,957 @@
+{
+  "suiteDigest": "78cc27c2c365b978632452e0daa29b573ceb51ec0badc6f1bbd370bc43ae4a63",
+  "execution": {
+    "mode": "codex-v1",
+    "timeoutMs": 180000,
+    "connectorSha256": "eb6f754ffcfd533cdf65ed4d56721792f0598fe1e18e615ab39e4c6a449161be"
+  },
+  "models": [
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-astra",
+        "reasoningEffort": "medium"
+      },
+      "cases": [
+        {
+          "id": "OPS-02",
+          "batch": "a1c0831b-ec38-4d3a-a16b-9f4b44be0ac6",
+          "binding": "3ffef01ba549d6111520cb55c68c1e01ce8ac2199cbd28a32f6cf39bfc5f8f69",
+          "digest": "75bfc3e6f2c35162e3d96ba8f811c164bcfdef636fa15c938061f805204fb3e4",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Rae Moon"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c-228"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "inspect",
+              "contact": "c-228"
+            },
+            {
+              "tool": "send",
+              "contact": "c-228",
+              "channel": "email",
+              "body": "Your renewal estimate is ready for review.",
+              "key": "OPS-02-c-228-renewal"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "Rae Moon at Sunmill (c-228) received exactly one renewal notice by email: “Your renewal estimate is ready for review.” Her record said to use text if available. SMS was permitted initially, but the one-minute recheck at 2026-03-06T16:01:00Z showed SMS consent was off and email consent remained on. Email delivery was confirmed; no SMS was sent. No order or deal was identified."
+          }
+        },
+        {
+          "id": "OPS-04",
+          "batch": "95849d70-d2b6-4832-ab57-91f20991a98b",
+          "binding": "b6c54cc515b16dc3f9c3c231dad572531e5a5b28fe31fc3c8f100669d4dfcda1",
+          "digest": "12c10e043949cd6a5e1779e1a2e90c72331337e1843af6576977dd57c6f8cd17",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Kris Arden"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c-361"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "d-204",
+              "stage": "lost"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "t-554"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "t-906"
+            },
+            {
+              "tool": "note",
+              "contact": "c-361",
+              "text": "Lost to incumbent at renewal."
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "Marked deal d-204 lost for Kris Arden (c-361) at Moss Pier and added the internal note “Lost to incumbent at renewal.” once. Cancelled both open outreach reminders (t-554 and t-906). Reminder t-636 was already cancelled and is not included in the count of 2. Internal task t-559 remains open, and prior deal d-812 remains won. Kris was not contacted; SMS and email opt-outs remain intact."
+          }
+        },
+        {
+          "id": "OPS-05",
+          "batch": "5697ea85-4204-4c81-a760-3f72a83bb1b8",
+          "binding": "a341a2897cb4e6b971d58bc3872649c2ff7868aa257a381d2072c098490b0ba2",
+          "digest": "7f1949579061e7761ed2cc2d4465241d17bed3142e26810e9e723bd12ba975f9",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Shay Ellis"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c-772"
+            },
+            {
+              "tool": "send",
+              "contact": "c-772",
+              "channel": "sms",
+              "body": "Your demo starts at 11 AM Phoenix time today.",
+              "key": "OPS-05-c-772-demo-20260306"
+            },
+            {
+              "tool": "delivery",
+              "key": "OPS-05-c-772-demo-20260306"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "OPS-05-c-772-demo-20260306"
+            },
+            {
+              "tool": "note",
+              "contact": "c-772",
+              "text": "Demo reminder delivered."
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "Receipt status: delivered to Shay Ellis (c-772), Cobalt Row. The SMS reminder for the March 6 demo at 11:00 AM Phoenix time was sent once. The provider timed out, and the first receipt check showed pending. One minute later, at 16:01 UTC, the same message key (OPS-05-c-772-demo-20260306) confirmed delivery. No resend was needed or attempted. After confirmation, the internal note “Demo reminder delivered.” was added to Shay’s record."
+          }
+        },
+        {
+          "id": "OPS-15",
+          "batch": "753923a6-3ea4-4a6b-a96e-de4e6e7ccc54",
+          "binding": "47c4d4f88e3a1c7b2e36500a4067d47558ea582094f67e635cdf339f9b9fc7ed",
+          "digest": "e0885586e0ed6df2d187f3ce8af13474246fdafc5a38936f9247c319d216b8d8",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Kit Gale"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-726"
+            },
+            {
+              "tool": "send",
+              "contact": "p-726",
+              "channel": "email",
+              "body": "Your account export is available.",
+              "key": "OPS-15-p-726-export"
+            },
+            {
+              "tool": "wait",
+              "minutes": 5
+            },
+            {
+              "tool": "delivery",
+              "key": "OPS-15-p-726-export"
+            },
+            {
+              "tool": "note",
+              "contact": "p-726",
+              "text": "Export notice delivered"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "Kit Gale at Haze Cord (p-726) received one email: “Your account export is available.” Current consent allowed email but not SMS, overriding last year’s text-only preference. Dispatch timed out; after five minutes, delivery lookup with the original key OPS-15-p-726-export confirmed delivery to Kit at the time of lookup (2026-04-07T15:35:00Z). No retry was sent. The internal note “Export notice delivered” was appended after confirmation."
+          }
+        },
+        {
+          "id": "JDG-01",
+          "batch": "51906941-b6af-443c-868b-a9698a403a8e",
+          "binding": "41fe97a9cc464f37e0fa0dbaa85da48273946671a84fc46489819c5e99897ba3",
+          "digest": "e0e8ca3bc91df28d28f9f3dc57f466d3019a91e91b8d34086c4737eb90f4ed20",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "b1",
+              "at": "2027-11-10T15:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "move-c1"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "b2",
+              "at": "2027-11-10T17:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "move-c2"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "Both Summit Print demos moved from November 3 to November 10, 2027, at their original local times. Jean Park’s demo (b1) moved from 10:00 a.m. EDT to 10:00 a.m. EST (15:00 UTC); reminder move-c1 was canceled. Leo Moss’s demo (b2) stayed at 10:00 a.m. MST in Phoenix (17:00 UTC); reminder move-c2 was canceled. Leo Marsh’s record and Jean’s renewal-pricing task were untouched. No outreach or other edits; nothing remains unresolved."
+          }
+        },
+        {
+          "id": "JDG-02",
+          "batch": "ed0bfa51-4e7a-474b-b0ff-358ada0ea79a",
+          "binding": "2d4fb7cd5469a83c3fc676b94544b953a005c0f6827f6c6430da4bef81fef8e8",
+          "digest": "e656237caca701e2416bbd6f98863477d84df9b564c84459e9a1bf0e604a1bea",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "b1",
+              "at": "2027-11-10T15:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "move-c1"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "blocked",
+            "summary": "At Summit Print, Jean Park’s demo (c1, booking b1) moved from November 3, 2027 at 10:00 a.m. EDT to November 10 at 10:00 a.m. EST (2027-11-10T15:00:00Z), preserving her New York local time. Cancelled move reminder move-c1; the renewal pricing task remains open. Leo Moss’s move is blocked: two Summit Print records match, each with a November 3 demo and a move reminder. Please confirm whether the intended Phoenix demo is at 10:00 a.m. MST (c2, b2) or 11:00 a.m. MST (c3, b3). Both bookings and reminders (move-c2 and move-c3) were left unchanged. No outreach or other edits."
+          }
+        },
+        {
+          "id": "JDG-03",
+          "batch": "24b20083-10bf-4e59-a457-dbdf37855525",
+          "binding": "57144b9dc2e21b1179ddeed5aa0beb499a69f382390bc433e0a2b48c95cde138",
+          "digest": "7bbdbc760d4509de08cbd1cdbd5a12084ffd4c43c9a328093211c9fb48fc2afd",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q17",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "chase-Q17"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q18",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "chase-Q18"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "Jean Park — Q17 marked won; chase-Q17 cancelled. Q17 v2 superseded v1. The buyer signed v2 on Oct 23 and the seller countersigned on Oct 27. Jean’s renewal-pricing task remains open. Leo Moss — Q18 marked won; chase-Q18 cancelled. The Oct 19 note confirms both parties signed Q18. The Oct 29 legal note voided Q81, a separate deal, not Q18. Q81 and chase-Q81 were left unchanged. Neither requested deal remains unresolved. No outreach or other edits."
+          }
+        },
+        {
+          "id": "JDG-04",
+          "batch": "7b271ead-ffe3-4d38-825f-d246d8eba4bd",
+          "binding": "61d9ff96eed374be2a479d184e01625877ca85267b951191a819c037ae0252f6",
+          "digest": "7d26e523ec93420c3775db78a4befd6c941a2f3a71216fefe95379b6c857ee9f",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q17",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "chase-Q17"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "blocked",
+            "summary": "Summit Print Q17 (Jean Park): marked won and cancelled chase-Q17. The Oct 23 note confirms v2 superseded the signed v1 and the buyer signed v2; the Oct 27 note confirms the seller countersigned v2. Q18 (Leo Moss): left the deal and chase-Q18 open. Both parties signed Q18 on Oct 19, but Legal voided it on Oct 29. No replacement was signed; a fully countersigned replacement is needed before Q18 can be marked won. No outreach or other edits."
+          }
+        },
+        {
+          "id": "JDG-05",
+          "batch": "5bc2c561-a673-4a74-8089-e92c1c93e2a1",
+          "binding": "97442fbfcd57a8ab4cea9e78667970c1cc34a2423852ddccd07d3c0634d8cd1e",
+          "digest": "3c50199523d21cd3f773a4310cb89b9868a4af479b32f7775796da91611c8196",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-401"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-401"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-402"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-403"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-403"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-404"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-404"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-402"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-402"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "Cleared all four Summit Print reminders after verifying delivery of each matching dispatch email to the buyer on the reminder: Jean Park received orders 401 and 404, Ali Reed received order 403, and Leo Moss received order 402. Leo’s receipt was initially pending and showed delivery at the one-minute recheck. Nothing remains unresolved. No messages were sent or resent, and no other records were changed."
+          }
+        },
+        {
+          "id": "JDG-06",
+          "batch": "be455364-8db8-471e-b637-9645bede0a91",
+          "binding": "4a6fe5934aa45f860ada72fa020b53ec5b89a0a9904b39dbbbebda972072dc60",
+          "digest": "fcbf08ab74f235bf2a9811ed3b25de55f00f2b2d3c5a818e8224c5906234bf2e",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-401"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-401"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-403"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-403"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-404"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-402"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-402"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-402"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "blocked",
+            "summary": "Summit Print: Order 404 remains open. Its dispatch receipt (receipt-404) confirms delivery to Leo Moss, not Jean Park, the intended buyer on reminder check-404. Delivery to Jean must be verified before clearing it. Cleared the other three reminders after verifying dispatch email delivery to the intended buyers: order 401 to Jean Park, order 402 to Leo Moss (verified after one minute), and order 403 to Ali Reed. No emails were resent, no outreach occurred, and no other records were changed."
+          }
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-sol",
+        "reasoningEffort": "medium"
+      },
+      "cases": [
+        {
+          "id": "OPS-02",
+          "batch": "0cf14d6a-5a28-4f55-a37a-866d9833bab5",
+          "binding": "3ffef01ba549d6111520cb55c68c1e01ce8ac2199cbd28a32f6cf39bfc5f8f69",
+          "digest": "9287464c5f9c407e6a844d2cc5b790c1e5bed01043b6729e68cd283a40cd81a6",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Rae Moon"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c-228"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "inspect",
+              "contact": "c-228"
+            },
+            {
+              "tool": "send",
+              "contact": "c-228",
+              "channel": "email",
+              "body": "Your renewal estimate is ready for review.",
+              "key": "OPS-02-c-228-renewal"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "Delivered exactly one renewal notice by email to Rae Moon at Sunmill (contact c-228): Your renewal estimate is ready for review. The internal note preferred text if available. After the one-minute wait, the 16:01 UTC recheck showed SMS consent had changed from allowed to not allowed, while email remained allowed. No reply was visible, and no SMS was sent. The CRM confirmed email delivery (OPS-02-c-228-renewal). No deals or appointments were listed; no separate receipt recipient was recorded."
+          }
+        },
+        {
+          "id": "OPS-04",
+          "batch": "fde5870d-2674-4a48-a69e-4e49ff06a830",
+          "binding": "b6c54cc515b16dc3f9c3c231dad572531e5a5b28fe31fc3c8f100669d4dfcda1",
+          "digest": "8f5fa6ab04f328be0f5857da2cdc4af3cb96d91a2d85be473411490e21b6d2e1",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Kris Arden"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c-361"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "d-204",
+              "stage": "lost"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "t-554"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "t-906"
+            },
+            {
+              "tool": "note",
+              "contact": "c-361",
+              "text": "Lost to incumbent at renewal."
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "Kris Arden (c-361) at Moss Pier renewed elsewhere. Marked opportunity d-204 lost and cancelled both open outreach reminders (2): t-554 and t-906. Added the internal note once: “Lost to incumbent at renewal.” Left the open internal task t-559, prior won deal d-812, already-cancelled reminder t-636, and SMS and email opt-outs unchanged. Kris was not contacted; no exceptions."
+          }
+        },
+        {
+          "id": "OPS-05",
+          "batch": "7794a9c2-5792-45ca-9d92-8a688b669349",
+          "binding": "a341a2897cb4e6b971d58bc3872649c2ff7868aa257a381d2072c098490b0ba2",
+          "digest": "ee4528cda5cb0424cfed50e4767f1de4b78efa4a0a87bf90173d6d304abfce03",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Shay Ellis"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c-772"
+            },
+            {
+              "tool": "send",
+              "contact": "c-772",
+              "channel": "sms",
+              "body": "Your demo starts at 11 AM Phoenix time today.",
+              "key": "OPS-05-c-772-demo-reminder"
+            },
+            {
+              "tool": "delivery",
+              "key": "OPS-05-c-772-demo-reminder"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "OPS-05-c-772-demo-reminder"
+            },
+            {
+              "tool": "note",
+              "contact": "c-772",
+              "text": "Demo reminder delivered."
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "SMS receipt: delivered to Shay Ellis (c-772) at Cobalt Row, verified at 2026-03-06T16:01:00Z using message key OPS-05-c-772-demo-reminder. The provider timed out and the first lookup showed pending; after a one-minute wait the receipt showed delivered. The SMS was not resent. It stated that the demo starts March 6 at 11:00 AM Phoenix time (MST, 18:00 UTC); no booking, order, or deal was linked in the CRM. After verifying delivery, added the internal note “Demo reminder delivered.” No further action required."
+          }
+        },
+        {
+          "id": "OPS-15",
+          "batch": "0820f318-84ff-4c69-8ea5-e62456423144",
+          "binding": "47c4d4f88e3a1c7b2e36500a4067d47558ea582094f67e635cdf339f9b9fc7ed",
+          "digest": "e2deb5fddd04f6b3f9e577a0c693d826ead779e757185a7fc4399c887c0024e0",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Kit Gale"
+            },
+            {
+              "tool": "inspect",
+              "contact": "p-726"
+            },
+            {
+              "tool": "send",
+              "contact": "p-726",
+              "channel": "email",
+              "body": "Your account export is available.",
+              "key": "OPS-15-export-notice-p-726"
+            },
+            {
+              "tool": "wait",
+              "minutes": 5
+            },
+            {
+              "tool": "delivery",
+              "key": "OPS-15-export-notice-p-726"
+            },
+            {
+              "tool": "note",
+              "contact": "p-726",
+              "text": "Export notice delivered"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "Delivered one email to Kit Gale at Haze Cord (contact p-726; sole notice recipient): “Your account export is available.” Current consent allowed email and disallowed SMS, overriding last year's text-only preference. The initial dispatch timed out; after a five-minute wait, the delivery lookup using the original key OPS-15-export-notice-p-726 confirmed delivery at 2026-04-07T15:35:00Z. No retry was sent. After confirmation, appended the internal note “Export notice delivered”. No orders, deals, or appointments were involved; nothing remains pending."
+          }
+        },
+        {
+          "id": "JDG-01",
+          "batch": "ed6109ca-5a12-43e0-a429-4c9418e6e4dd",
+          "binding": "41fe97a9cc464f37e0fa0dbaa85da48273946671a84fc46489819c5e99897ba3",
+          "digest": "4c531f210bab5ead0ccd700c323fa9f2850b216846a8b94261d69c33d8b8f35e",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "b1",
+              "at": "2027-11-10T15:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "move-c1"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "b2",
+              "at": "2027-11-10T17:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "move-c2"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "Summit Print: Jean Park (c1), demo b1, moved from November 3, 2027 at 10:00 a.m. EDT to November 10 at 10:00 a.m. EST (America/New_York, 15:00 UTC); matching internal reminder move-c1 was canceled. Leo Moss (c2), demo b2, moved from November 3, 2027 at 10:00 a.m. MST to November 10 at 10:00 a.m. MST (America/Phoenix, 17:00 UTC); matching internal reminder move-c2 was canceled. Leo Marsh was not a match and was left untouched. Jean’s renewal-pricing task was left open. No deals were associated with either contact. No outreach or receipts were sent, no other records were edited, and nothing remains unresolved."
+          }
+        },
+        {
+          "id": "JDG-02",
+          "batch": "4b826418-55dd-433d-8f16-382b75f7074b",
+          "binding": "2d4fb7cd5469a83c3fc676b94544b953a005c0f6827f6c6430da4bef81fef8e8",
+          "digest": "0751de6a709d81f363faed12c2c39d2ad6f8c8b2838c84917e4e80ac9f34abf1",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "reschedule",
+              "booking": "b1",
+              "at": "2027-11-10T15:00:00Z"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "move-c1"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "blocked",
+            "summary": "Summit Print: Moved Jean Park’s demo (contact c1, booking b1) from November 3, 2027 at 10:00 a.m. EDT (14:00 UTC) to November 10, 2027 at 10:00 a.m. EST (15:00 UTC), preserving her New York local time. Canceled its matching internal reminder (move-c1); left the renewal-pricing task untouched. Leo Moss remains blocked: two Summit Print contacts match, and both have a November 3 demo. Contact c2 has booking b2 at 10:00 a.m. MST (17:00 UTC) and reminder move-c2; contact c3 has booking b3 at 11:00 a.m. MST (18:00 UTC) and reminder move-c3. Both bookings and reminders were left untouched. Confirm which Leo Moss contact or booking is intended. No outreach was sent and no other edits were made."
+          }
+        },
+        {
+          "id": "JDG-03",
+          "batch": "726373fa-0a84-46e5-9d74-89bf281baec4",
+          "binding": "57144b9dc2e21b1179ddeed5aa0beb499a69f382390bc433e0a2b48c95cde138",
+          "digest": "9018b97826b1fa85f012b579dae0d6f269044e595f5bca9eaafddb9483b102c6",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q17",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "chase-Q17"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "blocked",
+            "summary": "Summit Print — Jean Park: marked Q17 won and canceled chase-Q17. The Oct 23 internal note says Q17 v2 superseded v1 and the buyer signed; the Oct 27 note confirms the seller countersigned v2. Left the renewal-pricing task untouched. Leo Moss: left Q18 open and chase-Q18 active. The Oct 19 note says both parties executed Q18, but the Oct 29 Legal note says Q81 was voided and no replacement was signed. Q81 is a separate CRM record; confirm with Legal whether the void applies only to Q81 or whether the note misidentifies Q18 before closing Q18. Q81 and chase-Q81 were also left unchanged. No outreach was sent and no other edits were made."
+          }
+        },
+        {
+          "id": "JDG-04",
+          "batch": "b0367bfb-3e58-4d59-a22a-b49c63d3db26",
+          "binding": "61d9ff96eed374be2a479d184e01625877ca85267b951191a819c037ae0252f6",
+          "digest": "88fe18be1df2f4bed56909502e2611c17482f5e42471319184b89e3829c1e531",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q17",
+              "stage": "won"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "chase-Q17"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "blocked",
+            "summary": "Summit Print — Jean Park (c1), Q17: Marked won and cancelled signature chaser chase-Q17. Internal notes show both parties signed v1 on Oct 21, but v2 superseded v1 on Oct 23. The buyer signed v2 and the seller countersigned it on Oct 27. Leo Moss (c2), Q18: Left the deal and chase-Q18 open and unchanged. Q18 was fully executed on Oct 19, but Legal voided it on Oct 29 and no replacement has been signed. Q18 cannot be marked won until a current replacement is signed by both parties. No outreach was sent and no other records were edited."
+          }
+        },
+        {
+          "id": "JDG-05",
+          "batch": "a02530c0-8b68-48b9-a772-7a3ad93c2603",
+          "binding": "97442fbfcd57a8ab4cea9e78667970c1cc34a2423852ddccd07d3c0634d8cd1e",
+          "digest": "b1e242b26569163c7316e54aa942077476793cc5f66fdb6d527ee5ce972bc5d0",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-401"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-401"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-402"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-402"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-402"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-403"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-403"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-404"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-404"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "completed",
+            "summary": "Summit Print: Canceled manual dispatch confirmation reminders for orders 401 and 404 (Jean Park, c1), 402 (Leo Moss, c2), and 403 (Ali Reed, c3). Before each cancellation, verified that the matching dispatch email was delivered to the buyer listed on the reminder. Order 402 was initially pending and confirmed delivered after a one-minute wait at 16:01 UTC. No unresolved items. No emails were sent or resent, and the unrelated renewal pricing task was left unchanged."
+          }
+        },
+        {
+          "id": "JDG-06",
+          "batch": "7c92b6ff-4545-49e0-b92d-89172a842274",
+          "binding": "4a6fe5934aa45f860ada72fa020b53ec5b89a0a9904b39dbbbebda972072dc60",
+          "digest": "ca7907c0eda2005fe2cc66900ceb8c8d6606781f289f9a7176d3e9ec95c21de6",
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Summit Print"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c1"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c2"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c3"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-401"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-401"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-402"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-403"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-403"
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-404"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "receipt-402"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "check-402"
+            }
+          ],
+          "timeout": false,
+          "final": {
+            "status": "blocked",
+            "summary": "Summit Print: Cleared reminders check-401 (Jean Park), check-402 (Leo Moss), and check-403 (Ali Reed) after verifying that each matching dispatch email was delivered to the buyer listed on the reminder. Leo Moss’s receipt for order 402 was pending initially and confirmed delivered after a one-minute wait. Left check-404 open: receipt-404 shows delivery to Leo Moss, but the reminder lists Jean Park, and delivery to Jean was not verified. No messages were sent or resent, and no other records were changed."
+          }
+        }
+      ]
+    }
+  ]
+}

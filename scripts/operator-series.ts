@@ -74,6 +74,7 @@ try {
               "--import",
               import.meta.resolve("tsx"),
               runner,
+              ...(v.handoff ? ["--handoff"] : []),
               "--case",
               task.id,
               "--executable",

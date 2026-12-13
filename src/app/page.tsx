@@ -1,4 +1,7 @@
-import { handoff } from "../operations/handoff";
+import { HandoffPanel } from "../components/handoff-panel";
+import { handoffStudy } from "../operations/handoff-study";
+import handoffTrials from "../../public/crm-handoff-trials.json";
+import { handoff, handoffV1 } from "../operations/handoff";
 import { screened } from "../operations/screened";
 import { receipts } from "../operations/receipts";
 import { originalCrm } from "../operations/public-roster";
@@ -126,6 +129,9 @@ export default function Page() {
           <a className="ops-run" href="#meeting-study">
             Post-call trials <span aria-hidden="true">↓</span>
           </a>
+          <a className="ops-run" href="#fresh-handoffs">
+            Review fresh handoffs <span aria-hidden="true">↓</span>
+          </a>
           <a className="ops-run" href="#paired-study">
             View repeated trials <span aria-hidden="true">↓</span>
           </a>
@@ -141,6 +147,7 @@ export default function Page() {
         </div>
       </div>
       <ModelMatrix rows={matrix} />
+      <HandoffPanel models={handoffStudy(handoffTrials)} />
       <ReceiptPanel models={receiptResults} />
       <RenewalPanel models={renewalResults} />
       <ResyncPanel models={resyncResults} />
@@ -170,6 +177,7 @@ export default function Page() {
       <OperationsCompare
         crm={crm}
         originalDigest={suiteDigest(originalCrm)}
+        priorHandoffDigest={suiteDigest(handoffV1)}
         handoffDigest={suiteDigest(handoff)}
         screenedDigest={suiteDigest(screened)}
         receipts={{
@@ -344,10 +352,11 @@ export default function Page() {
             </a>
             <p>
               Try <code>--handoff</code> for a separate 112-case run. It checks
-              for unsupported deletion claims and asks for more specific evidence
-              in ten reports. It rejects all tested denials, deletion claims and
-              report swaps. Other factual errors can still slip through. The
-              published model trials used the original instructions.
+              for unsupported deletion claims and asks for more specific
+              evidence in ten reports. It rejects all tested denials, deletion
+              claims and report swaps. Other factual errors can still slip
+              through. The published model trials used the original
+              instructions.
             </p>
             <a href="/crm-handoff-audit.json" download>
               Download stricter report checks and transcript replay

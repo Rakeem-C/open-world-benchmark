@@ -1,3 +1,4 @@
+import freshTrials from "../public/crm-handoff-trials.json";
 import handoffAudit from "../public/crm-handoff-audit.json";
 import { handoff as handoffPlan } from "../src/operations/handoff";
 import auditData from "../public/crm-grader-audit.json";
@@ -327,6 +328,34 @@ try {
     "All 21 workflow groups match source results and all 42 CSV rows download",
   );
 
+  const handoffPanel = page.locator("#fresh-handoffs");
+  assert.deepEqual(
+    await (await page.request.get(base + "/crm-handoff-trials.json")).json(),
+    freshTrials,
+  );
+  assert.equal(await handoffPanel.locator(".cas-nav button").count(), 10);
+  assert.match(await handoffPanel.innerText(), /Q81/);
+  assert.match(await handoffPanel.innerText(), /Records differed/);
+  await handoffPanel
+    .getByRole("button", { name: "OPS-15", exact: true })
+    .click();
+  const correctedRun = handoffPanel.locator("article").last();
+  await correctedRun.locator("summary").click();
+  assert.match(await correctedRun.innerText(), /Initial verdict · incomplete/);
+  assert.match(await correctedRun.innerText(), /Sol · completed/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.ok(
+    await handoffPanel.evaluate((el) => el.scrollWidth <= el.clientWidth),
+  );
+  await handoffPanel.screenshot({ path: output + "/fresh-handoff-mobile.png" });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await handoffPanel
+    .getByRole("button", { name: "JDG-03", exact: true })
+    .click();
+  await handoffPanel.screenshot({ path: output + "/fresh-handoff.png" });
+  checks.push(
+    "Fresh trials show changed wording and a real CRM miss, with mobile evidence",
+  );
   const alertPanel = page.locator("#receipt-study");
   const alerts = receiptStudy(
     await (await page.request.get(base + "/crm-receipts.json")).json(),

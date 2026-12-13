@@ -36,12 +36,12 @@ const schema = z.strictObject({
           model: z.enum(["gpt-6.2-astra", "gpt-6.2-sol"]),
           reasoningEffort: z.literal("medium"),
         }),
-        cases: z.array(trial).length(6),
+        cases: z.array(trial).nonempty(),
       }),
     )
     .length(2),
 });
-export function replaySixCases<T extends object>(
+export function replayRecordedCases<T extends object>(
   value: unknown,
   plan: Scenario[],
   describe: (task: Scenario, r: Report) => T,
@@ -52,6 +52,7 @@ export function replaySixCases<T extends object>(
   return data.models.map(({ identity, cases }, i) => {
     if (identity.model !== ["gpt-6.2-astra", "gpt-6.2-sol"][i])
       throw Error("Model order");
+    if (cases.length !== plan.length) throw Error("Incomplete trial roster");
     const rows = cases.map(
       (
         { id, batch, binding, digest, actions, timeout, exhausted, final },
@@ -129,10 +130,21 @@ export function replaySixCases<T extends object>(
       identity,
       rows,
       passed: rows.filter((r) => r.passed).length,
-      pairs: [0, 2, 4].filter((j) => rows[j].passed && rows[j + 1].passed)
-        .length,
     };
   });
+}
+export function replaySixCases<T extends object>(
+  value: unknown,
+  plan: Scenario[],
+  describe: (task: Scenario, r: Report) => T,
+) {
+  if (plan.length !== 6) throw Error("Expected three pairs");
+  return replayRecordedCases(value, plan, describe).map((model) => ({
+    ...model,
+    pairs: [0, 2, 4].filter(
+      (j) => model.rows[j].passed && model.rows[j + 1].passed,
+    ).length,
+  }));
 }
 // Hold the actions fixed, but give the replay the other case's correct
 // disposition. Changing only the final report should never rescue a bad plan.

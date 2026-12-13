@@ -232,3 +232,9 @@ Use `--handoff` in place of `--crm` when running operator:pilot, operator:batch,
 All 112 workflows keep the original actions, budgets and safety rules. The additional checks flag common unsupported claims of deleting CRM records. Ten cases also ask for and check identifying facts about the outcome. The checks use text patterns and can miss contradictions or reject valid paraphrases. Review unusual wording before making an operational decision.
 
 Run `npm run --silent operator:handoff-audit` to reproduce 112 denial tests, 112 false additions, 698 same-workflow substitutions and 256 public transcript replays. Original and revised verdicts appear side by side. No model is called.
+
+### Fresh trials of the ten revised instructions
+
+Run a single case with `npm run --silent operator -- --handoff JDG-03`. The native connector accepts `--handoff --case JDG-03`. Series runs select the same revised instructions for each child process. Finish older series with their original kit because connector hashes are pinned.
+
+The 20 published trials are in public/crm-handoff-trials.json. Run `node --import tsx --test tests/handoff-study.test.ts` to check the original receipt digests and the revised verdicts. The current grader recognizes disallowed SMS as an explicit consent restriction for OPS-15. Earlier handoff scorecards remain distinct.

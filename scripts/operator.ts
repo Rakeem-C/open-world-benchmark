@@ -1,11 +1,15 @@
-import { availableCases as cases } from "./operator-suites";
+import { availableCases as cases, selectSuite } from "./operator-suites";
 import { createInterface } from "node:readline";
 import { openSession } from "../src/operations/evaluate";
 
-const scenario = cases.find((s) => s.id === process.argv[2]);
+const args = process.argv.slice(2);
+const plan = args[0] === "--handoff" ? selectSuite({ handoff: true }) : cases;
+const scenario =
+  args.length === (plan === cases ? 1 : 2) &&
+  plan.find((s) => s.id === args.at(-1));
 if (!scenario) {
   console.error(
-    "Usage: npm run --silent operator -- <" +
+    "Usage: npm run --silent operator -- [--handoff] <" +
       cases.map((s) => s.id).join("|") +
       ">",
   );
