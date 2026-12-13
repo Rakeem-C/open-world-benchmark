@@ -1,0 +1,225 @@
+.cm-panel {
+  background: #fff;
+  border: 1px solid #d5e3da;
+  border-radius: 16px;
+  margin: 0 0 32px;
+  padding: clamp(16px, 2.1vw, 32px);
+  scroll-margin-top: 90px;
+  color: #173c35;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.cm-top,
+.cm-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cm-top {
+  justify-content: space-between;
+}
+.cm-panel h2 {
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.22;
+  margin: 6px 0 0;
+  letter-spacing: -0.035em;
+}
+.cm-panel p {
+  margin: 10px 0 18px;
+  color: #465e57;
+  line-height: 1.5;
+}
+.cm-panel button {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: none;
+}
+.cm-panel button:focus-visible,
+.cm-panel a:focus-visible {
+  outline: 3px solid #16835e;
+  outline-offset: -3px;
+}
+.cm-panel .cm-save,
+.cm-filters button {
+  border: 1px solid #cfdfd6;
+  font-size: 13px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-weight: 650;
+}
+.cm-save span {
+  margin-left: 7px;
+}
+.cm-panel button:hover {
+  background: #eef7f0;
+}
+.cm-filters button[aria-pressed="true"] {
+  background: #10483e;
+  color: white;
+  border-color: #10483e;
+}
+.cm-body {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.cm-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  text-align: left;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.cm-head {
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #516861;
+  padding: 4px 14px 10px;
+}
+.cm-scroll {
+  max-height: 360px;
+  overflow: auto;
+  scrollbar-color: #a4beb1 transparent;
+}
+.cm-list .cm-row {
+  padding: 12px 14px;
+  border-top: 1px solid #dfebe3;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.cm-row[aria-pressed="true"] {
+  background: #eef7f1;
+  box-shadow: inset 4px 0 #097654;
+}
+.cm-row small {
+  display: block;
+  font-size: 12px;
+  color: #52685f;
+}
+.cm-score b {
+  font-size: 16px;
+  color: #086049;
+}
+.cm-score[data-review="true"] :is(b, small) {
+  color: #8a420d;
+}
+.cm-focus {
+  padding: 20px;
+  background: #f3f7f4;
+  border-radius: 12px;
+}
+.cm-focus h3 {
+  font-size: 19px;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.cm-focus p {
+  font-size: 14px;
+}
+.cm-focus table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  background: transparent;
+  margin: 0 0 15px;
+}
+.cm-focus th,
+.cm-focus td {
+  padding: 6px 0;
+  text-align: right;
+  color: inherit;
+  border-bottom: 1px solid #d5e3dc;
+  background: none;
+}
+.cm-focus th:first-child {
+  text-align: left;
+}
+.cm-focus tbody th {
+  font-weight: 450;
+}
+.cm-focus a {
+  color: #06593e;
+  font-weight: 700;
+  font-size: 14px;
+}
+.cm-foot {
+  display: block;
+  margin-top: 17px;
+  color: #53695f;
+  font-size: 13px;
+}
+@media (max-width: 900px) {
+  .cm-body {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .cm-scroll {
+    max-height: 295px;
+  }
+  .cm-filters {
+    gap: 6px;
+  }
+  .cm-filters button {
+    padding: 8px 9px;
+  }
+}
+@media (max-width: 520px) {
+  .cm-panel {
+    font-size: 14px;
+    padding: 14px;
+  }
+  .cm-panel .cm-save {
+    padding: 6px 9px;
+  }
+  .cm-grid {
+    gap: 4px;
+    grid-template-columns: minmax(0, 1.8fr) repeat(2, minmax(0, 1fr));
+  }
+  .cm-list .cm-row,
+  .cm-head {
+    padding: 10px 7px;
+    font-size: 12px;
+  }
+  .cm-row small {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .cm-score b {
+    font-size: 14px;
+  }
+  .cm-focus {
+    padding: 14px;
+  }
+  .cm-scroll {
+    max-height: 340px;
+  }
+  .cm-focus table {
+    min-width: 0;
+  }
+  .cm-filters button {
+    font-size: 12px;
+  }
+}
+
+.cm-focus th {
+  font-size: 13px;
+}
+.cm-focus thead th {
+  font-weight: 650;
+}
+.cm-focus tbody tr:last-child th {
+  border-bottom: 0;
+}
+.ws-group[id],
+.pp-group[id] {
+  scroll-margin-top: 100px;
+}

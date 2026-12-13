@@ -1,3 +1,4 @@
+import { matrix } from "../src/components/crm-matrix";
 import { queue } from "../src/operations/queue";
 import { queueStudy } from "../src/operations/queue-study";
 import { recoveryStudy } from "../src/operations/recovery-study";
@@ -65,6 +66,62 @@ try {
     fullPage: true,
   });
   await page.getByRole("link", { name: "View model trials" }).click();
+  const decision = page.locator("#workflow-comparison");
+  const selectGroup = async (name: string) =>
+    decision.getByRole("button", { name, exact: true }).click();
+  assert.equal(await decision.locator(".cm-row").count(), 4);
+  await selectGroup("All workflows");
+  const choices = decision.locator(".cm-row");
+  assert.equal(await choices.count(), matrix.length);
+  for (const [i, study] of matrix.entries()) {
+    await choices.nth(i).click();
+    assert.equal(
+      await decision.locator(".cm-focus h3").textContent(),
+      study.name,
+    );
+    assert.equal(
+      await decision.locator(".cm-focus a").getAttribute("href"),
+      "#" + study.link,
+    );
+    assert.equal(await page.locator("#" + study.link).count(), 1);
+    assert.deepEqual(
+      await choices.nth(i).locator(".cm-score b").allTextContents(),
+      study.counts.map((c) => c.passed + "/" + c.attempts),
+    );
+  }
+  for (const area of new Set(matrix.map((r) => r.area))) {
+    await selectGroup(area);
+    assert.equal(
+      await choices.count(),
+      matrix.filter((r) => r.area === area).length,
+    );
+  }
+  await selectGroup("Needs review");
+  await decision.locator(".cm-focus a").click();
+  await page.locator("#private-1[open] .pp-pair").first().waitFor();
+  await page.locator("#private-1 > summary").click();
+  await decision.scrollIntoViewIfNeeded();
+  const download = page.waitForEvent("download");
+  await decision.locator(".cm-save").click();
+  const csv = await download;
+  await csv.saveAs(output + "/CRM-workflow-comparison.csv");
+  const lines = (
+    await readFile(output + "/CRM-workflow-comparison.csv", "utf8")
+  )
+    .trim()
+    .split(/\r?\n/);
+  assert.equal(lines.length, 27);
+  assert.ok(
+    lines[1].includes("Renewal and invoicing") &&
+      lines[1].includes("GPT-6.2 Astra"),
+  );
+  await decision.screenshot({
+    path: output + "/matrix.png",
+    style: "header{position:static!important}",
+  });
+  checks.push(
+    "All 13 workflow groups match source results and all 26 CSV rows download",
+  );
   const recoveryPanel = page.locator("#recovery-study");
   const runs = recoveryStudy(
     await (await page.request.get(base + "/crm-recovery.json")).json(),
@@ -607,6 +664,23 @@ try {
     .waitFor();
   checks.push("Blinded preference acknowledged");
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(base + "/#workflow-comparison");
+  await selectGroup("Scheduling");
+  await decision.locator(".cm-row").nth(1).click();
+  assert.equal(
+    await decision.locator(".cm-focus h3").innerText(),
+    "Demo slots · flexible order",
+  );
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await decision.screenshot({
+    path: output + "/matrix-mobile.png",
+    style: "header{position:static!important}",
+  });
+  checks.push("Workflow filters, evidence and detail view fit 390px");
   await page.goto(base + "/#queue-study");
   await page.reload();
   await repeatPanel.locator(".ds-pair > summary").last().click();

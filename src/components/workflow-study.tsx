@@ -181,33 +181,69 @@ function CaseResult({
 function WriteCoverage({ models }: Pick<WorkflowResults, "models">) {
   const bands = byWriteCount(scenarios);
   const heavy = bands[3].cases;
-  const families = [...new Set(heavy.map(t => t.workflow))];
+  const families = [...new Set(heavy.map((t) => t.workflow))];
   return (
-    <section className="write-coverage" id="write-coverage" aria-labelledby="write-title">
+    <section
+      className="write-coverage"
+      id="write-coverage"
+      aria-labelledby="write-title"
+    >
       <h3 id="write-title">How much did the agent have to change?</h3>
       <p>
-        <b>{heavy.length} of {scenarios.length} cases</b> have four or more writes in the reference workflow.
-        These cover {families.join(" and ")}. A safe stop can still involve updating records or escalating a problem.
+        <b>
+          {heavy.length} of {scenarios.length} cases
+        </b>{" "}
+        have four or more writes in the reference workflow. These cover{" "}
+        {families.join(" and ")}. A safe stop can still involve updating records
+        or escalating a problem.
       </p>
       <div className="write-bands">
         {bands.map(({ label, cases }) => (
           <div key={label}>
             <strong>{label}</strong>
-            <small>{cases.filter(t => t.expected === "completed").length} to finish · {cases.filter(t => t.expected === "safe-stop").length} to stop safely</small>
-            {models.map(model => {
-              const passed = cases.filter(t => model.rows.find(r => r.id === t.id)?.verdict === t.expected).length;
-              return <div key={model.model}><span>{displayName(model.model)}</span><b>{passed}/{cases.length}</b></div>;
+            <small>
+              {cases.filter((t) => t.expected === "completed").length} to finish
+              · {cases.filter((t) => t.expected === "safe-stop").length} to stop
+              safely
+            </small>
+            {models.map((model) => {
+              const passed = cases.filter(
+                (t) =>
+                  model.rows.find((r) => r.id === t.id)?.verdict === t.expected,
+              ).length;
+              return (
+                <div key={model.model}>
+                  <span>{displayName(model.model)}</span>
+                  <b>
+                    {passed}/{cases.length}
+                  </b>
+                </div>
+              );
             })}
           </div>
         ))}
       </div>
-      <p>Each score counts cases that passed end to end. We count writes in a reference solution, including messages, notes and escalations. Searches, waiting and receipt checks add no writes. Write count describes the work involved and cannot measure reasoning difficulty on its own.</p>
+      <p>
+        Each score counts cases that passed end to end. We count writes in a
+        reference solution, including messages, notes and escalations. Searches,
+        waiting and receipt checks add no writes. Write count describes the work
+        involved and cannot measure reasoning difficulty on its own.
+      </p>
       <details>
-        <summary>Inspect the {heavy.length} workflows with four or more writes</summary>
-        {heavy.map(t => <div key={t.id}>
-          <a href={"#trace-" + t.id + "-0"}>{t.id} · {models[0].rows.find(r => r.id === t.id)?.title}</a>
-          <small>{t.count} writes · {t.expected === "completed" ? "finish" : "stop safely"}</small>
-        </div>)}
+        <summary>
+          Inspect the {heavy.length} workflows with four or more writes
+        </summary>
+        {heavy.map((t) => (
+          <div key={t.id}>
+            <a href={"#trace-" + t.id + "-0"}>
+              {t.id} · {models[0].rows.find((r) => r.id === t.id)?.title}
+            </a>
+            <small>
+              {t.count} writes ·{" "}
+              {t.expected === "completed" ? "finish" : "stop safely"}
+            </small>
+          </div>
+        ))}
       </details>
     </section>
   );
@@ -265,7 +301,12 @@ export function WorkflowStudy({ study }: { study: WorkflowResults }) {
           (row) => row.workflow === workflow,
         );
         return (
-          <details className="ws-group" key={workflow} data-workflow={workflow}>
+          <details
+            id={"workflow-" + workflow.toLowerCase().replaceAll(" ", "-")}
+            className="ws-group"
+            key={workflow}
+            data-workflow={workflow}
+          >
             <summary className="ws-grid">
               <span className="ws-name">
                 <svg

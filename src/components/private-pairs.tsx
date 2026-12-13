@@ -78,7 +78,7 @@ export function PrivatePairs() {
         required fields or format.
       </p>
       {families.map((name, index) => (
-        <details key={name} className="pp-group">
+        <details key={name} id={"private-" + index} className="pp-group">
           <summary>
             <span>{name}</span>
             {models.map((m, i) => (

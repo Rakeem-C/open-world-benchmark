@@ -1,12 +1,13 @@
+import {
+  matrix,
+  strict,
+  flexible,
+  recoveryResults,
+} from "../components/crm-matrix";
+import { ModelMatrix } from "../components/model-matrix";
 import { queue } from "../operations/queue";
-import { queueStudy } from "../operations/queue-study";
-import queueData from "../../public/crm-queue.json";
 import { DispatchPanel, QueuePanel } from "../components/dispatch-panel";
-import { dispatchStudy } from "../operations/dispatch-study";
-import dispatchData from "../../public/crm-dispatch.json";
 import { RecoveryPanel } from "../components/recovery-panel";
-import { recoveryStudy } from "../operations/recovery-study";
-import restartData from "../../public/crm-recovery.json";
 import { recovery } from "../operations/recovery";
 import { dispatch } from "../operations/dispatch";
 import { PrivatePairs } from "../components/private-pairs";
@@ -55,6 +56,7 @@ export default function Page() {
           </a>
         </div>
       </div>
+      <ModelMatrix rows={matrix} />
       <OperationsReplay
         roster={examples.map(({ id, title, workflow }) => ({
           id,
@@ -64,10 +66,10 @@ export default function Page() {
         first={withPartial(scenarios[0], examples[0])}
       />
       <WorkflowStudy study={published} />
-      <DispatchPanel models={dispatchStudy(dispatchData)} />
-      <QueuePanel models={queueStudy(queueData)} />
+      <DispatchPanel models={strict} />
+      <QueuePanel models={flexible} />
       <PrivatePairs />
-      <RecoveryPanel models={recoveryStudy(restartData)} />
+      <RecoveryPanel models={recoveryResults} />
       <OperatorStudy study={handoffs} />
       <OperationsCompare
         version={version}
