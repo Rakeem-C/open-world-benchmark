@@ -96,3 +96,68 @@ test("Codex identity labels require a matching execution mode and only three fie
     read({ ...report, execution, identity: { ...identity, model: "" } }),
   );
 });
+
+test("stage counts derive from every repeat and retain missing reports", () => {
+  assert.equal(read(report).overall.stages, null);
+  const [a, b] = report.results;
+  const good = { records: true, actions: true, handoff: true };
+  const rows = [
+    { ...a, stages: good },
+    { ...b, stages: { records: true, actions: false, handoff: true } },
+    {
+      ...a,
+      attempt: 2,
+      verdict: "incomplete",
+      failed: ["Submitted a final report within budget"],
+      stages: { ...good, handoff: null },
+    },
+    {
+      ...b,
+      attempt: 2,
+      verdict: "incomplete",
+      critical: [],
+      failed: ["Incorrect report"],
+      stages: { ...good, handoff: false },
+    },
+  ];
+  const input = {
+    ...report,
+    repeats: 2,
+    stages: { records: 999 },
+    results: rows,
+  };
+  const data = read(input);
+  assert.deepEqual(data.overall.stages, {
+    records: 4,
+    actions: 3,
+    handoff: 2,
+    missing: 1,
+    process: 1,
+    unfinished: 2,
+  });
+  assert.equal(data.groups[0].summary.stages?.missing, 1);
+  assert.equal(data.groups[1].items[0].summary.stages?.process, 1);
+  assert.equal(data.byCase[0].stages?.handoff, 1);
+  for (const change of [
+    undefined,
+    { ...good, handoff: null },
+    { ...good, actions: false },
+    { ...good, handoff: false },
+    { ...good, records: "yes" },
+  ]) {
+    assert.throws(() =>
+      read({
+        ...input,
+        results: [{ ...rows[0], stages: change }, ...rows.slice(1)],
+      }),
+    );
+  }
+  assert.throws(() =>
+    read({
+      ...input,
+      results: rows.map((r, i) =>
+        i === 1 || i === 2 ? { ...r, stages: good } : r,
+      ),
+    }),
+  );
+});

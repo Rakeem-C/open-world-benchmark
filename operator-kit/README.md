@@ -238,3 +238,13 @@ Run `npm run --silent operator:handoff-audit` to reproduce 112 denial tests, 112
 Run a single case with `npm run --silent operator -- --handoff JDG-03`. The native connector accepts `--handoff --case JDG-03`. Series runs select the same revised instructions for each child process. Finish older series with their original kit because connector hashes are pinned.
 
 The 20 published trials are in public/crm-handoff-trials.json. Run `node --import tsx --test tests/handoff-study.test.ts` to check the original receipt digests and the revised verdicts. The current grader recognizes disallowed SMS as an explicit consent restriction for OPS-15. Earlier handoff scorecards remain distinct.
+
+## Diagnose a local CRM run
+
+Load a scorecard from operator:report or a complete operator:series run under **Compare two CRM operators**. New reports include three independent checks for every attempt. The comparison shows them across the run, within each workflow and for individual cases. Repeats count separately.
+
+- **Records matched** compares the final records with the reference. It can miss an unsafe intermediate action.
+- **Actions passed** replays the attempted steps with the reference report. Check this before retrying a workflow that timed out.
+- **Reports passed** checks the submitted handoff against reference actions. An absent report counts as a miss. An accepted report alone cannot prove the work happened.
+
+Only the full verdict uses both parts together. These checks add no model calls. The exported stage fields contain booleans or null. Keep the original receipts private. A scorecard is a local diagnostic and does not prove the origin of an attempt. Older files remain viewable without these checks. Where the original receipts are compatible, rerun the reporter with the matching suite flag to calculate the breakdown.

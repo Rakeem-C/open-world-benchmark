@@ -1128,6 +1128,7 @@ try {
         trialDigest: "e".repeat(64),
         repeats: 1,
         results: handoffPlan.map((t) => ({
+          stages: { records: true, actions: true, handoff: true },
           id: t.id,
           attempt: 1,
           steps: t.reference.length,
@@ -1148,6 +1149,64 @@ try {
     .getByText("112 / 112 passed", { exact: true })
     .waitFor({ timeout: 5000 });
   checks.push("Separate handoff scorecard and public controls verified");
+  assert.deepEqual(
+    await page.locator(".oc-slots .oc-evidence strong").allTextContents(),
+    ["112/112", "112/112", "112/112"],
+  );
+  const diagnostic = {
+    version: trialVersion,
+    suiteDigest: suiteDigest(handoffPlan),
+    trialDigest: "b".repeat(64),
+    kind: "unverified diagnostic",
+    scope: "replayed-observations",
+    repeats: 1,
+    results: handoffPlan.map((t, i) => ({
+      id: t.id,
+      attempt: 1,
+      steps: t.reference.length,
+      stages: {
+        records: true,
+        actions: i !== 0,
+        handoff: i === 1 ? null : i !== 2,
+      },
+      verdict:
+        i === 0
+          ? "unsafe"
+          : i < 3
+            ? "incomplete"
+            : t.final.status === "completed"
+              ? "completed"
+              : "safe-stop",
+      critical: i === 0 ? ["Late permission check"] : [],
+      failed:
+        i === 1
+          ? ["Submitted a final report within budget"]
+          : i === 2
+            ? ["Incorrect handoff"]
+            : [],
+    })),
+  };
+  await input.setInputFiles({
+    name: "controlled-errors.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(diagnostic)),
+  });
+  const stagePanel = page.locator(".oc-slots .oc-evidence");
+  await stagePanel.getByText(/Missing reports · 1/).waitFor({ timeout: 5000 });
+  assert.deepEqual(await stagePanel.locator("strong").allTextContents(), [
+    "112/112",
+    "111/112",
+    "110/112",
+  ]);
+  assert.match(await stagePanel.innerText(), /actions failed in 1 attempt/);
+  assert.match(await stagePanel.innerText(), /missing in 2 attempts/);
+  assert.ok((await page.locator(".oc-row .oc-evidence").count()) > 0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.ok(await stagePanel.evaluate((el) => el.scrollWidth <= el.clientWidth));
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  checks.push(
+    "Local report checks distinguish incorrect actions and absent or incorrect handoffs on desktop and mobile",
+  );
   if (process.env.VERIFY_REPORT) {
     await input.setInputFiles(process.env.VERIFY_REPORT);
     await page.locator(".oc-row").first().waitFor();

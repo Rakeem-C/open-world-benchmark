@@ -11,7 +11,7 @@ import { z } from "zod";
 import { version, replay, scenarioBinding, suiteDigest } from "./evaluate";
 import { runtimeIdentity } from "./import-report";
 import { inspectCheckpoint } from "./checkpoint";
-import { assessSuite, type Attempt } from "./scorecard";
+import { assessSuite, attemptResults, type Attempt } from "./scorecard";
 import type { Scenario } from "./types";
 import { fingerprint } from "../core/schema";
 
@@ -219,20 +219,7 @@ export function series(
       execution: execution(opts),
       ...summary,
       deadlines,
-      results: observations.map(({ id, attempt, report: r }) => ({
-        id,
-        attempt,
-        steps: r.steps,
-        ...(deadlines.includes(id) ? { deadline: true } : {}),
-        verdict: r.verdict,
-        failed: [
-          ...Object.keys(r.checks).filter((k) => !r.checks[k]),
-          ...(deadlines.includes(id)
-            ? ["Trial deadline reached before a final report"]
-            : []),
-        ],
-        critical: r.critical,
-      })),
+      results: attemptResults(opts.plan, observations, deadlines),
     },
   };
 }

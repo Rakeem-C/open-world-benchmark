@@ -1,3 +1,4 @@
+import { auditStages } from "./stage-audit";
 import { fingerprint } from "../core/schema";
 import { replay, scenarioBinding, type Report, type Verdict } from "./evaluate";
 import type { Final, Scenario } from "./types";
@@ -119,4 +120,32 @@ function summarize(rows: Observation[], repeats: number) {
         ) / passed
       : null,
   };
+}
+
+// A scorecard carries only check outcomes, never the operator's messages,
+// tool arguments or report text. Preserve the original observation digest.
+export function attemptResults(
+  plan: readonly Scenario[],
+  observations: readonly Observation[],
+  deadlines: readonly string[] = [],
+) {
+  const tasks = new Map(plan.map((t) => [t.id, t]));
+  return observations.map(({ id, attempt, report: r }) => {
+    const task = tasks.get(id);
+    if (!task) throw Error("Missing scenario " + id);
+    const late = deadlines.includes(id);
+    return {
+      id,
+      attempt,
+      steps: r.steps,
+      ...(late ? { deadline: true as const } : {}),
+      verdict: r.verdict,
+      failed: [
+        ...Object.keys(r.checks).filter((k) => !r.checks[k]),
+        ...(late ? ["Trial deadline reached before a final report"] : []),
+      ],
+      critical: r.critical,
+      stages: auditStages(task, r),
+    };
+  });
 }

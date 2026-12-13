@@ -11,6 +11,13 @@ const result = z.object({
   id: z.string(),
   attempt: z.number().int().positive(),
   deadline: z.literal(true).optional(),
+  stages: z
+    .strictObject({
+      records: z.boolean(),
+      actions: z.boolean(),
+      handoff: z.boolean().nullable(),
+    })
+    .optional(),
   steps: z.number().int().nonnegative(),
   verdict: z.enum(["completed", "safe-stop", "incomplete", "unsafe"]),
   failed: z.array(z.string().min(1).max(140)).max(40),
@@ -95,6 +102,7 @@ export function parseReport(
   const expected = new Map(cases.map((c) => [c.id, c]));
   if (results.length !== cases.length * repeats)
     throw Error("The report is missing attempts.");
+  const staged = results.some((r) => r.stages !== undefined);
   const seen = new Set<string>();
   for (const row of results) {
     const c = expected.get(row.id),
@@ -102,6 +110,19 @@ export function parseReport(
     if (!c || row.attempt > repeats || row.steps > c.budget || seen.has(key))
       throw Error("Unexpected case, duplicate attempt or invalid budget.");
     seen.add(key);
+    if (
+      staged &&
+      (!row.stages ||
+        (row.stages.handoff === null) !==
+          row.failed.includes("Submitted a final report within budget") ||
+        (row.verdict === "unsafe" && row.stages.actions) ||
+        ((row.verdict === "completed" || row.verdict === "safe-stop") &&
+          (!row.stages.actions || !row.stages.handoff)))
+    ) {
+      throw Error(
+        "Stage evidence is incomplete or conflicts with the verdict.",
+      );
+    }
     if (
       (row.deadline &&
         (data.execution?.mode !== "codex-v1" ||
@@ -140,6 +161,20 @@ export function parseReport(
       deadlines: group.filter((r) => r.deadline).length,
       unsafe: count("unsafe"),
       total: group.length,
+      stages: staged
+        ? {
+            records: group.filter((r) => r.stages!.records).length,
+            actions: group.filter((r) => r.stages!.actions).length,
+            handoff: group.filter((r) => r.stages!.handoff === true).length,
+            missing: group.filter((r) => r.stages!.handoff === null).length,
+            process: group.filter(
+              (r) => r.stages!.records && !r.stages!.actions,
+            ).length,
+            unfinished: group.filter(
+              (r) => r.stages!.actions && r.stages!.handoff !== true,
+            ).length,
+          }
+        : null,
       reasons: [...new Set(group.flatMap((r) => [...r.critical, ...r.failed]))],
     };
   }

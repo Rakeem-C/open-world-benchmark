@@ -82,3 +82,13 @@ Use `--handoff` in place of `--crm` when running operator:pilot, operator:batch,
 All 112 workflows keep the original actions, budgets and safety rules. The additional checks flag common unsupported claims of deleting CRM records. Ten cases also ask for and check identifying facts about the outcome. The checks use text patterns and can miss contradictions or reject valid paraphrases. Review unusual wording before making an operational decision.
 
 Run `npm run --silent operator:handoff-audit` to reproduce 112 denial tests, 112 false additions, 698 same-workflow substitutions and 256 public transcript replays. Original and revised verdicts appear side by side. No model is called.
+
+## Diagnose a local CRM run
+
+Load a scorecard from operator:report or a complete operator:series run under **Compare two CRM operators**. New reports include three independent checks for every attempt. The comparison shows them across the run, within each workflow and for individual cases. Repeats count separately.
+
+- **Records matched** compares the final records with the reference. It can miss an unsafe intermediate action.
+- **Actions passed** replays the attempted steps with the reference report. Check this before retrying a workflow that timed out.
+- **Reports passed** checks the submitted handoff against reference actions. An absent report counts as a miss. An accepted report alone cannot prove the work happened.
+
+Only the full verdict uses both parts together. These checks add no model calls. The exported stage fields contain booleans or null. Keep the original receipts private. A scorecard is a local diagnostic and does not prove the origin of an attempt. Older files remain viewable without these checks. Where the original receipts are compatible, rerun the reporter with the matching suite flag to calculate the breakdown.

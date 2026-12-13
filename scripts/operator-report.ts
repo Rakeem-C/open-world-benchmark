@@ -8,7 +8,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { fingerprint } from "../src/core/schema";
 import { version, suiteDigest } from "../src/operations/evaluate";
-import { assessSuite, type Attempt } from "../src/operations/scorecard";
+import { assessSuite, attemptResults, type Attempt } from "../src/operations/scorecard";
 
 const { scenarios, positionals } = parseSuite(process.argv.slice(2));
 const dirs = positionals.map((d) => resolve(d));
@@ -114,14 +114,7 @@ console.log(
       execution,
       identity,
       ...summary,
-      results: observations.map(({ id, attempt, report: r }) => ({
-        id,
-        attempt,
-        steps: r.steps,
-        verdict: r.verdict,
-        failed: Object.keys(r.checks).filter((k) => !r.checks[k]),
-        critical: r.critical,
-      })),
+      results: attemptResults(scenarios, observations),
     },
     null,
     2,

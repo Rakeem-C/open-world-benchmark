@@ -82,6 +82,11 @@ test("batch runs fresh local processes and replays every repeat", (t) => {
   const replay = command("report", ...dirs);
   assert.equal(replay.status, 0, replay.stderr);
   assert.equal(JSON.parse(replay.stdout).attempts, 12);
+  assert.ok(
+    JSON.parse(replay.stdout).results.every(
+      (r: { stages: { actions: boolean } }) => r.stages.actions === false,
+    ),
+  );
   assert.equal(JSON.parse(replay.stdout).execution.mode, "host-v2");
   const path = join(dirs[1], "OPS-04.json");
   const { digest, ...row } = JSON.parse(readFileSync(path, "utf8"));

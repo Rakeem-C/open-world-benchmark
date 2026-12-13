@@ -114,6 +114,7 @@ test("resume preserves first attempts and reports a terminal timeout even when a
   assert.equal(result.score.passed, 5);
   assert.deepEqual(result.score.deadlines, ["OPS-01"]);
   assert.equal(result.score.results[0].verdict, "incomplete");
+  assert.equal(result.score.results[0].stages.handoff, null);
   assert.ok(result.score.results[0].failed.some((r) => r.includes("deadline")));
   assert.deepEqual(series(path, opts, 6, worker("complete", seen)), result);
   assert.deepEqual(

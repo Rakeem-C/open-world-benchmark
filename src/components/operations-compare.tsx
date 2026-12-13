@@ -30,6 +30,40 @@ function Outcome({ summary: s }: { summary: Card["overall"] }) {
           {s.repeatable} of {s.cases} cases passed every attempt
         </small>
       )}
+      {s.stages && (
+        <div className="oc-evidence" aria-label="CRM stage checks" role="group">
+          {(
+            [
+              ["Records matched", s.stages.records],
+              ["Actions passed", s.stages.actions],
+              ["Reports passed", s.stages.handoff],
+            ] as const
+          ).map(([label, value]) => (
+            <div key={label}>
+              <span>{label}</span>
+              <strong>
+                {value}/{s.total}
+              </strong>
+            </div>
+          ))}
+          {s.stages.process > 0 && (
+            <small>
+              Records matched but actions failed in {s.stages.process}{" "}
+              {s.stages.process === 1 ? "attempt" : "attempts"}.
+            </small>
+          )}
+          {s.stages.unfinished > 0 && (
+            <small>
+              Actions passed but the report failed or was missing in{" "}
+              {s.stages.unfinished}{" "}
+              {s.stages.unfinished === 1 ? "attempt" : "attempts"}.
+            </small>
+          )}
+          {s.stages.missing > 0 && (
+            <small>Missing reports · {s.stages.missing}</small>
+          )}
+        </div>
+      )}
       {s.reasons.length > 0 && (
         <details>
           <summary>Review missed checks</summary>
@@ -270,6 +304,24 @@ export function OperationsCompare({
         first attempts with the public trials.{" "}
         <a href="#dispatch">Try the dispatch suite</a>.
       </p>
+      {(a?.overall.stages || b?.overall.stages) && (
+        <details className="oc-method">
+          <summary>How to read records, actions and reports</summary>
+          <p>
+            Each check counts every attempt, including repeats. Records compare
+            the final CRM state to the reference. Actions replay the operator’s
+            steps with the reference report. Reports replay the reference steps
+            with the operator’s summary and final status. Missing reports count
+            as misses.
+          </p>
+          <p>
+            A matching record can hide a missed permission check. A report can
+            pass on its own while the operator left work unfinished. Only the
+            full result uses both parts as submitted. The browser reads the
+            checks from your file and cannot authenticate them.
+          </p>
+        </details>
+      )}
       <div className="oc-slots">
         {slots.map((slot, i) => (
           <div key={i}>
@@ -336,6 +388,11 @@ export function OperationsCompare({
                   </small>
                 )}
                 <Outcome summary={slot.card.overall} />
+                {!slot.card.overall.stages && (
+                  <small>
+                    Stage checks unavailable. Use original receipts and a compatible operator kit to regenerate the report.
+                  </small>
+                )}
                 {comparable
                   .filter((s) => s.digest === slot.card?.suiteDigest)
                   .map((s) => (
