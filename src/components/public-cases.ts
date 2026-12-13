@@ -73,6 +73,11 @@ export function caseExport(cases: PublicCase[], origin: string) {
       "Sol later rounds",
       "Study",
       "Sources",
+      "Tool budget",
+      "Astra first calls",
+      "Sol first calls",
+      "Astra later calls",
+      "Sol later calls",
       "Attempt review",
     ],
     ...cases.map((c) => [
@@ -95,6 +100,14 @@ export function caseExport(cases: PublicCase[], origin: string) {
           c.history.map((r) => new URL("/" + r.source + ".json", origin).href),
         ),
       ].join(" | "),
+      c.budget,
+      ...c.calls,
+      ...[0, 1].map((i) =>
+        c.history
+          .slice(1)
+          .map((r) => r.calls[i])
+          .join(" | "),
+      ),
       c.history
         .flatMap((r) =>
           r.findings.flatMap((v, i) =>
@@ -104,4 +117,21 @@ export function caseExport(cases: PublicCase[], origin: string) {
         .join(" | "),
     ]),
   ];
+}
+
+export function callProfile(cases: PublicCase[], limit: number) {
+  if (!Number.isSafeInteger(limit) || limit < 0)
+    throw Error("Invalid call limit");
+  const matched = cases.filter((c) => c.passes.every(Boolean));
+  const models = [0, 1].map((i) => ({
+    within: cases.filter((c) => c.passes[i] && c.calls[i] <= limit).length,
+    over: cases.filter((c) => c.passes[i] && c.calls[i] > limit).length,
+    total: matched.reduce((sum, c) => sum + c.calls[i], 0),
+    fewer: matched.filter((c) => c.calls[i] < c.calls[1 - i]).length,
+  }));
+  return {
+    models,
+    matched: matched.length,
+    tied: matched.length - models[0].fewer - models[1].fewer,
+  };
 }

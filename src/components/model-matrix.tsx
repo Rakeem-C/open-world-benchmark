@@ -1,5 +1,10 @@
 "use client";
-import { publicCases, selectCases, caseExport } from "./public-cases";
+import {
+  callProfile,
+  publicCases,
+  selectCases,
+  caseExport,
+} from "./public-cases";
 import { useState } from "react";
 import type { Section } from "./crm-matrix";
 import "./crm-matrix.css";
@@ -35,6 +40,9 @@ function TargetScores({ rows, area }: { rows: Section[]; area: string }) {
     choice,
   );
   const count = cases.length;
+  const [limit, setLimit] = useState(20);
+  const { models, matched, tied } = callProfile(cases, limit);
+  const maximum = Math.max(36, ...all.map((c) => c.budget));
   return (
     <>
       <section className="cm-targets" aria-label="Public task outcomes">
@@ -108,6 +116,54 @@ function TargetScores({ rows, area }: { rows: Section[]; area: string }) {
           </p>
         </div>
       </section>
+      {count > 0 && (
+        <details className="cm-effort">
+          <summary>Compare tool calls · {matched} cases both passed</summary>
+          {matched > 0 && (
+            <p>
+              On those same {matched} cases, Astra used {models[0].total} calls
+              and Sol used {models[1].total}. Astra used fewer calls on{" "}
+              {models[0].fewer}, Sol on {models[1].fewer}, and they tied on{" "}
+              {tied}.
+            </p>
+          )}
+          <label>
+            Call limit per case · {limit}
+            <input
+              type="range"
+              min="1"
+              max={maximum}
+              value={limit}
+              onChange={(e) => setLimit(Number(e.target.value))}
+              aria-label="Call limit per case"
+            />
+          </label>
+          <div aria-live="polite">
+            <strong>Passed within {limit} calls</strong>
+            {models.map((m, i) => (
+              <div key={i}>
+                <span>{i ? "Sol" : "Astra"}</span>
+                <meter
+                  min={0}
+                  max={count}
+                  value={m.within}
+                  aria-label={(i ? "Sol" : "Astra") + " passes within limit"}
+                />
+                <b>
+                  {m.within}/{count}
+                </b>
+              </div>
+            ))}
+          </div>
+          <p>
+            All {count} selected first attempts count here. The slider checks
+            recorded runs against a hypothetical limit. Models ran with their
+            original budgets. Each CRM tool call counts once, including reads,
+            waits and errors. Final reports are free. Calls measure neither
+            elapsed time nor price.
+          </p>
+        </details>
+      )}
       <div className="cm-audit">
         <div className="cm-audit-head">
           <details className="cm-method">
@@ -152,7 +208,8 @@ function TargetScores({ rows, area }: { rows: Section[]; area: string }) {
                   <div>
                     {c.verdicts.map((v, i) => (
                       <span key={i} data-pass={c.passes[i]}>
-                        {i ? "Sol" : "Astra"} · {c.findings[i] ?? v}
+                        {i ? "Sol" : "Astra"} · {c.calls[i]}/{c.budget} calls ·{" "}
+                        {c.findings[i] ?? v}
                       </span>
                     ))}
                   </div>

@@ -86,6 +86,7 @@ export const strict = dispatchStudy(dispatchData);
 export const recoveryResults = recoveryStudy(recoveryData);
 type Verdict = "completed" | "safe-stop" | "unsafe" | "incomplete" | "timeout";
 type Row = {
+  steps?: number | null;
   id?: string;
   verdict: Verdict;
   records?: boolean;
@@ -240,6 +241,16 @@ export function matchCases(rows: Row[][]) {
     if (!b) throw Error("Unmatched case or round");
     const task = descriptions.get(a.id!)!,
       target = targets.get(task.id)!;
+    const calls = [a, b].map(({ steps }) => {
+      if (
+        typeof steps !== "number" ||
+        !Number.isSafeInteger(steps) ||
+        steps < 0 ||
+        steps > task.budget
+      )
+        throw Error("Missing or invalid replay length for " + task.id);
+      return steps;
+    });
     const ops = new Set(task.reference.map((x) => x.tool));
     const actions = [
       ops.has("send") ? "Send messages" : "",
@@ -260,6 +271,8 @@ export function matchCases(rows: Row[][]) {
     return {
       id: target.id,
       title: task.title,
+      calls,
+      budget: task.budget,
       writes: target.count,
       expected: target.expected,
       round: a.repeat ?? 1,

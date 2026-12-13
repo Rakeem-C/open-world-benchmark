@@ -404,3 +404,45 @@
     font-size: 13px;
   }
 }
+
+.cm-effort {
+  padding: 14px 16px;
+  background: #eef6f2;
+  border-radius: 12px;
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: #174d41;
+}
+.cm-effort summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.cm-effort p {
+  margin: 10px 0;
+  line-height: 1.5;
+}
+.cm-effort label {
+  display: block;
+  margin: 14px 0;
+}
+.cm-effort input {
+  display: block;
+  width: 100%;
+  accent-color: #176955;
+  margin: 6px 0;
+}
+.cm-effort div div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 44px 1fr 65px;
+  gap: 8px;
+  margin-top: 8px;
+}
+.cm-effort meter {
+  width: 100%;
+  min-width: 0;
+  height: 18px;
+}
+.cm-effort b {
+  text-align: right;
+}

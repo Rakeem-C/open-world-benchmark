@@ -97,6 +97,13 @@ try {
     await decision.locator(".cm-joint").innerText(),
     "Both passed 96 · Astra only 0 · Sol only 4 · Neither 0",
   );
+  const effort = decision.locator(".cm-effort");
+  await effort.locator("summary").click();
+  const within = () => effort.locator("b").allTextContents();
+  assert.deepEqual(await within(), ["78/100", "80/100"]);
+  await effort.locator("input").press("End");
+  assert.deepEqual(await within(), ["96/100", "100/100"]);
+  await effort.locator("summary").click();
   const caseFile = page.waitForEvent("download");
   await decision.locator(".cm-audit button").click();
   await (await caseFile).saveAs(output + "/CRM-public-cases.csv");
@@ -133,6 +140,7 @@ try {
     ["DSP-01", "DSP-04", "DSP-06", "JDG-04"],
   );
   await selectGroup("8+ writes");
+  assert.deepEqual(await within(), ["20/23", "23/23"]);
   assert.deepEqual(await targetValues(), ["9/11", "11/11", "11/12", "12/12"]);
   const actionSelect = decision.locator(".cm-action select");
   await actionSelect.selectOption("Update deals");

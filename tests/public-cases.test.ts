@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { matrix } from "../src/components/crm-matrix";
 import {
+  callProfile,
   caseExport,
   publicCases,
   selectCases,
@@ -63,5 +64,40 @@ test("action and write filters use only the reference plan, including cases that
     selectCases(all, 0, "Update deals").cases.find((c) => c.id === "JDG-04")!
       .verdicts[0],
     "timeout",
+  );
+});
+
+test("tool counts compare joint successes and preserve failures in capped rates", () => {
+  assert.deepEqual(callProfile(all, 20), {
+    matched: 96,
+    tied: 83,
+    models: [
+      { within: 78, over: 18, total: 1109, fewer: 8 },
+      { within: 80, over: 20, total: 1123, fewer: 5 },
+    ],
+  });
+  const timeout = all.find((c) => c.id === "JDG-04")!;
+  assert.deepEqual(
+    callProfile([timeout], 6).models.map((m) => m.within),
+    [0, 1],
+  );
+  assert.equal(callProfile([timeout], 6).matched, 0);
+  assert.deepEqual(
+    callProfile(all, 36).models.map((m) => m.within),
+    [96, 100],
+  );
+  assert.deepEqual(
+    callProfile([], 0).models.map((m) => m.within),
+    [0, 0],
+  );
+  assert.throws(() => callProfile(all, 1.5));
+  const csv = caseExport(all, "https://example.org");
+  assert.equal(
+    csv.find((r) => r[0] === "JDG-04")![csv[0].indexOf("Astra first calls")],
+    6,
+  );
+  assert.equal(
+    csv.find((r) => r[0] === "JDG-04")![csv[0].indexOf("Astra later calls")],
+    "6 | 6",
   );
 });
