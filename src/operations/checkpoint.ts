@@ -1,3 +1,4 @@
+import { meeting } from "./meeting";
 import { queue } from "./queue";
 import { dispatch } from "./dispatch";
 import { recovery } from "./recovery";
@@ -29,9 +30,13 @@ const schema = z.strictObject({
 });
 export function inspectCheckpoint(value: unknown) {
   const { digest, ...data } = schema.parse(value);
-  const task = [...scenarios, ...recovery, ...dispatch, ...queue].find(
-    (s) => s.id === data.id,
-  );
+  const task = [
+    ...scenarios,
+    ...recovery,
+    ...dispatch,
+    ...queue,
+    ...meeting,
+  ].find((s) => s.id === data.id);
   if (
     !task ||
     data.execution?.mode !== "codex-v1" ||

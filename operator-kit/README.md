@@ -127,3 +127,18 @@ The deterministic control uses only simulated tool responses, sends escalations 
 Use `npm run operator:verify-queue` to replay two rounds per model. Select `--queue` on the pilot, batch, Codex or report command to run this suite. Use a fresh directory per round and supply both directories to the report command to check repeated cases. A single interactive case starts with `npm run operator -- QUE-01`.
 
 Four synthetic cases use fixed seeds 73241 and 39128 to vary customer details and values. Each pair differs only in one updated permission. Calls one to four may be used freely. After the sync, all three permissions and the calendar must be checked before any write. The original dispatch suite retains its four-call initial review. Brief wording and records also differ, so the comparison cannot establish what caused a score difference.
+
+## Meeting follow-through
+
+Run a single simulated handoff with `npm run --silent operator -- MTG-01`. The eight cases run from MTG-01 through MTG-08. They test whether the agent can connect meeting evidence to the right CRM owner, distinguish signed and tentative commitments, schedule work in the correct time zone, and respect contact permissions and delivery status. Existing work must survive the handoff.
+
+Use `--meeting` alone as the suite selector with operator:pilot, operator:batch, operator:codex or operator:report. This suite has its own digest. The 50-case `--full` suite is unchanged.
+
+```sh
+npm run operator:pilot -- --meeting
+npm run --silent operator:report -- --meeting RUN_DIRECTORY
+```
+
+The pilot listens on loopback. Finish the eight cases using the pilot protocol before reporting. To run a reviewed connector with the prepared offline runtime, use `npm run operator:batch -- --meeting --offline --connector ./policy.mjs`. Supply one complete run directory per repeat to the report command. The batch tests exercise scripted controls and cannot establish a model score.
+
+Run `node --import tsx scripts/verify-meeting.ts` to replay all 16 recorded trials and verify the connector hash. This verifies the recorded tool actions and grades. The model labels come from local sessions.

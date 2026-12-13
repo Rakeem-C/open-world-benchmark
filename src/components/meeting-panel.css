@@ -1,0 +1,119 @@
+.mtg {
+  color: #173c35;
+  background: white;
+  border: 1px solid #d5e3da;
+  border-radius: 16px;
+  padding: clamp(16px, 2.1vw, 32px);
+  margin: 0 0 32px;
+  scroll-margin-top: 100px;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.mtg h2 {
+  font-size: clamp(21px, 2vw, 28px);
+  letter-spacing: -0.035em;
+  line-height: 1.22;
+  margin: 6px 0;
+}
+.mtg p {
+  color: #465e57;
+  margin: 12px 0;
+}
+.mtg-scores,
+.mtg-runs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.mtg-scores > div,
+.mtg-runs article {
+  background: #eff8f3;
+  border-radius: 10px;
+  padding: 14px;
+  min-width: 0;
+}
+.mtg-scores span,
+.mtg small {
+  display: block;
+  font-size: 13px;
+  color: #49665d;
+}
+.mtg-head,
+.mtg > details > summary {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 2px;
+  text-align: right;
+}
+.mtg-head {
+  font-size: 13px;
+  color: #48665e;
+  font-weight: 650;
+}
+.mtg-head span:first-child,
+.mtg > details > summary span:first-child {
+  text-align: left;
+}
+.mtg > details {
+  border-top: 1px solid #d5e3da;
+}
+.mtg > details > summary span:first-child {
+  padding-left: 22px;
+  position: relative;
+}
+.mtg > details > summary span:first-child:before {
+  content: "+";
+  position: absolute;
+  left: 2px;
+}
+.mtg > details[open] > summary span:first-child:before {
+  content: "−";
+}
+.mtg summary,
+.mtg a {
+  cursor: pointer;
+  font-weight: 650;
+  color: #145642;
+}
+.mtg summary:hover {
+  background: #eff8f3;
+}
+.mtg [data-ok="false"] {
+  color: #97480d;
+}
+.mtg-detail {
+  padding: 10px 0 16px;
+  font-size: 14px;
+}
+.mtg-detail p {
+  white-space: pre-line;
+}
+.mtg-detail code {
+  white-space: normal;
+}
+.mtg h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.mtg ol {
+  padding-left: 22px;
+}
+@media (max-width: 620px) {
+  .mtg-scores,
+  .mtg-runs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mtg > details > summary {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .mtg p {
+    font-size: 14px;
+  }
+  .mtg small {
+    font-size: 11px;
+  }
+}

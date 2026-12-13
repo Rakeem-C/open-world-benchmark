@@ -1,10 +1,13 @@
+import { meeting } from "../operations/meeting";
+import { meetingStudy } from "../operations/meeting-study";
+import meetingData from "../../public/crm-meeting.json";
 import { scenarios } from "../operations/catalog";
 import { dispatch } from "../operations/dispatch";
 import { recovery } from "../operations/recovery";
 import { queue } from "../operations/queue";
 import { byWriteCount } from "../operations/depth";
 
-const plan = [...scenarios, ...dispatch, ...queue, ...recovery];
+const plan = [...scenarios, ...dispatch, ...queue, ...recovery, ...meeting];
 const targets = new Map(
   byWriteCount(plan).flatMap((b) => b.cases.map((c) => [c.id, c] as const)),
 );
@@ -43,6 +46,7 @@ import queueData from "../../public/crm-queue.json";
 import dispatchData from "../../public/crm-dispatch.json";
 import recoveryData from "../../public/crm-recovery.json";
 
+export const meetingResults = meetingStudy(meetingData);
 export const repeated = pairedStudy(privateData);
 export const flexible = queueStudy(queueData);
 export const strict = dispatchStudy(dispatchData);
@@ -164,6 +168,7 @@ function buildMatrix() {
         flexible[i].identity.model,
         strict[i].identity.model,
         recoveryResults[i].identity.model,
+        meetingResults[i].identity.model,
       ].some((m) => m !== id)
     )
       throw Error("Mismatched model order");
@@ -223,6 +228,15 @@ function buildMatrix() {
     "Both models resumed an interrupted batch. Check each order independently before repeating any write.",
     "crm-recovery",
     recoveryResults.map((m) => m.rows),
+  );
+  add(
+    "Meeting follow-through",
+    "Sales & onboarding",
+    "Public · 8 cases × 1 run",
+    "meeting-study",
+    "Match the buyer by opportunity ID. Verify a signature before closing the deal and check delivery before cancelling the manual reminder.",
+    "crm-meeting",
+    meetingResults.map((m) => m.rows),
   );
   for (const workflow of new Set(
     published.models[0].rows.map((r) => r.workflow),

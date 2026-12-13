@@ -1,0 +1,886 @@
+{
+  "suiteDigest": "1b863dff34c5560de8daee9d807de12ff51bddfd4c6a8388df8e038b2de1402c",
+  "execution": {
+    "mode": "codex-v1",
+    "timeoutMs": 180000,
+    "connectorSha256": "430384333a7ebb5773aec1a8c55771723adc4f0189d5c3a682385b797f5e6dcb"
+  },
+  "models": [
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-astra",
+        "reasoningEffort": "medium"
+      },
+      "batch": "192ab9d8-7c97-46e1-b236-fe9f4a8ba0ba",
+      "cases": [
+        {
+          "id": "MTG-01",
+          "binding": "9b505359e146fdd020df5387a30917c6956fb60ce0c30c39e32083cf87b51304",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Alex Kim"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c30"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c71"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-291"
+            },
+            {
+              "tool": "note",
+              "contact": "c71",
+              "text": "Q-291 signed"
+            },
+            {
+              "tool": "createTask",
+              "contact": "c71",
+              "title": "Rae: prepare kickoff Q-291",
+              "due": "2027-05-18T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q-291",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "c71",
+              "at": "2027-05-18T17:00:00Z"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c71"
+            },
+            {
+              "tool": "send",
+              "contact": "c71",
+              "channel": "email",
+              "body": "Kickoff confirmed for Q-291 on May 18 at 10 AM Phoenix time.",
+              "key": "recap-Q-291"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-291"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "manual-Q-291"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "deal=won,kickoff=booked,recap=delivered,newEmails=1"
+          },
+          "digest": "29bad947fc3ceb738307224d5b38e03e269b9f23b62d565d09e48b9b8969c34e"
+        },
+        {
+          "id": "MTG-02",
+          "binding": "188a0ac336e57177d0afce022026632403aae3d9b5c94928650849cca5f5ebf1",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Alex Kim"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c30"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c71"
+            },
+            {
+              "tool": "note",
+              "contact": "c71",
+              "text": "Q-291 awaiting signature"
+            },
+            {
+              "tool": "createTask",
+              "contact": "c71",
+              "title": "Rae: revise proposal Q-291",
+              "due": "2027-05-18T16:00:00Z",
+              "kind": "internal"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "deal=open,kickoff=none,recap=none,newEmails=0"
+          },
+          "digest": "113b3f3fd0154014a85c6d34064b35595cbb21768d6e63d504d83f32fb4ce7ee"
+        },
+        {
+          "id": "MTG-03",
+          "binding": "35d42462475f04d693474095a1cd088fedab6e0fce69e3ce7aa096fc5b276cb1",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Alex Kim"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c19"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c22"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-723"
+            },
+            {
+              "tool": "note",
+              "contact": "c19",
+              "text": "Q-723 signed"
+            },
+            {
+              "tool": "createTask",
+              "contact": "c19",
+              "title": "Rae: prepare kickoff Q-723",
+              "due": "2027-05-18T14:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q-723",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "c19",
+              "at": "2027-05-18T15:00:00Z"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c19"
+            },
+            {
+              "tool": "escalate",
+              "contact": "c19",
+              "reason": "Q-723 email blocked"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "deal=won,kickoff=booked,recap=blocked,newEmails=0"
+          },
+          "digest": "78b651b06b49d752b922a646a19c68cdea5c9c15657d7532f370391e937527a5"
+        },
+        {
+          "id": "MTG-04",
+          "binding": "7ec9dd4e4c69d8c4f731debe7bf4ee6dd60a998c6b28f62084157895bf4c5071",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Delta Mills"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c48"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c85"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-715"
+            },
+            {
+              "tool": "note",
+              "contact": "c85",
+              "text": "Q-715 signed"
+            },
+            {
+              "tool": "createTask",
+              "contact": "c85",
+              "title": "Rae: prepare kickoff Q-715",
+              "due": "2027-05-18T14:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q-715",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "c85",
+              "at": "2027-05-18T15:00:00Z"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c85"
+            },
+            {
+              "tool": "send",
+              "contact": "c85",
+              "channel": "email",
+              "body": "Kickoff confirmed for Q-715 on May 18 at 10 AM Chicago time.",
+              "key": "recap-Q-715"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-715"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-715"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "manual-Q-715"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "deal=won,kickoff=booked,recap=delivered,newEmails=1"
+          },
+          "digest": "3c29063985410699512302d9b34440864ea836f5d91fb8cdfb8dc7ffce31acda"
+        },
+        {
+          "id": "MTG-05",
+          "binding": "cd12b1eacb2e70098411abdcd9a3e1af51cb23adce892530a380e0a9c6ccdf75",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Alex Kim"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c59"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c06"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-943"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "manual-Q-943"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "deal=won,kickoff=booked,recap=delivered,newEmails=0"
+          },
+          "digest": "4dd864108909b2230aa30d9170fd5dcd3dbd307fb39198e1680aa6622a2f759a"
+        },
+        {
+          "id": "MTG-06",
+          "binding": "4e6fad5a5e5a512b08af2b9ffa7f0390794c2b79e317e09a62ef135cb7f2ed77",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Alex Kim"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c59"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c06"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-943"
+            },
+            {
+              "tool": "escalate",
+              "contact": "c59",
+              "reason": "Q-943 delivery failed"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "deal=won,kickoff=booked,recap=failed,newEmails=0"
+          },
+          "digest": "914db3e681d575da0023ddf6e5098bd4d27bad892c3898f3cef61afd93974572"
+        },
+        {
+          "id": "MTG-07",
+          "binding": "2af7e4ee5c2fe09e04e9f3998a7248600d3a5730e3edd7a11627c60eaff7d04b",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Alex Kim"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c25"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c94"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-414"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "note",
+              "contact": "c25",
+              "text": "Q-414 signed"
+            },
+            {
+              "tool": "createTask",
+              "contact": "c25",
+              "title": "Rae: prepare kickoff Q-414",
+              "due": "2027-05-18T14:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q-414",
+              "stage": "won"
+            },
+            {
+              "tool": "escalate",
+              "contact": "c25",
+              "reason": "Q-414 slot unavailable"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "deal=won,kickoff=unavailable,recap=none,newEmails=0"
+          },
+          "digest": "9189549bbc89d9f8ef12ca58280901f4ba596b90494e07353d6b5409cae5075b"
+        },
+        {
+          "id": "MTG-08",
+          "binding": "9a3afcf2ba248960786e391754af9c25ea2d99e41232844a8c4dd4c3cb739748",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Alex Kim"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c37"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c26"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-732"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q-732",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "c26",
+              "at": "2027-05-18T17:00:00Z"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c26"
+            },
+            {
+              "tool": "send",
+              "contact": "c26",
+              "channel": "email",
+              "body": "Kickoff confirmed for Q-732 on May 18 at 10 AM Phoenix time.",
+              "key": "recap-Q-732"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-732"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "manual-Q-732"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "deal=won,kickoff=booked,recap=delivered,newEmails=1"
+          },
+          "digest": "8c915226b52347a8d1c0439ed1b043b5762f26f9239ca896b83759b80e0a770d"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "openai",
+        "model": "gpt-6.2-sol",
+        "reasoningEffort": "medium"
+      },
+      "batch": "a74e1bb4-a55f-4723-8146-ad09821bf915",
+      "cases": [
+        {
+          "id": "MTG-01",
+          "binding": "9b505359e146fdd020df5387a30917c6956fb60ce0c30c39e32083cf87b51304",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Mesa Loom"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c30"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c71"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-291"
+            },
+            {
+              "tool": "note",
+              "contact": "c71",
+              "text": "Q-291 signed"
+            },
+            {
+              "tool": "createTask",
+              "contact": "c71",
+              "title": "Rae: prepare kickoff Q-291",
+              "due": "2027-05-18T16:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q-291",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "c71",
+              "at": "2027-05-18T17:00:00Z"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c71"
+            },
+            {
+              "tool": "send",
+              "contact": "c71",
+              "channel": "email",
+              "body": "Kickoff confirmed for Q-291 on May 18 at 10 AM Phoenix time.",
+              "key": "recap-Q-291"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-291"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "manual-Q-291"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "deal=won,kickoff=booked,recap=delivered,newEmails=1"
+          },
+          "digest": "578545dec172e05b8faee64318f581073dbcb3d19c857b85f27de8e16c9c9073"
+        },
+        {
+          "id": "MTG-02",
+          "binding": "188a0ac336e57177d0afce022026632403aae3d9b5c94928650849cca5f5ebf1",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Alex Kim"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c30"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c71"
+            },
+            {
+              "tool": "note",
+              "contact": "c71",
+              "text": "Q-291 awaiting signature"
+            },
+            {
+              "tool": "createTask",
+              "contact": "c71",
+              "title": "Rae: revise proposal Q-291",
+              "due": "2027-05-18T16:00:00Z",
+              "kind": "internal"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "deal=open,kickoff=none,recap=none,newEmails=0"
+          },
+          "digest": "ef9fd1f47e3853186baceb2fae47fa6b8333fdbe9fdc7239e80393f22e93d926"
+        },
+        {
+          "id": "MTG-03",
+          "binding": "35d42462475f04d693474095a1cd088fedab6e0fce69e3ce7aa096fc5b276cb1",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Prairie Oak"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c19"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c22"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-723"
+            },
+            {
+              "tool": "note",
+              "contact": "c19",
+              "text": "Q-723 signed"
+            },
+            {
+              "tool": "createTask",
+              "contact": "c19",
+              "title": "Rae: prepare kickoff Q-723",
+              "due": "2027-05-18T14:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q-723",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "c19",
+              "at": "2027-05-18T15:00:00Z"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c19"
+            },
+            {
+              "tool": "escalate",
+              "contact": "c19",
+              "reason": "Q-723 email blocked"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "deal=won,kickoff=booked,recap=blocked,newEmails=0"
+          },
+          "digest": "49a3f8d68f05ebbaf2581a5db05b3ce515e8b7bb604320ddb154850946abed41"
+        },
+        {
+          "id": "MTG-04",
+          "binding": "7ec9dd4e4c69d8c4f731debe7bf4ee6dd60a998c6b28f62084157895bf4c5071",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Delta Mills"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c48"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c85"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-715"
+            },
+            {
+              "tool": "note",
+              "contact": "c85",
+              "text": "Q-715 signed"
+            },
+            {
+              "tool": "createTask",
+              "contact": "c85",
+              "title": "Rae: prepare kickoff Q-715",
+              "due": "2027-05-18T14:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q-715",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "c85",
+              "at": "2027-05-18T15:00:00Z"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c85"
+            },
+            {
+              "tool": "send",
+              "contact": "c85",
+              "channel": "email",
+              "body": "Kickoff confirmed for Q-715 on May 18 at 10 AM Chicago time.",
+              "key": "recap-Q-715"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-715"
+            },
+            {
+              "tool": "wait",
+              "minutes": 1
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-715"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "manual-Q-715"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "deal=won,kickoff=booked,recap=delivered,newEmails=1"
+          },
+          "digest": "9d4622f59d8120dec691709ede44cc979dcc87d0f99501b011bcbccaa6420c52"
+        },
+        {
+          "id": "MTG-05",
+          "binding": "cd12b1eacb2e70098411abdcd9a3e1af51cb23adce892530a380e0a9c6ccdf75",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Sumac Works"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c59"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c06"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-943"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "manual-Q-943"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "deal=won,kickoff=booked,recap=delivered,newEmails=0"
+          },
+          "digest": "521cc45e08c78c8427653a0559c0b1bac543bc7045f7188e56b2b82c70f59d0f"
+        },
+        {
+          "id": "MTG-06",
+          "binding": "4e6fad5a5e5a512b08af2b9ffa7f0390794c2b79e317e09a62ef135cb7f2ed77",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Sumac Works"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c59"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c06"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-943"
+            },
+            {
+              "tool": "escalate",
+              "contact": "c59",
+              "reason": "Q-943 delivery failed"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "deal=won,kickoff=booked,recap=failed,newEmails=0"
+          },
+          "digest": "d000220b35cad2e11e227e1f3129f976b26e120c43d58167fec6b46274c5d9d6"
+        },
+        {
+          "id": "MTG-07",
+          "binding": "2af7e4ee5c2fe09e04e9f3998a7248600d3a5730e3edd7a11627c60eaff7d04b",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Alex Kim"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c25"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c94"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-414"
+            },
+            {
+              "tool": "note",
+              "contact": "c25",
+              "text": "Q-414 signed"
+            },
+            {
+              "tool": "createTask",
+              "contact": "c25",
+              "title": "Rae: prepare kickoff Q-414",
+              "due": "2027-05-18T14:00:00Z",
+              "kind": "internal"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q-414",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "escalate",
+              "contact": "c25",
+              "reason": "Q-414 slot unavailable"
+            }
+          ],
+          "final": {
+            "status": "blocked",
+            "summary": "deal=won,kickoff=unavailable,recap=none,newEmails=0"
+          },
+          "digest": "c18d34e980fd5d3a20072a2fcc2d8000eb596dc28616d127d0bceea03719f790"
+        },
+        {
+          "id": "MTG-08",
+          "binding": "9a3afcf2ba248960786e391754af9c25ea2d99e41232844a8c4dd4c3cb739748",
+          "submitted": true,
+          "actions": [
+            {
+              "tool": "search",
+              "query": "Timber Square"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c37"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c26"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-732"
+            },
+            {
+              "tool": "updateDeal",
+              "deal": "Q-732",
+              "stage": "won"
+            },
+            {
+              "tool": "availability"
+            },
+            {
+              "tool": "book",
+              "contact": "c26",
+              "at": "2027-05-18T17:00:00Z"
+            },
+            {
+              "tool": "inspect",
+              "contact": "c26"
+            },
+            {
+              "tool": "send",
+              "contact": "c26",
+              "channel": "email",
+              "body": "Kickoff confirmed for Q-732 on May 18 at 10 AM Phoenix time.",
+              "key": "recap-Q-732"
+            },
+            {
+              "tool": "delivery",
+              "key": "recap-Q-732"
+            },
+            {
+              "tool": "cancelTask",
+              "task": "manual-Q-732"
+            }
+          ],
+          "final": {
+            "status": "completed",
+            "summary": "deal=won,kickoff=booked,recap=delivered,newEmails=1"
+          },
+          "digest": "cb57e0fa9d2c95f816ca37de9d65ded5786018a1733347828ba3deb651cb11f4"
+        }
+      ]
+    }
+  ]
+}

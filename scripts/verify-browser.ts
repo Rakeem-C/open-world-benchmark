@@ -1,3 +1,5 @@
+import { meetingStudy } from "../src/operations/meeting-study";
+import { meeting } from "../src/operations/meeting";
 import { matrix } from "../src/components/crm-matrix";
 import { queue } from "../src/operations/queue";
 import { queueStudy } from "../src/operations/queue-study";
@@ -72,9 +74,9 @@ try {
   assert.equal(await decision.locator(".cm-row").count(), 4);
   const targetValues = () =>
     decision.locator(".cm-targets td").allTextContents();
-  assert.deepEqual(await targetValues(), ["16/18", "18/18", "14/15", "14/15"]);
+  assert.deepEqual(await targetValues(), ["19/21", "21/21", "16/17", "16/17"]);
   await selectGroup("All public runs");
-  assert.deepEqual(await targetValues(), ["43/45", "45/45", "26/27", "26/27"]);
+  assert.deepEqual(await targetValues(), ["48/50", "50/50", "29/30", "29/30"]);
   await selectGroup("4+ writes");
   checks.push(
     "Execution and stop rates match the public reference plans in both bands",
@@ -119,7 +121,7 @@ try {
   )
     .trim()
     .split(/\r?\n/);
-  assert.equal(lines.length, 27);
+  assert.equal(lines.length, 29);
   assert.ok(lines[0].includes("Public 4+ writes Finish required"));
   assert.ok(lines[5].includes('"4","2","4","3"'));
   assert.ok(
@@ -131,7 +133,34 @@ try {
     style: "header{position:static!important}",
   });
   checks.push(
-    "All 13 workflow groups match source results and all 26 CSV rows download",
+    "All 14 workflow groups match source results and all 28 CSV rows download",
+  );
+  const postcall = page.locator("#meeting-study");
+  const reports = meetingStudy(
+    await (await page.request.get(base + "/crm-meeting.json")).json(),
+  );
+  assert.equal(await postcall.locator(":scope > details").count(), 8);
+  for (const [j, task] of meeting.entries()) {
+    const panel = postcall.locator(":scope > details").nth(j);
+    await panel.locator(":scope > summary").click();
+    await panel.locator(".mtg-detail > details > summary").click();
+    assert.ok((await panel.innerText()).includes(task.id));
+    for (const [i, model] of reports.entries()) {
+      const article = panel.locator("article").nth(i);
+      await article.locator("summary").click();
+      assert.deepEqual(
+        await article.locator("li").allTextContents(),
+        model.rows[j].tools,
+      );
+      assert.equal(
+        await article.locator("code").innerText(),
+        model.rows[j].summary,
+      );
+    }
+    await panel.locator(":scope > summary").click();
+  }
+  checks.push(
+    "All 16 post-call records match the replayed actions and reports",
   );
   const permissions = page.locator("#permission-study");
   assert.deepEqual(
@@ -503,7 +532,7 @@ try {
     }
     const caseCount = new Set(file.results.map((row: { id: string }) => row.id))
       .size;
-    const suite = [queue, dispatch, recovery].find(
+    const suite = [queue, dispatch, recovery, meeting].find(
       (plan) => suiteDigest(plan) === file.suiteDigest,
     );
     if (suite) {
@@ -530,7 +559,9 @@ try {
           ? "Queue"
           : suite === dispatch
             ? "Dispatch"
-            : "Recovery";
+            : suite === meeting
+              ? "Meeting"
+              : "Recovery";
       await page
         .locator(".oc-slots")
         .getByText(new RegExp(label + " · " + suite.length + " cases"))
@@ -713,6 +744,20 @@ try {
   );
   await permissions.screenshot({ path: output + "/permissions-mobile.png" });
   checks.push("Expanded permission pairs fit mobile screens");
+  await page.goto(base + "/#meeting-study");
+  await postcall.locator(":scope > details > summary").first().click();
+  await postcall.locator(".mtg-detail > details > summary").first().click();
+  await postcall.locator(".mtg-runs article summary").first().click();
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await postcall.screenshot({
+    path: output + "/meeting-mobile.png",
+    style: "header{position:static!important}",
+  });
+  checks.push("Expanded post-call evidence fits 390px");
   await page.goto(base + "/#queue-study");
   await page.reload();
   await repeatPanel.locator(".ds-pair > summary").last().click();

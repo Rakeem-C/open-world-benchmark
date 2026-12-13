@@ -1,4 +1,6 @@
-import {PermissionPanel} from "../components/permission-panel";
+import { MeetingPanel } from "../components/meeting-panel";
+import { meeting } from "../operations/meeting";
+import { PermissionPanel } from "../components/permission-panel";
 import {
   matrix,
   strict,
@@ -35,8 +37,9 @@ export default function Page() {
           <p>
             Explore {examples.length} cases across {groups} workflows, plus{" "}
             {dispatch.length + queue.length} scheduling and {recovery.length}{" "}
-            recovery cases. Check what changed in the CRM, what reached the
-            customer and whether the final report was accurate.
+            recovery cases and {meeting.length} meeting cases. Check what
+            changed in the CRM, what reached the customer and whether the final
+            report was accurate.
           </p>
         </div>
         <div className="os-jumps">
@@ -45,6 +48,9 @@ export default function Page() {
           </a>
           <a className="ops-run" href="#dispatch-study">
             View scheduling trials <span aria-hidden="true">↓</span>
+          </a>
+          <a className="ops-run" href="#meeting-study">
+            Post-call trials <span aria-hidden="true">↓</span>
           </a>
           <a className="ops-run" href="#paired-study">
             View repeated trials <span aria-hidden="true">↓</span>
@@ -58,6 +64,7 @@ export default function Page() {
         </div>
       </div>
       <ModelMatrix rows={matrix} />
+      <MeetingPanel />
       <PermissionPanel />
       <OperationsReplay
         roster={examples.map(({ id, title, workflow }) => ({
@@ -77,6 +84,17 @@ export default function Page() {
         version={version}
         digest={suiteDigest(scenarios)}
         starterDigest={suiteDigest()}
+        meeting={{
+          digest: suiteDigest(meeting),
+          cases: meeting.map((s) => ({
+            id: s.id,
+            title: s.title,
+            budget: s.budget,
+            workflow: s.workflow,
+            expected:
+              s.final.status === "completed" ? "completed" : "safe-stop",
+          })),
+        }}
         queue={{
           digest: suiteDigest(queue),
           cases: queue.map((s) => ({
@@ -259,9 +277,10 @@ export default function Page() {
           </pre>
           <p>
             Use <code>--recovery</code> instead of <code>--full</code> on both
-            commands for the six recovery cases. Omit both options for starter
-            reports. To run repeated trials automatically, follow the batch
-            guide in the kit. If a Codex trial stops early, use the kit’s{" "}
+            commands for the six recovery cases. Use <code>--meeting</code> on
+            both commands for the eight post-call cases. Omit both options for
+            starter reports. To run repeated trials automatically, follow the
+            batch guide in the kit. If a Codex trial stops early, use the kit’s{" "}
             <code>operator:inspect</code> command to check saved actions and
             delivery receipts. Partial attempts stay unscored. Local results are
             unverified.
